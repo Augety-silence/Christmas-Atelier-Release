@@ -9,6 +9,7 @@ export interface MacLaptopOptions {
   screenGlow?: number;
   logoGlow?: number;
   screenTexture?: THREE.Texture;
+  screenDiagonalInches?: number;
 }
 
 const WIDTH = 0.305;
@@ -263,6 +264,9 @@ function recessKeyTop(source: THREE.BufferGeometry, width: number, depth: number
  * 模型自身不创建灯光，屏幕及苹果采用独立的低强度自发光材质。
  */
 export function createMacLaptop(options: MacLaptopOptions = {}): THREE.Group {
+  const screenDiagonal = options.screenDiagonalInches ?? 13;
+  if (!Number.isFinite(screenDiagonal) || screenDiagonal < 13 || screenDiagonal > 17)
+    throw new RangeError('笔记本屏幕尺寸须为 13 至 17 英寸');
   const openAngle = options.openAngle ?? 112;
   if (!Number.isFinite(openAngle) || openAngle < 95 || openAngle > 140)
     throw new RangeError('笔记本开盖角度须为 95° 至 140°');
@@ -512,14 +516,15 @@ export function createMacLaptop(options: MacLaptopOptions = {}): THREE.Group {
   logo.position.set(0, 0.106, -0.00312);
   logo.castShadow = false;
 
+  root.scale.setScalar(screenDiagonal / 13);
   root.updateMatrixWorld(true);
   const bounds = new THREE.Box3().setFromObject(root);
   const size = bounds.getSize(new THREE.Vector3());
-  const screenLightPosition = lid.localToWorld(
+  const screenLightPosition = root.worldToLocal(lid.localToWorld(
     new THREE.Vector3(0, 0.098, 0.023),
-  );
+  ));
   Object.assign(root.userData, {
-    screenDiagonalInches: Math.hypot(0.28, 0.175) / 0.0254,
+    screenDiagonalInches: Math.hypot(0.28, 0.175) / 0.0254 * root.scale.x,
     inspectable: true,
     inspectName: 'Mac笔记本',
     supportPlane: 0,

@@ -152,6 +152,9 @@ export function addHomeLayout(
   root.add(chaise);
   const ottoman = createModernOttoman(options.loadAssets !== false, 'footrest');
   ottoman.position.set(3.0, .036, .35);
+  const chaiseBounds = new THREE.Box3().setFromObject(chaise, true);
+  const ottomanSize = new THREE.Box3().setFromObject(ottoman, true).getSize(new THREE.Vector3());
+  ottoman.position.z = chaiseBounds.min.z - ottomanSize.z / 2 - .12;
   root.add(ottoman);
   ottoman.userData.supportSurface = { y: .036, name: 'upper-floor-boards' };
   chaise.userData.companionFurniture = ottoman.name;

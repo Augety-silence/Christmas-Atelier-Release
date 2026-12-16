@@ -509,7 +509,7 @@ export function createBasement(onStage?: (name: string) => void, loadAssets = fa
   restOnFloor(root, library, 0.024);
   const nest = createModernLounge('basement-floor-nest', .92, loadAssets);
   nest.rotation.y = -0.35;
-  restOn(root, nest, 1.0, 0.025, 2.65);
+  restOn(root, nest, 1.45, 0.025, 4.1);
   root.add(nest);
   onStage?.('soft-seats-ready');
   // 临近入口的办公角与低座分散就坐机会，中央保持完整通路。
@@ -530,6 +530,7 @@ export function createBasement(onStage?: (name: string) => void, loadAssets = fa
     target: new THREE.Vector3(3.9, 1.1, 2.52),
   };
   const laptop = createMacLaptop({
+    screenDiagonalInches: 16,
     openAngle: 112,
     screenGlow: 0.42,
     logoGlow: 0.7,
@@ -540,12 +541,13 @@ export function createBasement(onStage?: (name: string) => void, loadAssets = fa
   screenLight.position.copy(laptop.userData.screenLightPosition);
   laptop.add(screenLight);
   restOn(desk, laptop, 0.05, 0.8075, 0.02);
-  addBox(desk, linen, [0.33, 0.008, 0.23], [0.55, 0.8115, 0.02]);
+  const writingPaper = addBox(desk, linen, [0.21, 0.002, 0.148], [0.55, 0.8085, 0.02]);
+  writingPaper.name = 'basement-desk-writing-paper';
   addMesh(
     desk,
-    new THREE.CylinderGeometry(0.015, 0.015, 0.24, 32),
+    new THREE.CylinderGeometry(0.004, 0.004, 0.145, 24),
     brass,
-    [0.53, 0.826, 0.02],
+    [0.55, 0.8135, 0.02],
   ).rotation.z = Math.PI / 2;
   lamp(desk, -0.78, 0.8075, -0.12, 0.47);
   addCup(desk, 0.78, 0.8075, -0.19);

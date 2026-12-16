@@ -227,7 +227,9 @@ export function createModernSofa(name = 'sofa', loadAssets = true) {
 }
 
 export function createModernLounge(name = 'lazy-chaise', width = .94, loadAssets = true) {
-  return createAsset(loungeData as Asset, name, width, loadAssets);
+  const lounge = createAsset(loungeData as Asset, name, width * 1.5, loadAssets);
+  lounge.userData.requestedSizeMultiplier = 1.5;
+  return lounge;
 }
 
 export function createModernArmchair(name: string, width = .86, loadAssets = true) {

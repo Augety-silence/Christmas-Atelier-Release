@@ -328,6 +328,7 @@ export function addCup(
   z: number,
 ) {
   const cup = createCoffeeCup();
+  cup.scale.setScalar(0.65);
   const micro = mineralSurface('#ffffff', 'paint');
   cup.traverse(object => {
     if (!(object instanceof THREE.Mesh) || Array.isArray(object.material)) return;

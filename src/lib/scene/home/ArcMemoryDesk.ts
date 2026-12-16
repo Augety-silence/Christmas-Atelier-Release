@@ -424,17 +424,17 @@ export function createArcMemoryDesk(
   addExamPapers(root, textures.paper, DESK_TOP);
   root.add(createStudyMonitor(textures.screen));
   const laptop = createMacLaptop({
+    screenDiagonalInches: 16,
     openAngle: 112,
     screenGlow: 0.42,
     logoGlow: 0.9,
     screenTexture: textures.laptopScreen,
   });
   laptop.name = 'arc-desk-mac-laptop';
-  laptop.scale.setScalar(1.18);
   laptop.rotation.y = 0.12;
   laptop.position.set(-1.77, DESK_TOP, -0.38);
   laptop.userData.supportSurface = { y: DESK_TOP, name: 'arc-desktop' };
-  laptop.userData.presentationScale = 1.18;
+  laptop.userData.presentationScale = 16 / 13;
   laptop.userData.easterEgg = COMPUTER_EGG_ID;
   const screen = laptop.getObjectByName('mac-screen') as THREE.Mesh<
     THREE.BufferGeometry,

@@ -186,6 +186,8 @@ export function addExamPapers(
 export function createStudyMonitor(texture: THREE.Texture) {
   const root = new THREE.Group();
   root.name = 'large-study-monitor';
+  root.scale.setScalar(0.65);
+  root.userData.screenDiagonalInches = Math.hypot(0.925, 0.53) * 0.65 / 0.0254;
   root.userData.easterEgg = COMPUTER_EGG_ID;
   root.userData.frontAxis = '+Z';
   const silver = new THREE.MeshStandardMaterial({

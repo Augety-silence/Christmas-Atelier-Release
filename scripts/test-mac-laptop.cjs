@@ -187,8 +187,18 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
     { openAngle: Infinity },
     { screenGlow: -1 },
     { logoGlow: NaN },
+    { screenDiagonalInches: 0 },
+    { screenDiagonalInches: Infinity },
   ])
     assert.throws(() => createMacLaptop(options));
+  const larger = createMacLaptop({screenDiagonalInches:16});
+  const largerBox = new THREE.Box3().setFromObject(larger,true);
+  assert(Math.abs(largerBox.getSize(new THREE.Vector3()).x - .305*16/13)<.001,'两层书桌使用约37.5厘米宽的16英寸机身');
+  assert(Math.abs(largerBox.min.y)<1e-7,'放大后的底脚仍准确贴地');
+  assert(Math.abs(larger.userData.screenDiagonalInches-16)<.01,'缩放后的屏幕规格与真实几何一致');
+  const largerLight = larger.localToWorld(larger.userData.screenLightPosition.clone());
+  const largerLid = larger.getObjectByName('mac-lid').localToWorld(new THREE.Vector3(0,.098,.023));
+  assert(largerLight.distanceTo(largerLid)<1e-8,'屏光坐标只随模型缩放一次');
   const provided = new THREE.Texture();
   const externalScreen = createMacLaptop({ screenTexture: provided }).getObjectByName('mac-screen');
   assert.equal(externalScreen.material.map, provided, '楼上脱敏截图仍直接使用提供纹理');
