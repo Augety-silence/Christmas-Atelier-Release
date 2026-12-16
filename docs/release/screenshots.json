@@ -1,6 +1,6 @@
 {
   "edition": "release",
-  "count": 42,
+  "count": 44,
   "private_photos": "irreversibly blurred",
   "images": [
     {
@@ -64,7 +64,7 @@
       "title": "弧形书桌",
       "width": 1920,
       "height": 1080,
-      "sha256": "36b17d17db631349770fb728d4b92028444bd7e67640976d6a800e4f41422ab4"
+      "sha256": "7f66ea1ca2178da98c694db554e2eb8b00723ba25c4572613658eb501c30c214"
     },
     {
       "file": "10-photo-wall.jpg",
@@ -106,7 +106,7 @@
       "title": "地下室墙面投影",
       "width": 1920,
       "height": 1080,
-      "sha256": "e343d7d9738834434e7371e66535e5d7acfff71734598b91b8b86f06c83b4b14"
+      "sha256": "919abf90952479e38cdda097692276938cb8b5d5e4ebfb064005c6cb928334ca"
     },
     {
       "file": "16-ending.jpg",
@@ -296,6 +296,20 @@
       "width": 1920,
       "height": 1080,
       "sha256": "4f9bcf881150784447af10b699e83e58c6965d91ca650791827d329ab8a40017"
+    },
+    {
+      "file": "43-rattan-chair.jpg",
+      "title": "放大1.5倍的藤椅",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d69388f6a0831f35562fe141045c02121d66996951fe01b63966e3aa0c719b11"
+    },
+    {
+      "file": "44-basement-desk.jpg",
+      "title": "地下室书桌与调整后的电脑",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e237f733963762d0bbdcbe630453f98daea2a290e2c4a77708440b2a3631ced9"
     }
   ]
 }

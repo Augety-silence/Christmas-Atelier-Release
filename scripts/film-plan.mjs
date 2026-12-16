@@ -59,7 +59,7 @@ export const SHOTS=[
  },
  {
   "id": "living-room",
-  "duration": 4,
+  "duration": 5,
   "zone": "interior",
   "to": [
    -0.45,
@@ -114,36 +114,64 @@ export const SHOTS=[
   ]
  },
  {
-  "id": "table-album",
-  "duration": 5,
+  "id": "study-desk",
+  "duration": 4,
   "zone": "interior",
+  "from": [
+   1.2,
+   1.7,
+   -0.05
+  ],
   "to": [
-   -1.8,
-   1.12,
-   -2.2
+   1.4,
+   1.6,
+   -0.35
   ],
   "lookFrom": [
-   -2.6,
-   0.59,
-   -1.25
+   1.8,
+   1.02,
+   -3.05
   ],
   "lookTo": [
-   -2.7,
-   0.6,
-   -1.3
+   1.8,
+   1.02,
+   -3.05
   ],
-  "fov": 46,
-  "title": "一杯热饮，一本相册",
-  "line": "从桌上的封面，翻开我们的照片",
+  "fov": 62,
+  "title": "一张桌子，装下日常",
+  "line": "书本、电脑与热饮，陪我们度过日常"
+ },
+ {
+  "id": "rattan-chair",
+  "duration": 2,
+  "zone": "interior",
   "from": [
-   -1.48,
-   1.25,
-   -2.35
-  ]
+   1.15,
+   1.65,
+   -0.3
+  ],
+  "to": [
+   1.35,
+   1.55,
+   -0.25
+  ],
+  "lookFrom": [
+   3,
+   0.65,
+   1.25
+  ],
+  "lookTo": [
+   3,
+   0.65,
+   1.25
+  ],
+  "fov": 56,
+  "title": "给自己一个舒服的角落",
+  "line": "藤编的弧线，托住柔软的坐垫"
  },
  {
   "id": "photo-wall",
-  "duration": 5,
+  "duration": 4,
   "zone": "interior",
   "to": [
    2.15,
@@ -171,7 +199,7 @@ export const SHOTS=[
  },
  {
   "id": "keepsake",
-  "duration": 4,
+  "duration": 3,
   "zone": "interior",
   "to": [
    3.92,
@@ -200,36 +228,36 @@ export const SHOTS=[
   ]
  },
  {
-  "id": "projector",
-  "duration": 2,
+  "id": "basement-desk",
+  "duration": 3,
   "zone": "basement",
+  "from": [
+   1.9,
+   1.65,
+   2.65
+  ],
   "to": [
-   -0.7,
+   2.2,
    1.5,
-   -3.12
+   2.55
   ],
   "lookFrom": [
-   -1.9,
-   0.98,
-   -4.1
+   3.9,
+   1.0,
+   2.52
   ],
   "lookTo": [
-   -1.9,
-   0.98,
-   -4.1
+   3.9,
+   1.0,
+   2.52
   ],
-  "fov": 48,
-  "title": "楼下，还有一场电影",
-  "line": "床头的投影仪，点亮另一段冬夜",
-  "from": [
-   -0.8,
-   1.6,
-   -3
-  ]
+  "fov": 58,
+  "title": "楼下，值得纪念的时光",
+  "line": "在安静的书桌旁，重温熟悉的片段"
  },
  {
   "id": "cinema",
-  "duration": 5,
+  "duration": 4,
   "zone": "basement",
   "to": [
    -1.65,
@@ -247,8 +275,8 @@ export const SHOTS=[
    5.949
   ],
   "fov": 65,
-  "title": "把电影，投进我们的家",
-  "line": "地下室的墙面投影，陪我们看完这个冬夜",
+  "title": "值得纪念的时光",
+  "line": "让珍惜的片段，投映在家的墙上",
   "from": [
    -1.4,
    1.78,

@@ -1,4 +1,4 @@
-import {sample,SHOTS,WIDTH,HEIGHT,smooth} from './film-plan.mjs';
+import {sample,SHOTS,WIDTH,HEIGHT,smooth} from './film-plan.mjs?v=9';
 export async function prepareFilm(scene,base){
  await scene.readyPromise;
  if(!scene.roomAssetsReady||document.querySelector('dialog[open]'))throw Error('场景尚未就绪或有未关闭的详情');
