@@ -28,3 +28,7 @@ edenx.config.local.*
 docs/exploration/.clock.lock
 __pycache__/
 *.pyc
+
+node_modules
+!docs/release/
+!docs/release/**

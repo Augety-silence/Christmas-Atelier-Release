@@ -1,0 +1,301 @@
+{
+  "edition": "release",
+  "count": 42,
+  "private_photos": "irreversibly blurred",
+  "images": [
+    {
+      "file": "01-snow-home.jpg",
+      "title": "雪夜木屋全景",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2e0c239a09136eee344e7e1647c636103d13db06328ef798879b530a6d97b0b6"
+    },
+    {
+      "file": "02-tree-photos.jpg",
+      "title": "圣诞树与模糊挂照",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "f879ad50b5a35b462890950402dde05005344b0de8a5a3356a5ba1a39fc8d33b"
+    },
+    {
+      "file": "03-porch.jpg",
+      "title": "门廊暖光",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "92a0feaf1506bef1194c9159d944d2691d904e4fab5323bc8a527df8ef253867"
+    },
+    {
+      "file": "04-living-room.jpg",
+      "title": "客厅全景",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "581cb11c553bd49574a9ed93a0fa5fc140e455416c4044e2e6ae73bd50709c63"
+    },
+    {
+      "file": "05-fireplace.jpg",
+      "title": "壁炉与柴火",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "408f69aa15cc1781e0cf8d08a5f50dcac41efbafd31e98763a460340e8f77438"
+    },
+    {
+      "file": "06-sofa.jpg",
+      "title": "沙发与靠垫",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "f9174b097ef52bc9a0bf20997830becf77a39bdca8afb08032db9c489f25cf05"
+    },
+    {
+      "file": "07-desserts.jpg",
+      "title": "甜点拼盘",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "06cb9a2410982026a5cd1cc3b6a72d4cc68d1fb06b0bcc8763f3f42ff2f8dd6d"
+    },
+    {
+      "file": "08-table-album.jpg",
+      "title": "桌面实体相册",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "381994bff3d032717418f210d7a2196558e6cd9d2c634728126ad69cbdcf2874"
+    },
+    {
+      "file": "09-curved-desk.jpg",
+      "title": "弧形书桌",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "36b17d17db631349770fb728d4b92028444bd7e67640976d6a800e4f41422ab4"
+    },
+    {
+      "file": "10-photo-wall.jpg",
+      "title": "照片墙",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "29830cd06d0cb2ce05875f1bcbe9048328683678439dd62968d869820512e5a9"
+    },
+    {
+      "file": "11-kitchen.jpg",
+      "title": "厨房备餐区",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "9d180e29e2ff33d36830c83d8bb693831c965858f84a075d2df68ef6cdc445f2"
+    },
+    {
+      "file": "12-cabinet.jpg",
+      "title": "玻璃展柜",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "a5ee7050c435ed5a3d1ac1de1d25bcb2a2abe3445e58f2f41e63de4001ca5c76"
+    },
+    {
+      "file": "13-bedroom.jpg",
+      "title": "地下室床品",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "0c22ee2b3c536426ed0a2331575da0082f1fee0beb7d1a20ac8c6aadd05c624b"
+    },
+    {
+      "file": "14-projector.jpg",
+      "title": "投影仪机身",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "aae9fa12ce0c99e41336425754530b4af947c32a0d8b6d1efbd1489f49e2250d"
+    },
+    {
+      "file": "15-projection.jpg",
+      "title": "地下室墙面投影",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e343d7d9738834434e7371e66535e5d7acfff71734598b91b8b86f06c83b4b14"
+    },
+    {
+      "file": "16-ending.jpg",
+      "title": "雪夜收尾",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "09ace1360453ebfd2320b2e4aa609e6e6ebdf926f2322676463243c0279ecdd2"
+    },
+    {
+      "file": "17-entry-fleece-hat.jpg",
+      "title": "抓绒帽",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "892cedd41c5bb71983244fb86c97ceedd73da868cd8d696a25028050011d2c44"
+    },
+    {
+      "file": "18-entry-baseball-hat.jpg",
+      "title": "酒红棒球帽",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "be89c3652c77a3697693a3d4d930965658f7ca3249af9d739f1ca0da24bde921"
+    },
+    {
+      "file": "19-entry-beret-hat.jpg",
+      "title": "黑色贝雷帽",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "11fe0be3b17d8841df9908abd33badfffc73200d23e7562d91157cd98c8c3932"
+    },
+    {
+      "file": "20-entry-pastel-scarf.jpg",
+      "title": "雾蓝粉灰围巾",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "a5e285c54b0bf3a4bb51f343bc85083c802cea9e961c4801efe1c24d24b0607d"
+    },
+    {
+      "file": "21-entry-black-white-scarf.jpg",
+      "title": "黑白针织围巾",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "406238b7b40bfef3abb237819b4da3c842840bc2c32cf4e1a9e768b9924ddbaa"
+    },
+    {
+      "file": "22-sofa-pig-plush-keepsake.jpg",
+      "title": "趴趴猪",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "02ceec06d59872f749e8411f07baab89f6cc977645dcacf9a5455a313722090e"
+    },
+    {
+      "file": "23-sofa-dog-plush-keepsake.jpg",
+      "title": "趴趴狗",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d4a0754ddcdb22a275ee3d14870a7874c89820859076f188afaf9174ce6d95ac"
+    },
+    {
+      "file": "24-snacks-plate.jpg",
+      "title": "甜点特写",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "1b3a5f058c67ecd9d48cae3442771a21de8dbe55147484bae03f42b1515ebdd4"
+    },
+    {
+      "file": "25-arc-desk-book-0-73-0.jpg",
+      "title": "摆渡人1",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "a5db0e424306acf6e714885e52c3f76a46fdcfdbb24a3b04f58612634288279d"
+    },
+    {
+      "file": "26-arc-desk-book-0-73-1.jpg",
+      "title": "摆渡人2",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "0cca32146b3f8a7ea754d570363fe014c8a3bed471186c5aab0916b37ddbca40"
+    },
+    {
+      "file": "27-arc-desk-book-0-73-2.jpg",
+      "title": "摆渡人3",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e9c998c3ecb72695be58b3481a6eb66825fb13d0c7c3e638b51e8d304ceed53c"
+    },
+    {
+      "file": "28-arc-desk-mac-laptop.jpg",
+      "title": "书桌 Mac",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "f04f26df255304a2fdf938ba84c4af3efe1c22ee878686effc02cd52ec57e2b8"
+    },
+    {
+      "file": "29-pig-ice-cream-keepsake.jpg",
+      "title": "猪猪冰淇淋与钻戒",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "3858dbc6e2011c826d73328a27a6de91aa19fbdc525b931c6a61ea6e6a075500"
+    },
+    {
+      "file": "30-pooh-crystal-keepsake.jpg",
+      "title": "维尼水晶球",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "48f94ae10100610cfd69c9412029ddc4f27b533f5a551cae6fe83198815a9b6e"
+    },
+    {
+      "file": "31-dji-gift-drone.jpg",
+      "title": "大疆无人机",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "b61c916100d986c3ce1d0ff9a38b9e6f0892260dc91f8a7d5440d85b2ae08dd7"
+    },
+    {
+      "file": "32-casio-calculator-keepsake.jpg",
+      "title": "卡西欧计算器",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "ec0a2dac7a231144ad293c57e43c30b6738574dded4b6b5b99b178ecaed3f4e8"
+    },
+    {
+      "file": "33-brick-polaroid-keepsake.jpg",
+      "title": "积木拍立得",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "618b41cda252ce79e8f81aa660af17ab9e72940247fa0b2a7ecdfe2cdef0aad5"
+    },
+    {
+      "file": "34-sony-a7c-ii-keepsake.jpg",
+      "title": "Sony A7C II",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "358b1afaa217e98f51bd632c96854564dd0a8605593bd50a12b039755c33a652"
+    },
+    {
+      "file": "35-fuji-xt50-keepsake.jpg",
+      "title": "富士 X-T50",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "088a11ff2174cd5becce4c1f5048d9bf60a15af884feda06fb3cba4660f13286"
+    },
+    {
+      "file": "36-lucrece-necklace.jpg",
+      "title": "珍珠土星项链",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "04bf2eb1aefa459134ea7ddb0617389c039d04488f28fc07e6355cf7561c13ba"
+    },
+    {
+      "file": "37-bedside-philosophy-book.jpg",
+      "title": "床头哲学书",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e44a4f349893e78b87540f8142a56164bad0ebf0a35a2d9abeb4b09175842814"
+    },
+    {
+      "file": "38-mac-laptop.jpg",
+      "title": "地下室 Mac",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "df45b3863902c24bcf59b9f2dd16f8c01f9ee3e0acc46744345e4b0a0facb19f"
+    },
+    {
+      "file": "39-album-cover.jpg",
+      "title": "相册封面 UI",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "fcb04daf9cef62b68cc3e11f4703af21692b79ce0e67b52149080c9a0ceb8251"
+    },
+    {
+      "file": "40-album-spread.jpg",
+      "title": "相册首组双页",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d9023f02310e94b45ec6c70ee36bf8c5dc4022bd49c2045320db7385222f1ab3"
+    },
+    {
+      "file": "41-wall-spread.jpg",
+      "title": "照片墙直达27–28双页",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "73898dfbc462f25a7c2cf4f4970775830a05feee580d79058366154b653f5658"
+    },
+    {
+      "file": "42-photo-detail.jpg",
+      "title": "照片大图（仍模糊）",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4f9bcf881150784447af10b699e83e58c6965d91ca650791827d329ab8a40017"
+    }
+  ]
+}
