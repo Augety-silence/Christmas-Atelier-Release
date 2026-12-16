@@ -1,0 +1,117 @@
+[
+  {
+    "file": "modern-lounge.json",
+    "source": "https://mint.gg/free-3d-models/round-papasan-chair",
+    "author": "Mint",
+    "license": "CC0-1.0",
+    "triangles": 19552,
+    "bytes": 1326108,
+    "sha256": "ffa3a0432f2234842df473e1d91ebb1e739faa1ffe6905146e049ca5dc85272f",
+    "modifications": [
+      "restored sculpted inner cushion positions and corrected normals from authorized offline attachment",
+      "preserve topology, UV and overall bounds",
+      "warm non-metallic upholstery material restored",
+      "textures capped at 1024px",
+      "synchronous geometry for collision",
+      "external WEBP textures, original bytes preserved"
+    ]
+  },
+  {
+    "file": "modern-sofa.json",
+    "source": "https://mint.gg/free-3d-models/fabric-loveseat",
+    "author": "Mint",
+    "license": "CC0-1.0",
+    "triangles": 19322,
+    "bytes": 819328,
+    "sha256": "a3e26ce420442de436642b32e403a4ee76266a6949677361fe225e14c80e5979",
+    "modifications": [
+      "low seat proportions Y .68 Z .80 with corrected normals",
+      "blue-grey fabric changed to warm oatmeal; wood retained",
+      "preserve topology, UV and corrected normals",
+      "textures capped at 1024px",
+      "synchronous geometry for collision",
+      "external WEBP textures, original bytes preserved"
+    ]
+  },
+  {
+    "file": "modern-armchair.json",
+    "source": "https://mint.gg/free-3d-models/fabric-recliner-chair",
+    "author": "Mint",
+    "license": "CC0-1.0",
+    "triangles": 19108,
+    "bytes": 852226,
+    "sha256": "51cdbd9b9db38086de0346cdbc94992e95f4d546c926be70b8d8457467acee54",
+    "modifications": [
+      "uniform scale only",
+      "preserve mesh, normals and UV",
+      "textures capped at 1024px",
+      "synchronous geometry for collision",
+      "external WEBP textures, original bytes preserved"
+    ]
+  },
+  {
+    "file": "modern-coffee-table.json",
+    "source": "https://polyhaven.com/a/coffee_table_round_01",
+    "author": "Ulan Cabanilla / Poly Haven",
+    "license": "CC0-1.0",
+    "triangles": 4044,
+    "modifications": [
+      "uniform scale only",
+      "preserve mesh, normals and UV",
+      "textures capped at 1024px",
+      "synchronous geometry for collision",
+      "external WEBP textures, original bytes preserved"
+    ],
+    "bytes": 207990,
+    "sha256": "a39c44df1cd3bfb776ffe85d33a1d7f0117a368edd566ac18112c2d839e9eb94"
+  },
+  {
+    "file": "modern-sideboard.json",
+    "source": "https://polyhaven.com/a/modern_wooden_cabinet",
+    "author": "Patrik Pangerl / Poly Haven",
+    "license": "CC0-1.0",
+    "triangles": 24976,
+    "modifications": [
+      "uniform scale only",
+      "preserve mesh, normals and UV",
+      "textures capped at 1024px",
+      "synchronous geometry for collision",
+      "external WEBP textures, original bytes preserved"
+    ],
+    "bytes": 1746900,
+    "sha256": "569ea0d828bc9250c0b44cb041102ab04a1308306832b160ccdeb7aaa6305dfb"
+  },
+  {
+    "file": "modern-ottoman.json",
+    "source": "https://polyhaven.com/a/Ottoman_01",
+    "author": "Caspian Fortune / Poly Haven",
+    "license": "CC0-1.0",
+    "triangles": 4240,
+    "bytes": 188381,
+    "sha256": "624ddca6793d9fcf05565e7c87007b501fe77d80fd14764bedbccf41c10f48b4",
+    "modifications": [
+      "uniform scale only",
+      "preserve mesh, normals and UV",
+      "textures capped at 1024px",
+      "synchronous geometry for collision",
+      "external WEBP textures, original bytes preserved",
+      "dark leather albedo remapped to warm caramel, seams and wood retained"
+    ]
+  },
+  {
+    "file": "modern-floor-lamp.json",
+    "source": "https://mint.gg/free-3d-models/modern-floor-lamp",
+    "author": "Mint",
+    "license": "CC0-1.0",
+    "triangles": 18784,
+    "bytes": 847600,
+    "sha256": "d4744e43581a9d72a2261405cd72b5c72c0b915089dc3c278253670e2f5def6d",
+    "modifications": [
+      "uniform scale only",
+      "preserve mesh, normals and UV",
+      "textures capped at 1024px",
+      "synchronous geometry for collision",
+      "external WEBP textures, original bytes preserved"
+    ]
+  }
+]

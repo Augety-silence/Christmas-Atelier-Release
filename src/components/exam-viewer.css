@@ -1,0 +1,21 @@
+.exam-viewer{position:fixed;inset:0;margin:0;padding:0;border:0;border-radius:0;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;background:transparent;color:#f4f3ee;box-shadow:none;animation:desk-content-open 140ms ease-out both}
+.exam-viewer::backdrop{background:transparent;backdrop-filter:blur(12px) saturate(.75);-webkit-backdrop-filter:blur(12px) saturate(.75)}
+.exam-reader{position:relative;width:100%;height:100%;min-height:0;overflow:hidden}
+.exam-close,.exam-back{position:absolute;z-index:10;top:max(16px,env(safe-area-inset-top));display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#f1f0eb;opacity:.82;cursor:pointer}
+.exam-close{right:max(18px,env(safe-area-inset-right))}.exam-back{left:max(18px,env(safe-area-inset-left))}
+.exam-reader button:focus-visible,.exam-image-viewport:focus-visible{outline:1px solid #fff9;outline-offset:3px}
+.paper-collage{position:absolute;inset:70px 24px 44px;display:grid;place-items:center;min-height:0;background:transparent;overflow:hidden}
+.paper-board{position:relative;width:min(1200px,100%,calc((100dvh - 120px)*1.42));aspect-ratio:1.42;isolation:isolate}
+.paper-card{position:absolute;width:26%;margin:0;padding:0;border:0;background:transparent;box-shadow:0 7px 22px #0008;cursor:grab;touch-action:none;transition:box-shadow 140ms ease-out}
+.paper-card:nth-child(2){width:25%}.paper-card:nth-child(4){width:28%}.paper-card:nth-child(6){width:25.5%}
+.paper-card:active{cursor:grabbing}.paper-card img{display:block;width:100%;height:auto;user-select:none;pointer-events:none;filter:blur(1.6px)}
+.exam-image-viewport{position:absolute;inset:72px 24px 72px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden;touch-action:none;cursor:grab;outline:none;overscroll-behavior:contain}
+.exam-image-viewport[data-image-zoom="1.00"]{cursor:default}.exam-image-viewport:active{cursor:grabbing}
+.exam-image-viewport img{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;max-width:none;max-height:none;object-fit:contain;transform-origin:center;user-select:none;pointer-events:none;filter:none}
+.exam-image-controls{position:absolute;z-index:10;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#eae9e4}
+.exam-image-controls button{display:grid;place-items:center;height:36px;min-width:36px;padding:0 5px;border:0;border-radius:0;background:transparent;color:inherit;font-size:12px;cursor:pointer;font-variant-numeric:tabular-nums;touch-action:manipulation}
+.exam-image-controls button:disabled{opacity:.3;cursor:default}
+@media(hover:hover) and (pointer:fine){.exam-close:hover,.exam-back:hover{opacity:1}.exam-image-controls button:not(:disabled):hover{color:#fff}.paper-card:hover{box-shadow:0 10px 28px #000b}}
+@keyframes desk-content-open{from{opacity:0}to{opacity:1}}
+@media(max-width:650px){.paper-collage{inset:66px 10px 44px}.paper-board{width:min(100%,calc((100dvh - 112px)*1.42))}.exam-image-viewport{inset:66px 12px 66px}.exam-close{right:12px}.exam-back{left:12px}}
+@media(prefers-reduced-motion:reduce){.exam-viewer{animation:none}.paper-card{transition:none}}

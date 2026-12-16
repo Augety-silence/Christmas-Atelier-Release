@@ -1,0 +1,20 @@
+const assert = require('node:assert/strict');
+const {createSceneLoader} = require('./scene-test-loader.cjs');
+(async()=>{
+ const {load,THREE}=await createSceneLoader();
+ const room=load('src/lib/scene/interior.ts').createInterior({loadAssets:false});await room.readyPromise;
+ room.root.updateMatrixWorld(true);
+ const box=o=>new THREE.Box3().setFromObject(o,true);
+ const bench=room.root.getObjectByName('entry-oak-bench-seat'),pad=room.root.getObjectByName('entry-oatmeal-bench-cushion');
+ assert(bench&&pad);const b=box(bench),p=box(pad);
+ assert(Math.abs(p.min.y-b.max.y)<1e-6,'玄关厚垫直接承托于长凳完成面');
+ assert(p.min.x>b.min.x&&p.max.x<b.max.x&&p.min.z>b.min.z&&p.max.z<b.max.z,'坐垫不越出长凳四边');
+ const kitchen=room.root.getObjectByName('sage-oak-family-kitchen');assert(kitchen);
+ const sink=kitchen.getObjectByName('kitchen-real-hollow-sink');
+ const faucet=kitchen.getObjectByName('kitchen-smooth-brass-faucet');
+ assert.equal(sink.material.metalness,0,'实际水槽使用暖石质面');
+ assert(faucet.material.roughness>=.6&&faucet.material.metalness<=.3,'实际龙头低反光暖色');
+ const pulls=[];kitchen.traverse(o=>{if(o.name==='kitchen-graphite-edge-pulls')pulls.push(o);});
+ assert(pulls.length>0&&pulls.every(o=>o.material.metalness===0),'实际柜门拉手使用木质');
+ console.log(JSON.stringify({benchPadBottom:p.min.y,benchTop:b.max.y,kitchenPulls:pulls.length,sinkMetalness:sink.material.metalness,faucetRoughness:faucet.material.roughness}));
+})().catch(e=>{console.error(e);process.exitCode=1;});

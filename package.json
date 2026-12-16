@@ -1,0 +1,41 @@
+{
+  "name": "christmas-atelier-release",
+  "version": "1.5.6",
+  "private": true,
+  "description": "对外宣传版；私人照片已不可逆模糊",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/check-release-privacy.mjs && tsc --noEmit && vite build && node scripts/prepare-static.mjs",
+    "start": "node scripts/serve-local.mjs",
+    "preview": "node scripts/serve-local.mjs",
+    "test": "node scripts/test-room-look.cjs && node scripts/test-exterior-controls.cjs && node scripts/test-render-movement.cjs && node scripts/test-door-journey.cjs && node scripts/test-floor-journey.cjs && node scripts/test-mac-laptop.cjs && node scripts/test-basement-cozy.cjs && node scripts/test-bedroom-projection.cjs && node scripts/test-basement-detail-audit.cjs && node scripts/test-home-detail-audit.cjs && node scripts/test-exhibit-focus.cjs && node scripts/test-exhibit-layout.cjs && node scripts/test-night-lighting.cjs && node scripts/test-knitted-scarf.cjs && node scripts/test-gifts.cjs && npm run test:revision && npm run test:winter && npm run test:render && npm run test:takeover && npm run test:exploration",
+    "test:revision": "node scripts/test-studio-controls.cjs && node scripts/test-exam-viewer.cjs && node scripts/test-couple-cameras.cjs && node scripts/test-scene-defocus.cjs && node scripts/test-keepsake-display.cjs && node scripts/test-room-interaction.cjs && node scripts/test-ornament-upload-budget.cjs && node scripts/test-memory-display.cjs && node scripts/test-desktop-privacy.cjs && node scripts/test-memory-loading.cjs && node scripts/test-natural-photo-wall.cjs && node scripts/test-upper-soft-ground.cjs && node scripts/test-showcase-material-reuse.cjs && node scripts/test-interaction-shortcuts.cjs && node scripts/test-gift-showcase-fit.cjs && node scripts/test-album-spreads.cjs && node scripts/test-pooh-crystal.cjs && node scripts/test-soft-blanket-contact.cjs && node scripts/test-furniture-surfaces.cjs && node scripts/test-bed-linen-contact.cjs && node scripts/test-scene-presentation.cjs && node scripts/test-couple-album-book.cjs && node scripts/test-entry-accessories.cjs && node scripts/test-schopenhauer-book.cjs && node scripts/test-requested-prop-interactions.cjs && node scripts/test-ferryman-books.cjs && node scripts/test-inspectable-props.cjs && node scripts/test-wall-clock.cjs && node scripts/test-arrival-ui.cjs && node scripts/test-cabin-entry-flow.cjs && node scripts/test-fullscreen-escape.cjs && node scripts/test-static-photo-source.cjs && node scripts/test-bloom-finite.cjs && node scripts/test-lucrece-necklace.cjs && node scripts/test-lucrece-display.cjs && node scripts/test-software-compositor.cjs && node scripts/test-campfire-sound.cjs && node scripts/test-exploration-interaction.cjs && node scripts/test-exploration-ui.cjs",
+    "test:winter": "node scripts/test-neighbourhood.cjs && node scripts/test-winter-porch.cjs && node scripts/test-home-fit.cjs && node scripts/test-sculpted-seating.cjs && node scripts/test-textile-diversity.cjs && node scripts/test-bookshelf-library.cjs && node scripts/test-home-food.cjs && node scripts/test-dessert-platter.cjs && node scripts/test-dessert-interaction.cjs && node scripts/test-nearby-details.cjs && node scripts/test-discovery-journal.cjs && node scripts/test-discovery-config.cjs && node scripts/test-discovery-visibility.cjs && node scripts/test-camera-collision.cjs && node scripts/test-discovery-chime.cjs",
+    "test:render": "node scripts/test-cpu-atmosphere.cjs && node scripts/test-scene-warmup.cjs && node scripts/test-material-micro-surfaces.cjs && node scripts/test-showcase-idle.cjs && node scripts/test-album-motion.cjs && node scripts/test-cinematic-tour.cjs && node scripts/test-film-capture.cjs && node scripts/test-zone01-materials.cjs && node scripts/test-zone02-materials.cjs && node scripts/test-zone03-materials.cjs && node scripts/test-zone04-materials.cjs && node scripts/test-zone05-materials.cjs && node scripts/test-zone06-materials.cjs && node scripts/test-zone07-materials.cjs && node scripts/test-zone08-materials.cjs && node scripts/test-zone09-materials.cjs && node scripts/test-zone10-materials.cjs && node scripts/test-walk-height.cjs && node scripts/test-inspect-scarf-motion.cjs && node scripts/test-entry-hat-finite.cjs",
+    "test:takeover": "node scripts/test-textiles.cjs && node scripts/test-package03-soft-weave.cjs && node scripts/test-package03-cushion-panels.cjs && node scripts/test-package04-pillow-seam.cjs && node scripts/test-package05-desk-batches.cjs && node scripts/test-arc-desk.cjs && node scripts/test-scene-keyboard.cjs && node scripts/test-scene-resource-release.cjs && node scripts/test-package06-food-caps.cjs && node scripts/test-package06-cocoa-continuity.cjs && node scripts/test-entry-scarf-restshape.cjs",
+    "test:exploration": "node scripts/test-exploration-render.cjs && node scripts/test-atmosphere-phase.cjs && node scripts/test-room-look-motion.cjs && node scripts/test-exploration-world.cjs && node scripts/test-exploration-collision.cjs && node scripts/test-mountain-layers.cjs && node scripts/test-cabin-bridge-trail.cjs && node scripts/test-settled-upholstery.cjs && node scripts/test-exterior-view.cjs && node scripts/test-contact-shadow-receivers.cjs && node scripts/test-film-phase-restore.cjs && node scripts/test-bridge-discovery.cjs && node scripts/test-startup-trace.cjs && node scripts/test-bridge-stone.cjs && node scripts/test-plush-field-culling.cjs && node scripts/test-showcase-wheel.cjs && node scripts/test-interaction-interruption.cjs && node scripts/test-pointer-pick-budget.cjs && node scripts/test-fire-spark-lifetime.cjs && node scripts/test-tree-sphere-lod.cjs && node scripts/test-photo-startup-trace.cjs && node scripts/test-software-preparation.cjs && node scripts/test-snow-volume-continuity.cjs && node scripts/test-west-trail-clearance.cjs && node scripts/test-chimney-life.cjs && node scripts/test-preparation-retry.cjs && node scripts/test-creek-fence-clearance.cjs && node scripts/test-bank-stone-snow.cjs && node scripts/test-snow-trail-blend.cjs && node scripts/test-frosted-pine-spray.cjs && node scripts/test-neighbour-trail-clearance.cjs && node scripts/test-neighbour-snow-surface.cjs && node scripts/test-forest-root-contact.cjs && node scripts/test-neighbour-stone-clearance.cjs && node scripts/test-neighbour-trail-opening.cjs && node scripts/test-neighbour-approach.cjs",
+    "test:iteration24": "node scripts/test-natural-footprints.cjs && node scripts/test-journey-continuity.cjs && node scripts/test-journey-cancel-integration.cjs && node scripts/test-night-lighting.cjs && node scripts/test-scoped-material-finish.cjs",
+    "test:privacy": "node scripts/check-release-privacy.mjs"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "lucide-react": "^0.364.0",
+    "react": "~19.2.1",
+    "react-dom": "~19.2.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "~19.2.7",
+    "@types/react-dom": "~19.2.3",
+    "@types/three": "0.170.0",
+    "typescript": "~5.7.3",
+    "vite": "^6.1.0",
+    "tailwindcss": "^3.4.16",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss-animate": "^1.0.7"
+  }
+}

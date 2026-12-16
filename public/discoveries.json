@@ -1,0 +1,137 @@
+[
+  {
+    "id": "snow-tree",
+    "title": "雪夜",
+    "icon": "tree",
+    "zone": "exterior",
+    "position": [
+      0,
+      1.7,
+      4
+    ],
+    "radius": 2,
+    "enabled": true,
+    "condition": "走近圣诞树前的雪地，停留片刻。"
+  },
+  {
+    "id": "cabin-porch",
+    "title": "门廊",
+    "icon": "home",
+    "zone": "exterior",
+    "position": [
+      5.4,
+      1.7,
+      -0.5
+    ],
+    "radius": 1.7,
+    "enabled": true,
+    "condition": "走到木屋门廊，停留片刻；沿雪路向左可到溪桥。"
+  },
+  {
+    "id": "fireplace",
+    "title": "炉边",
+    "icon": "flame",
+    "zone": "interior",
+    "position": [
+      -2.6,
+      1.7,
+      -1.6
+    ],
+    "radius": 1.6,
+    "event": "fireplace",
+    "enabled": true,
+    "condition": "在屋内开启炉火，或走近壁炉停留片刻。"
+  },
+  {
+    "id": "our-album",
+    "title": "相册",
+    "icon": "album",
+    "zone": "interior",
+    "event": "album",
+    "radius": 1.4,
+    "enabled": true,
+    "condition": "在屋内打开照片墙，或打开底部「回忆」中的相册。"
+  },
+  {
+    "id": "500-days",
+    "title": "500天",
+    "icon": "gem",
+    "zone": "interior",
+    "event": "necklace",
+    "radius": 1.4,
+    "enabled": true,
+    "condition": "在一楼展柜里，拿起查看珍珠土星环项链。"
+  },
+  {
+    "id": "movie-night",
+    "title": "电影夜",
+    "icon": "film",
+    "zone": "basement",
+    "position": [
+      -3.7,
+      1.7,
+      1
+    ],
+    "event": "basement",
+    "radius": 2,
+    "enabled": true,
+    "condition": "走下楼梯进入地下室，即可解锁电影夜。"
+  },
+  {
+    "id": "reading-corner",
+    "title": "书香",
+    "icon": "book",
+    "zone": "interior",
+    "position": [
+      -4.5,
+      1.7,
+      -1.3
+    ],
+    "radius": 1.5,
+    "enabled": true,
+    "condition": "走到一楼窗边阅读椅旁，停留片刻。"
+  },
+  {
+    "id": "home-dinner",
+    "title": "晚餐",
+    "icon": "cake",
+    "zone": "interior",
+    "position": [
+      -4.2,
+      1.7,
+      3.8
+    ],
+    "radius": 1.4,
+    "enabled": true,
+    "condition": "走近厨房备餐台，停留片刻。"
+  },
+  {
+    "id": "frozen-bridge",
+    "title": "溪桥",
+    "icon": "star",
+    "zone": "exterior",
+    "position": [
+      -12.273181289518343,
+      1.7975098609924316,
+      4.204102491029518
+    ],
+    "radius": 2,
+    "enabled": true,
+    "condition": "从门廊沿雪路向左，走到溪桥停留片刻。"
+  },
+  {
+    "id": "custom-memory-1",
+    "title": "彩蛋",
+    "icon": "star",
+    "zone": "interior",
+    "position": [
+      0,
+      1.7,
+      2
+    ],
+    "radius": 1,
+    "content": "",
+    "enabled": false,
+    "condition": "填写这个彩蛋的完成条件。"
+  }
+]

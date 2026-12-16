@@ -1,0 +1,403 @@
+{
+  "edition": "release",
+  "originals_included": false,
+  "strategy": "long-edge-16px + gaussian-1.8 + resample",
+  "files": [
+    {
+      "path": "src/assets/memories/couple/photo-01.webp",
+      "sha256": "e1924f60595ea103cf214b3751fbec5aab18e287d7edb4a645e0e4341e3cc622",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-02.webp",
+      "sha256": "274deb318994a6ed59598affc8df25bbb4a1c5da93f86ebac9a20f150997e9c6",
+      "width": 1376,
+      "height": 768
+    },
+    {
+      "path": "src/assets/memories/couple/photo-03.webp",
+      "sha256": "209e3ed9fa8a4e53c3c0db92a12401acf2a177db6cc301166f95d15fe75b8b5e",
+      "width": 1376,
+      "height": 768
+    },
+    {
+      "path": "src/assets/memories/couple/photo-04.webp",
+      "sha256": "b42a7eae2c086291b82759359b0ae222175c9354ffd77d7cd71adbe26f465003",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-05.webp",
+      "sha256": "ed336d6b3554a8946d33ed6c03408f72d1c73e06086ee666ffb0563a63e0641c",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-06.webp",
+      "sha256": "638bac69c0488b389457d34cdd769cf9a6f3b70a93481a5bff8194b5ef225533",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-07.webp",
+      "sha256": "765c6962e1b1b9743b6437282f3c5155dd5fc56cb53092be6b748e8395f782e0",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-08.webp",
+      "sha256": "3296b696d145495903e11bd694a79ac3f9a33902647366361eed266a4bc6ca3e",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-09.webp",
+      "sha256": "1a9b3bfb60a00844b1b3377a2a8ffbeea797566366dbf768376558557226980d",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-10.webp",
+      "sha256": "781636275ac99427821a15dce4ee4adda9720e40add4fd220a2f2fb7b94ebab9",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-11.webp",
+      "sha256": "e19d4b15212693cfa698894402157254389883e7480f24fd3a1ff961af5e0a73",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-12.webp",
+      "sha256": "9010eef0d4a90fa79d2510b12998546db7e504ecfeb2a6834e65885a7141782b",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-13.webp",
+      "sha256": "64ca3b7b1fb89ed2dc8ebbeb80780099316a026a69ddd253fa4df549101f82f8",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-14.webp",
+      "sha256": "4465d6b532b01174e84211fd37efc5b4f66dccde44a64a5c183d3e7934a678d8",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-15.webp",
+      "sha256": "513ac3b4d9029db3287f5c40833f4409558aa8fcbbc4f2847cec9180eb1d1384",
+      "width": 1376,
+      "height": 768
+    },
+    {
+      "path": "src/assets/memories/couple/photo-16.webp",
+      "sha256": "3e8d267b10d12434e913aa8ebcb41d456688b9c7dd79e942db2d608d23e6c4b6",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-17.webp",
+      "sha256": "3c4deea80bd224c83e1df4aef71a6182ec1ce55e2dfa040036a240668dbd89ae",
+      "width": 1200,
+      "height": 896
+    },
+    {
+      "path": "src/assets/memories/couple/photo-18.webp",
+      "sha256": "689f98b8a0ee9d876398be5858613dd473f5f5bf3074bcb81658da4450ce550b",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-19.webp",
+      "sha256": "e7d9278e393d464cdd0ae502f8d63d8c26986ef487bdcc8bcf72587fbf438989",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-20.webp",
+      "sha256": "03eead3052919c75e6b90d703c4e231283d5ea16ea374437d8970ae85bab1e98",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-21.webp",
+      "sha256": "485882ca5f162734e17db394f421cd61a55d0fe35aef6f93a2ee7d56d9982eb3",
+      "width": 1200,
+      "height": 896
+    },
+    {
+      "path": "src/assets/memories/couple/photo-22.webp",
+      "sha256": "2ce759315b66d223ad6c098332658369dffdbcab399f985764e676eb3708d880",
+      "width": 1264,
+      "height": 848
+    },
+    {
+      "path": "src/assets/memories/couple/photo-23.webp",
+      "sha256": "ac6179c7ce175a622aa9085eece300c38d012c22aa25038e3f49ed016a8cfcd3",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-24.webp",
+      "sha256": "a9dd9df7f710fbe798ebbe42757718195707a6f36efdc5b6ee92feae98252483",
+      "width": 1264,
+      "height": 848
+    },
+    {
+      "path": "src/assets/memories/couple/photo-25.webp",
+      "sha256": "daeef9c17c3466992da39d9c7adb374f8960cb7d3ca3fb82e331d9a7e023886e",
+      "width": 1200,
+      "height": 896
+    },
+    {
+      "path": "src/assets/memories/couple/photo-26.webp",
+      "sha256": "abe3c0eab4704f86dd46d694a155e1d2482456dd54a35b03f5a52850716a50b5",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-27.webp",
+      "sha256": "4fdf49327b98d6f7bbc5f8b413695302f6d3987c98a4c338563acfe9371da9e0",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-28.webp",
+      "sha256": "1f31413f41abb3b89187f8ba8cbeae4f1c294c439c8d56dd02f7c0eb3911e172",
+      "width": 1376,
+      "height": 768
+    },
+    {
+      "path": "src/assets/memories/couple/photo-29.webp",
+      "sha256": "0fb64e99308835939590aed26d29c60608b9bfd1071f474d341d1aa4d20355d1",
+      "width": 1264,
+      "height": 848
+    },
+    {
+      "path": "src/assets/memories/couple/photo-30.webp",
+      "sha256": "29a05cc2a00bfb486e87e5294281217814569a886122f7aec7905752d76ccd0e",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-31.webp",
+      "sha256": "755be4c974732b2b18b70eb7d29885aa6e6ff2bc48fa281829568b7b1c8a3eb6",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-32.webp",
+      "sha256": "c230666cd78df9d257ef74454d886c22242ab87b6eb3d3d7ee13505cd3a68bab",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-33.webp",
+      "sha256": "0cd5b21cd4ee0eac3bb58f14260a45cb96b58e160f2d61adb63fc1133af578d7",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-34.webp",
+      "sha256": "65c79f6164d4174362cfd65d1a4590b9809a502f37ad389878d4e80688aeda8c",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-35.webp",
+      "sha256": "3f86a773bd7c5d439444fe3d63da783ca5093c5958d327f87563b6f70ac18339",
+      "width": 1264,
+      "height": 848
+    },
+    {
+      "path": "src/assets/memories/couple/photo-36.webp",
+      "sha256": "91d68be5ecae7c01eef59f6a0e632f01a10dc69cfc7ebb02b8963268af186ade",
+      "width": 1200,
+      "height": 896
+    },
+    {
+      "path": "src/assets/memories/couple/photo-37.webp",
+      "sha256": "d9435c448b7c6180e7e54ab971b92ac03bdd7c800c0966e2e4513d07bb2f304a",
+      "width": 1376,
+      "height": 768
+    },
+    {
+      "path": "src/assets/memories/couple/photo-38.webp",
+      "sha256": "d2bdda89ae7986851b183f87cf6dadf5100ce8d4f227eed278957526ed51ddc9",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-39.webp",
+      "sha256": "5173a8f4043599d9a6a2efc5eee85bef7ebc9e6d4dc56443b027a038a9fad1be",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-40.webp",
+      "sha256": "0e2811a6d825b37531adcc11767903de048707658f25c68f5d0ec51e9d63aebd",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-41.webp",
+      "sha256": "eec3c7128b99bfe8342188f5fd2a353f3696b13faf450e95ed6443877aa44410",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-42.webp",
+      "sha256": "6842fa3888569b05f33f2237897e019d8d00c614157b1f1ca71df3c1357161d0",
+      "width": 688,
+      "height": 1536
+    },
+    {
+      "path": "src/assets/memories/couple/photo-43.webp",
+      "sha256": "91fff73c88a8b887dc77a375a577e32e331f6a9f398ba19e5999dc737417f16a",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-44.webp",
+      "sha256": "d93fb6d0123bbdd1112023fff51a238aa718660f13f568c6eaca7a6ca1ce165e",
+      "width": 1376,
+      "height": 768
+    },
+    {
+      "path": "src/assets/memories/couple/photo-45.webp",
+      "sha256": "96cc058cdbde60c338cbcb8689504d3b0be23eb2d8fed521b489384d4b296b78",
+      "width": 896,
+      "height": 1200
+    },
+    {
+      "path": "src/assets/memories/couple/photo-46.webp",
+      "sha256": "1a103afaa4ed39689038e5995fc4d950c748527130cffccd59db26632d3e03b7",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-47.webp",
+      "sha256": "dd84f0ecf83904bc57c216d4e4a2e9bc98f7aaf4d2fdce4a918eff49ecaf87a0",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-48.webp",
+      "sha256": "1d8f3f7b5c488339c9ec73f4d55378087e6adc1a58d7383d714316f134c60338",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/couple/photo-49.webp",
+      "sha256": "8dae0d64182514db82c7a07312872d299b6d17644cba1550c0e6839eff110756",
+      "width": 1200,
+      "height": 896
+    },
+    {
+      "path": "src/assets/memories/couple/photo-50.webp",
+      "sha256": "d5e3e96732b79299154608a2ce0849f7f44b37d96a540f3a60c57a890489aa62",
+      "width": 768,
+      "height": 1376
+    },
+    {
+      "path": "src/assets/memories/album/back-cover.webp",
+      "sha256": "014b0e2678c18a1793b0ec3e09728b1cb9e1ed89f666012d446489225b4cdf49",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "src/assets/memories/album/front-cover.webp",
+      "sha256": "71f88c3d96e8e3b5581c426b9002d6d99c29a1328ec8a2cf334e26575c6bdf2d",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "src/assets/presets/amber.jpg",
+      "sha256": "210d8c7a9853946cd9c6a80d5a3d63f326cc353830b650cb212e8e95c0c1d290",
+      "width": 256,
+      "height": 168
+    },
+    {
+      "path": "src/assets/presets/hearth.jpg",
+      "sha256": "5743097ce849d85f641407821f752d08e46081c97ea525b5c42bd78d5ec01f13",
+      "width": 256,
+      "height": 168
+    },
+    {
+      "path": "src/assets/presets/letter.jpg",
+      "sha256": "8d489977c5ba10bf035a52c66712d7768169d15b9bc74075b996f919bbe8c55e",
+      "width": 256,
+      "height": 168
+    },
+    {
+      "path": "src/assets/presets/midnight.jpg",
+      "sha256": "36ccd446fa585098805febe8c06f6db658dc7a35a90efd180431260a8a0d52cb",
+      "width": 256,
+      "height": 168
+    },
+    {
+      "path": "src/assets/presets/velvet.jpg",
+      "sha256": "c20548d41842d7d7b902a4d19340ea2439d6e9071617726ced57706dd46f6ce6",
+      "width": 256,
+      "height": 168
+    },
+    {
+      "path": "src/assets/presets/wish.jpg",
+      "sha256": "e4fd32a5d247c4f75c17f76d4690de29eb1ddaa70d7431b91f74b086f75b0ea2",
+      "width": 256,
+      "height": 168
+    },
+    {
+      "path": "src/assets/desk/cet6-annotated-01.jpg",
+      "sha256": "705065520fc88a2c0632704315c7884fe28be6df38e15e2ab67dc3bb3e78499d",
+      "width": 1280,
+      "height": 1811
+    },
+    {
+      "path": "src/assets/desk/cet6-annotated-02.jpg",
+      "sha256": "85ccf1b418f0e5160ee8853e33adab2c9f6dfff69d685881cdb47b87fb39d19e",
+      "width": 1280,
+      "height": 1810
+    },
+    {
+      "path": "src/assets/desk/cet6-annotated-03.jpg",
+      "sha256": "5ba2d8d010a68ce05483916fe2ffa18731f167bc288d9a95b5765e66610d38be",
+      "width": 1280,
+      "height": 1811
+    },
+    {
+      "path": "src/assets/desk/cet6-annotated-04.jpg",
+      "sha256": "59f0e8dcd84f961fbefdc539ad967503acdfe1d52e547c61b63c0c29768e58d2",
+      "width": 1280,
+      "height": 1812
+    },
+    {
+      "path": "src/assets/desk/cet6-june-2026.png",
+      "sha256": "7b11c8fe8739a960432a30679b1172c3c82ba6fec727cb943d0f12d391b7f5d9",
+      "width": 906,
+      "height": 1104
+    },
+    {
+      "path": "src/assets/desk/cet6-writing-notes.jpg",
+      "sha256": "fbe73341e9c3ab8c773c9f4953bb8bca7bf7bad063c3325ad01180dd3b9dc5a5",
+      "width": 1280,
+      "height": 1809
+    },
+    {
+      "path": "src/assets/desk/study-desktop-blurred.png",
+      "sha256": "7727f7824f108423072d979f0433302e9683d242799b23584550f97bbd26038e",
+      "width": 1470,
+      "height": 871
+    },
+    {
+      "path": "public/preview.jpg",
+      "sha256": "eaed569cefc72a0e734f29f61e86f48cdd5147a89cb2c29b43a389b6348c20ff",
+      "width": 1200,
+      "height": 566
+    }
+  ]
+}
