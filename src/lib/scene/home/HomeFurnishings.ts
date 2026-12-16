@@ -679,6 +679,7 @@ export function createGlassDisplayCabinet(
     root.add(item);
   }
   necklaceStand.userData.supportPlane = necklaceSlot.position.y;
+  necklaceStand.userData.collectibleTarget = necklace.name;
   // 台座不加入 supportSurface 拾取集合；拿起时只展示完整项链。
   markSupported(necklace, new THREE.Box3().setFromObject(necklace, true).min.y, necklaceStand.name);
   necklace.userData.dynamic = true;

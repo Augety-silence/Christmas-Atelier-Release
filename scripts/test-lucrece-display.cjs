@@ -1,4 +1,7 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const ts = require('typescript');
 const { createSceneLoader } = require('./scene-test-loader.cjs');
 
 (async () => {
@@ -33,6 +36,38 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   let owner = hit.object;
   while (owner.parent !== cabinet) owner = owner.parent;
   assert.equal(owner, necklace, '命中珍珠选择项链本体');
+  const source = ts.createSourceFile('engine.ts', fs.readFileSync('src/lib/scene/engine.ts','utf8'),ts.ScriptTarget.Latest,true);
+  const definition = source.statements.find(n => ts.isClassDeclaration(n) && n.name?.text === 'ChristmasScene');
+  const names = ['pickVisibleRoomHit','pickExhibit','pickCollectible','collectibleDistance'];
+  const members = definition.members.filter(n => n.name && names.includes(n.name.getText(source)));
+  assert.equal(members.length,names.length);
+  const exported = {};
+  vm.runInNewContext(ts.transpileModule(`export class Probe {${members.map(n=>n.getText(source)).join('\n')}}`,{
+    compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022},
+  }).outputText,{exports:exported,THREE});
+  const room = new THREE.Group(), wall = new THREE.Group();room.add(cabinet,wall);
+  cabinet.userData.exhibitId='cabinet';
+  const probe = new exported.Probe();
+  Object.assign(probe,{inside:true,underground:false,interior:{root:room,wall:{root:wall}},raycaster:new THREE.Raycaster()});
+  room.updateMatrixWorld(true);
+  let standSelections=0;
+  for(let x=1;x<9;x++)for(let y=1;y<9;y++){
+    const origin=new THREE.Vector3(standBox.min.x+(standBox.max.x-standBox.min.x)*x/9,
+      standBox.min.y+(standBox.max.y-standBox.min.y)*y/9,standBox.max.z+.5);
+    probe.raycaster.set(origin,new THREE.Vector3(0,0,-1));
+    if(probe.raycaster.intersectObject(necklace,true).length || !probe.raycaster.intersectObject(stand,true).length)continue;
+    const obstruction=probe.pickVisibleRoomHit();
+    if(!obstruction || !stand.getObjectById(obstruction.object.id))continue;
+    assert.equal(probe.pickCollectible(),necklace,'点击没有珍珠的绒面区域也选择项链');
+    assert(Number.isFinite(probe.collectibleDistance(necklace,obstruction)),'台座不能被判成项链的遮挡');
+    assert.equal(probe.pickExhibit(obstruction)?.id,'cabinet','正常点击可进入展柜的拿起流程');
+    const blocker = new THREE.Mesh(new THREE.BoxGeometry(.04,.04,.02),new THREE.MeshBasicMaterial());
+    blocker.position.copy(obstruction.point).add(new THREE.Vector3(0,0,.15));room.add(blocker);room.updateMatrixWorld(true);
+    assert.equal(probe.collectibleDistance(necklace,probe.pickVisibleRoomHit()),Infinity,'其他真实物体仍会遮挡项链');
+    assert.equal(probe.pickExhibit(probe.pickVisibleRoomHit()),null,'不能穿过遮挡拿取');
+    room.remove(blocker);blocker.geometry.dispose();blocker.material.dispose();standSelections++;
+  }
+  assert(standSelections>=5,'覆盖多个绒面点击位置，不能要求用户精确点击毫米级珍珠');
   const { GiftShowcase } = load('src/lib/scene/GiftShowcase.ts');
   const showcase = new GiftShowcase();
   const detailScene = new THREE.Scene();

@@ -855,16 +855,24 @@ export class ChristmasScene {
   }
   private pickCollectible() {
     const cabinet = this.interior.root.getObjectByName('glass-memory-display-cabinet');
-    const collectibles = cabinet?.children.filter(child => child.userData.supportSurface) || [];
+    const collectibles = cabinet?.children.filter(child =>
+      child.userData.supportSurface || child.userData.collectibleTarget) || [];
     if (!collectibles.length) return undefined;
     let content: THREE.Object3D | undefined = this.raycaster.intersectObjects(collectibles, true)
       .find(hit => !(hit.object instanceof THREE.Points))?.object;
     while (content && content.parent !== cabinet) content = content.parent || undefined;
+    if (content?.userData.collectibleTarget) {
+      const target = content.userData.collectibleTarget;
+      content = cabinet?.children.find(child => child.name === target &&
+        child.userData.supportSurface && child.userData.inspectable);
+    }
     return content;
   }
   private collectibleDistance(content?: THREE.Object3D, obstruction?: THREE.Intersection | null) {
     if (!content) return Infinity;
-    const hit = this.raycaster.intersectObject(content, true)
+    const targets = [content, ...(content.parent?.children.filter(child =>
+      child.userData.collectibleTarget === content.name) || [])];
+    const hit = this.raycaster.intersectObjects(targets, true)
       .find(candidate => !(candidate.object instanceof THREE.Points));
     if (obstruction === undefined) obstruction = this.pickVisibleRoomHit();
     if (!hit || (obstruction && obstruction.distance + 0.001 < hit.distance)) return Infinity;
