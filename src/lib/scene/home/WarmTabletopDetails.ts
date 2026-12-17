@@ -48,12 +48,14 @@ function napkin() {
   const positions: number[] = [], indices: number[] = [];
   const row = nx + 1, layer = row * (nz + 1);
   const height = (x: number, z: number) => .0025 +
-    .0024 * Math.exp(-(((x + .018) / .026) ** 2)) * (.6 + .4 * Math.cos(z * 12)) +
-    .0014 * Math.sin(z * 24 + x * 8) ** 2;
+    .0065 * Math.exp(-(((x + .018) / .027) ** 2)) * (.6 + .4 * Math.cos(z * 12)) +
+    .0018 * Math.sin(z * 24 + x * 8) ** 2 +
+    .015 * Math.max(0, x / w * 2) ** 4 * Math.max(0, -z / d * 2) ** 4;
   for (let side = 0; side < 2; side++) {
     for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
       const x = (i / nx - .5) * w, z = (j / nz - .5) * d;
-      positions.push(x + (side ? .0015 * j / nz : 0), side ? height(x, z) : 0, z);
+      const edgeWave = .0018 * Math.sin(x * 36 + .7) * (Math.abs(z) / (d / 2)) ** 8;
+      positions.push(x + (side ? .0015 * j / nz : 0), side ? height(x, z) : 0, z + edgeWave);
     }
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const a = side * layer + j * row + i, b = a + 1, c = a + row, e = c + 1;
@@ -74,12 +76,13 @@ function napkin() {
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setIndex(indices); geometry.computeVertexNormals();
   fitSurfaceUV(geometry, .08, .08);
-  add(root, 'napkin-soft-folded-linen', geometry, textileSurface('#d9cbb3', 'linen'));
+  add(root, 'napkin-soft-folded-linen', geometry, textileSurface('#c9c1a7', 'linen'));
   const seams: THREE.BufferGeometry[] = [];
   for (const z of [-d / 2 + .004, d / 2 - .004]) {
     const points = Array.from({ length: 25 }, (_, i) => {
       const x = (i / 24 - .5) * (w - .008);
-      return new THREE.Vector3(x, height(x, z) + .0003, z);
+      return new THREE.Vector3(x, height(x, z) + .0003,
+        z + .0018 * Math.sin(x * 36 + .7) * (Math.abs(z) / (d / 2)) ** 8);
     });
     seams.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 24, .00035, 4, false));
   }
@@ -127,10 +130,13 @@ export function addLivingTabletopDetails(table: THREE.Group, cup: THREE.Group) {
   cup.userData.supportY = cup.position.y;
   cup.userData.supportSurface = { y: cup.position.y, name: 'living-drink-coaster' };
   const spoon = new THREE.Group(); spoon.name = 'living-teaspoon';
-  const bowl = new THREE.SphereGeometry(1, 20, 10); bowl.scale(.009,.0015,.015);
+  const bowl = vessel([[0,0],[.004,0],[.008,.0008],[.009,.0028],
+    [.0085,.0033],[.0076,.0015],[.0035,.0007],[0,.0007]]);
+  bowl.scale(1,1,1.55);
   const handle = new THREE.CylinderGeometry(.0018,.0024,.09,8);
   handle.rotateX(Math.PI / 2).translate(0,0,.054);
-  add(spoon, 'teaspoon-soft-brushed-brass', join([bowl,handle]), brass);
+  add(spoon, 'teaspoon-soft-brushed-metal', join([bowl,handle]),
+    new THREE.MeshStandardMaterial({ color:'#bdb6a5',metalness:.72,roughness:.42 }));
   place(table, spoon, .425, -.345, -.32);
   place(table, napkin(), -.40, .225, -.15);
   place(table, budVase(), .025, .525, -.16);
