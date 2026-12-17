@@ -4,6 +4,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { fitSurfaceUV, woodSurface } from '../materials';
 import { createFerrymanBook, type FerrymanVolume } from '../props/FerrymanBooks';
 import { createMacLaptop } from '../props/MacLaptop';
+import { addDeskTabletopDetails } from './WarmTabletopDetails';
 import {
   COMPUTER_EGG_ID,
   addExamPapers,
@@ -457,6 +458,7 @@ export function createArcMemoryDesk(
   screen.material.color.set('#b9babc');
   root.add(laptop);
   adjustableLamp(root, brass);
+  addDeskTabletopDetails(root);
 
   const colliderMaterial = new THREE.MeshBasicMaterial();
   for (const [index, x, z, w, d] of [

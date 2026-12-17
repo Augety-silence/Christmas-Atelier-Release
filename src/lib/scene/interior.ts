@@ -6,6 +6,7 @@ import { PhotoWall } from './PhotoWall';
 import { createFireplace } from './fireplace';
 import { addHomeLayout } from './home/HomeLayout';
 import { addHotDrinkSteam } from './home/HotDrinkSteam';
+import { addLivingTabletopDetails } from './home/WarmTabletopDetails';
 import { addWinterWindowDetails } from './home/WinterWindow';
 import { placeAgainstSurface, restOnFloor } from './home/FurniturePlacement';
 import { createModernSofa, createModernCoffeeTable } from './home/ImportedFurniture';
@@ -340,7 +341,7 @@ export function createInterior(
   table.add(tableAlbum);
   const candle = createCandle({ name: 'table-candle' });
   candle.root.position.set(-.16, tableTop, .35);
-  candle.setBurning(false);
+  candle.setBurning(true);
   table.add(candle.root);
   const hotDrink = createCoffeeCup();
   hotDrink.name = 'table-hot-drink';
@@ -349,6 +350,7 @@ export function createInterior(
   hotDrink.rotation.y = -.55;
   hotDrink.userData.supportY = tableTop;
   table.add(hotDrink);
+  addLivingTabletopDetails(table, hotDrink);
   const snacks = root.getObjectByName('snacks-plate');
   if (snacks) {
     snacks.position.set(.29, tableTop, .19);
