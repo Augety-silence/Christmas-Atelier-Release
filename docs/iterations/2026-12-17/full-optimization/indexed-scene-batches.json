@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "reports": [
+    {
+      "name": "",
+      "before": {
+        "meshes": 445,
+        "triangles": 326748,
+        "vertices": 111348,
+        "uniqueGeometryBytes": 4116800
+      },
+      "baseline": {
+        "meshes": 246,
+        "triangles": 326748,
+        "vertices": 147545,
+        "uniqueGeometryBytes": 5177880
+      },
+      "after": {
+        "meshes": 246,
+        "triangles": 326748,
+        "vertices": 111732,
+        "uniqueGeometryBytes": 4130168
+      },
+      "eligible": {
+        "before": 231,
+        "baseline": 32,
+        "after": 32
+      },
+      "savedGeometryBytes": 1047712
+    },
+    {
+      "name": "upper-home",
+      "before": {
+        "meshes": 664,
+        "triangles": 1293286,
+        "vertices": 2192867,
+        "uniqueGeometryBytes": 81798452
+      },
+      "baseline": {
+        "meshes": 480,
+        "triangles": 1293286,
+        "vertices": 2371350,
+        "uniqueGeometryBytes": 88622020
+      },
+      "after": {
+        "meshes": 480,
+        "triangles": 1293286,
+        "vertices": 2192867,
+        "uniqueGeometryBytes": 81805508
+      },
+      "eligible": {
+        "before": 246,
+        "baseline": 62,
+        "after": 62
+      },
+      "savedGeometryBytes": 6816512
+    },
+    {
+      "name": "basement",
+      "before": {
+        "meshes": 191,
+        "triangles": 465610,
+        "vertices": 711540,
+        "uniqueGeometryBytes": 32110964
+      },
+      "baseline": {
+        "meshes": 139,
+        "triangles": 465610,
+        "vertices": 717433,
+        "uniqueGeometryBytes": 32284828
+      },
+      "after": {
+        "meshes": 139,
+        "triangles": 465610,
+        "vertices": 711540,
+        "uniqueGeometryBytes": 32111756
+      },
+      "eligible": {
+        "before": 120,
+        "baseline": 68,
+        "after": 68
+      },
+      "savedGeometryBytes": 173072
+    }
+  ],
+  "baselineSourceCompared": true,
+  "note": "默认比较同批次展开顶点缓冲；可传入旧renderBudget源码实测版本对比。场景全几何含隐藏模型，不含GPU驱动、阴影及后处理，不等于帧率"
+}

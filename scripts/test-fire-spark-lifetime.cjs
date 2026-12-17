@@ -47,8 +47,13 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   let meshes = 0, points = 0, lights = 0;
   fireplace.root.traverse(object => { meshes += Number(Boolean(object.isMesh));
     points += Number(Boolean(object.isPoints)); lights += Number(Boolean(object.isLight)); });
-  // 当前附件基线已把静态壁炉零件合批为37个mesh；寿命补丁不改变该结构。
-  assert.equal(meshes, 37); assert.equal(points, 1); assert.equal(lights, 1, '不增加网格、火星批次或灯');
+  // 羊毛袜独立使用四个实例批次，原37个壁炉mesh和火星结构仍单独验证。
+  let stockingMeshes = 0;
+  fireplace.root.getObjectByName('mantel-wool-stockings')?.traverse(object => {
+    stockingMeshes += Number(Boolean(object.isMesh));
+  });
+  assert.equal(stockingMeshes, 4);
+  assert.equal(meshes - stockingMeshes, 37); assert.equal(points, 1); assert.equal(lights, 1, '原壁炉网格、火星批次和灯保持');
   const shader = { vertexShader: THREE.ShaderLib.points.vertexShader,
     fragmentShader: THREE.ShaderLib.points.fragmentShader, uniforms: {} };
   material.onBeforeCompile(shader, {});

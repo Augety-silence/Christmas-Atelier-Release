@@ -10,6 +10,7 @@ import { clearNeighbourTrail } from './exterior/NeighbourTrailClearance';
 import { createForestRootContact } from './exterior/ForestRootContact';
 import { clearNeighbourTrailStones } from './exterior/NeighbourStoneClearance';
 import { openNeighbourTrailFence } from './exterior/NeighbourTrailOpening';
+import { fillLandscapeMicroSurfacePixels } from './exterior/LandscapeMicroSurface';
 
 const noise = new ImprovedNoise();
 let granularSurface: THREE.DataTexture | undefined;
@@ -19,16 +20,7 @@ function landscapeMicroSurface() {
   if (granularSurface) return granularSurface;
   const size = 256;
   const pixels = new Uint8Array(size * size * 4);
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const u = x / size * Math.PI * 2, v = y / size * Math.PI * 2;
-    const grain = Math.sin(u * 43 + Math.sin(v * 11)) * Math.sin(v * 47 + Math.sin(u * 7));
-    const soft = Math.cos(u * 9 + v * 13) * Math.cos(v * 17 - u * 5);
-    const i = (y * size + x) * 4;
-    pixels[i] = Math.round(128 + grain * 9 + soft * 4);
-    pixels[i + 1] = Math.round(244 + grain * 3);
-    pixels[i + 2] = 128;
-    pixels[i + 3] = 255;
-  }
+  fillLandscapeMicroSurfacePixels(pixels, size);
   granularSurface = new THREE.DataTexture(pixels, size, size, THREE.RGBAFormat);
   granularSurface.name = 'landscape-granular-linear-micro-surface';
   granularSurface.colorSpace = THREE.NoColorSpace;
@@ -413,6 +405,9 @@ export function createLandscape() {
     walkObstacles: exploration.walkObstacles,
     exploration,
     setWorld,
-    update: chalet.update,
+    update(time: number) {
+      chalet.update(time);
+      neighbourhood.update(time);
+    },
   };
 }

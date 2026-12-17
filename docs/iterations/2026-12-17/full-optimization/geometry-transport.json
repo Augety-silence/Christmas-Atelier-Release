@@ -1,0 +1,95 @@
+{
+  "models": [
+    {
+      "model": "lounge",
+      "vertices": 23730,
+      "triangles": 19552,
+      "attributes": 3,
+      "rawBytes": 993984,
+      "gzipBytes": 538457,
+      "originalJsonBytes": 1326123,
+      "originalJsonGzipBytes": 657927,
+      "packedJsonBytes": 926,
+      "exactBytes": true
+    },
+    {
+      "model": "sofa",
+      "vertices": 11936,
+      "triangles": 19322,
+      "attributes": 3,
+      "rawBytes": 613816,
+      "gzipBytes": 288649,
+      "originalJsonBytes": 819324,
+      "originalJsonGzipBytes": 421545,
+      "packedJsonBytes": 1006,
+      "exactBytes": true
+    },
+    {
+      "model": "armchair",
+      "vertices": 12790,
+      "triangles": 19108,
+      "attributes": 3,
+      "rawBytes": 638576,
+      "gzipBytes": 309335,
+      "originalJsonBytes": 852222,
+      "originalJsonGzipBytes": 446212,
+      "packedJsonBytes": 909,
+      "exactBytes": true
+    },
+    {
+      "model": "coffee-table",
+      "vertices": 3339,
+      "triangles": 4044,
+      "attributes": 3,
+      "rawBytes": 155376,
+      "gzipBytes": 70057,
+      "originalJsonBytes": 208004,
+      "originalJsonGzipBytes": 87410,
+      "packedJsonBytes": 969,
+      "exactBytes": true
+    },
+    {
+      "model": "sideboard",
+      "vertices": 31535,
+      "triangles": 24976,
+      "attributes": 9,
+      "rawBytes": 1308832,
+      "gzipBytes": 413303,
+      "originalJsonBytes": 1746914,
+      "originalJsonGzipBytes": 481434,
+      "packedJsonBytes": 2186,
+      "exactBytes": true
+    },
+    {
+      "model": "ottoman",
+      "vertices": 2805,
+      "triangles": 4240,
+      "attributes": 3,
+      "rawBytes": 140640,
+      "gzipBytes": 73438,
+      "originalJsonBytes": 188395,
+      "originalJsonGzipBytes": 95607,
+      "packedJsonBytes": 987,
+      "exactBytes": true
+    },
+    {
+      "model": "floor-lamp",
+      "vertices": 12803,
+      "triangles": 18784,
+      "attributes": 3,
+      "rawBytes": 635104,
+      "gzipBytes": 302706,
+      "originalJsonBytes": 847596,
+      "originalJsonGzipBytes": 431479,
+      "packedJsonBytes": 919,
+      "exactBytes": true
+    }
+  ],
+  "total": {
+    "originalJsonBytes": 5988578,
+    "originalJsonGzipBytes": 2621614,
+    "binaryGzipBytes": 1995945,
+    "metadataBytes": 7902,
+    "originalVerticesPreserved": true
+  }
+}

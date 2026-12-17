@@ -43,8 +43,8 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
     '圈出的茶具已移除',
   );
   assert(
-    Math.abs(laptop.userData.presentationScale - 1.18) < 1e-6,
-    '转角Mac展示体量放大18%',
+    Math.abs(laptop.userData.presentationScale - 16 / 13) < 1e-6,
+    '转角Mac沿用已确认的16英寸实际比例',
   );
   const papers = desk.children.filter(o =>
     o.name.startsWith('cet6-exam-paper-'),
@@ -85,8 +85,11 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
       assert(!bounds.intersectsBox(box(get(part))), '纸张与显示器实体分开');
   }
   assert(
-    box(monitor).getSize(new THREE.Vector3()).x > 0.9,
-    '中央显示器明显大于Mac',
+    Math.abs(box(monitor).getSize(new THREE.Vector3()).x - 0.624) < 0.001 &&
+      monitor.userData.screenDiagonalInches > 27 &&
+      monitor.userData.screenDiagonalInches < 28 &&
+      monitor.userData.screenDiagonalInches > laptop.userData.screenDiagonalInches * 1.6,
+    '中央显示器沿用约62.4厘米宽的27英寸规格，并明显大于16英寸Mac',
   );
   const laptopBounds = box(laptop);
   const top = box(desktop).max.y;

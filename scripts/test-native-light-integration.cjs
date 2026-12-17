@@ -27,7 +27,9 @@ async function runMode(nativeCandidate) {
   vm.runInNewContext(ts.transpileModule(candidateSource, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText, { exports: api, document, THREE,
-    require: name => name === './SceneFilmCapture' ? film : THREE,
+    require: name => name === './SceneFilmCapture' ? film : name === './CaptureAntialias'
+      ? load('src/lib/scene/CaptureAntialias.ts') : name === './renderBudget'
+        ? load('src/lib/scene/renderBudget.ts') : THREE,
     window: { addEventListener() {}, removeEventListener() {} },
   });
   const tree = load('src/lib/scene/tree.ts').createTree(false);
@@ -53,14 +55,14 @@ async function runMode(nativeCandidate) {
     showcase: { active: false, close: noop, update: noop, resize: noop }, pendingGift: '',
     inside: false, underground: false, settings: { scattered: false, snow: 35 }, scattering: false,
     reducedMotion: { matches: false }, softwareRendering: false,
-    host: { style: { pointerEvents: '' } }, elapsed: 11.4, manualExploration: true,
+    host: { clientWidth: 1470, clientHeight: 695, style: { pointerEvents: '' } }, elapsed: 11.4, manualExploration: true,
     atmosphereCenter: new THREE.Vector3(), atmosphereCenterTarget: new THREE.Vector3(), atmosphereCenterReady: true,
     renderingDeferred: true, explorationEnabled: true, pendingRoomRender: false,
     atmosphere: { visualTime: 11.4, seek: noop, update: noop, resize: noop }, snowSimulation: { update: () => false },
     memories: { update: noop }, interior: { root: new THREE.Group(), door: door(), update: noop },
     basement: { root: new THREE.Group(), update: noop },
     world: { chalet: { door: door() }, seek() { if (failSeek) throw new Error('seek-failure'); } },
-    renderer: { domElement: { height: 695, toBlob(callback) { callback(failBlob ? null : new Blob(['saved-frame'])); } },
+    renderer: { getContext: () => ({}), domElement: { height: 695, toBlob(callback) { callback(failBlob ? null : new Blob(['saved-frame'])); } },
       setPixelRatio: noop, setSize: noop, info: { reset: noop } },
     composer: { setPixelRatio: noop, setSize: noop, render() {
       submitted++;assert.equal(tree.bulbs.geometry, high, '真实保存/运镜提交原灯球');

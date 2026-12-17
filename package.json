@@ -1,6 +1,6 @@
 {
   "name": "christmas-atelier-release",
-  "version": "1.5.6",
+  "version": "1.6.0",
   "private": true,
   "description": "对外宣传版；私人照片已不可逆模糊",
   "scripts": {
@@ -15,7 +15,8 @@
     "test:takeover": "node scripts/test-textiles.cjs && node scripts/test-package03-soft-weave.cjs && node scripts/test-package03-cushion-panels.cjs && node scripts/test-package04-pillow-seam.cjs && node scripts/test-package05-desk-batches.cjs && node scripts/test-arc-desk.cjs && node scripts/test-scene-keyboard.cjs && node scripts/test-scene-resource-release.cjs && node scripts/test-package06-food-caps.cjs && node scripts/test-package06-cocoa-continuity.cjs && node scripts/test-entry-scarf-restshape.cjs",
     "test:exploration": "node scripts/test-exploration-render.cjs && node scripts/test-atmosphere-phase.cjs && node scripts/test-room-look-motion.cjs && node scripts/test-exploration-world.cjs && node scripts/test-exploration-collision.cjs && node scripts/test-mountain-layers.cjs && node scripts/test-cabin-bridge-trail.cjs && node scripts/test-settled-upholstery.cjs && node scripts/test-exterior-view.cjs && node scripts/test-contact-shadow-receivers.cjs && node scripts/test-film-phase-restore.cjs && node scripts/test-bridge-discovery.cjs && node scripts/test-startup-trace.cjs && node scripts/test-bridge-stone.cjs && node scripts/test-plush-field-culling.cjs && node scripts/test-showcase-wheel.cjs && node scripts/test-interaction-interruption.cjs && node scripts/test-pointer-pick-budget.cjs && node scripts/test-fire-spark-lifetime.cjs && node scripts/test-tree-sphere-lod.cjs && node scripts/test-photo-startup-trace.cjs && node scripts/test-software-preparation.cjs && node scripts/test-snow-volume-continuity.cjs && node scripts/test-west-trail-clearance.cjs && node scripts/test-chimney-life.cjs && node scripts/test-preparation-retry.cjs && node scripts/test-creek-fence-clearance.cjs && node scripts/test-bank-stone-snow.cjs && node scripts/test-snow-trail-blend.cjs && node scripts/test-frosted-pine-spray.cjs && node scripts/test-neighbour-trail-clearance.cjs && node scripts/test-neighbour-snow-surface.cjs && node scripts/test-forest-root-contact.cjs && node scripts/test-neighbour-stone-clearance.cjs && node scripts/test-neighbour-trail-opening.cjs && node scripts/test-neighbour-approach.cjs",
     "test:iteration24": "node scripts/test-natural-footprints.cjs && node scripts/test-journey-continuity.cjs && node scripts/test-journey-cancel-integration.cjs && node scripts/test-night-lighting.cjs && node scripts/test-scoped-material-finish.cjs",
-    "test:privacy": "node scripts/check-release-privacy.mjs"
+    "test:privacy": "node scripts/check-release-privacy.mjs",
+    "test:optimization": "node scripts/test-packed-geometry.mjs && node scripts/test-cloud-neighbour-models.mjs && node scripts/test-village-spatial-visibility.cjs && node scripts/test-photo-load-window.cjs && node scripts/test-static-model-batches.cjs && node scripts/test-indexed-scene-batches.cjs"
   },
   "engines": {
     "node": ">=20.19.0"
@@ -27,15 +28,18 @@
     "three": "0.170.0"
   },
   "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
     "@types/node": "^20",
     "@types/react": "~19.2.7",
     "@types/react-dom": "~19.2.3",
     "@types/three": "0.170.0",
-    "typescript": "~5.7.3",
-    "vite": "^6.1.0",
-    "tailwindcss": "^3.4.16",
     "autoprefixer": "^10.4.20",
+    "meshoptimizer": "1.3.0",
     "postcss": "^8.4.49",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss": "^3.4.16",
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "~5.7.3",
+    "vite": "^6.1.0"
   }
 }

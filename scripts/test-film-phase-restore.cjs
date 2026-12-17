@@ -43,7 +43,9 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
     get currentFocus() { return this.underground ? this.basementFocus : this.exhibitFocus; }
     ${resnappedMethods}
   }`, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText,
-  { exports: api, document, THREE, SceneFilmCapture: filmExports.SceneFilmCapture });
+  { exports: api, document, THREE, SceneFilmCapture: filmExports.SceneFilmCapture,
+    holdCaptureAntialias: load('src/lib/scene/CaptureAntialias.ts').holdCaptureAntialias,
+    stillFrameSize: load('src/lib/scene/renderBudget.ts').stillFrameSize });
 
   // 只关闭异步小熊下载；礼盒构造、状态变化、seek/update都使用实际模块。
   const { GiftBoxes } = load('src/lib/scene/GiftBoxes.ts');
@@ -55,6 +57,7 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
     require: name => name === 'three' ? THREE : name === './GiftBoxes' ? { GiftBoxes: OfflineGiftBoxes }
       : load(`src/lib/scene/${name.slice(2)}.ts`) });
   const world = worldApi.createWorld();
+  const neighbourSmoke = world.root.getObjectByName('neighbour-chimney-wisps').material;
   const fireplace = load('src/lib/scene/fireplace.ts').createFireplace();
   const flameMaterial = fireplace.root.getObjectByName('firebox-flames').children[0].material;
   const sparks = fireplace.root.getObjectByName('firebox-sparks');
@@ -102,7 +105,8 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
     const star = new THREE.Object3D(); star.rotation.y = Math.sin(12 * .35) * .2;
     const probe = new api.Probe();
     let lastRendered;
-    const state = () => ({ sky: sky.material.uniforms.time.value, flame: flameMaterial.uniforms.time.value,
+    const state = () => ({ neighbourSmoke: { cycle: neighbourSmoke.uniforms.smokeCycle.value,
+      wind: neighbourSmoke.uniforms.smokeWind.value.toArray() }, sky: sky.material.uniforms.time.value, flame: flameMaterial.uniforms.time.value,
       sparks: sparks.geometry.attributes.position.array.slice(), fireLight: fireplace.light.intensity,
       posterIndex: poster.texture.userData.currentIndex, posterBlend: poster.texture.userData.blend,
       photoRotation: photo.rotation.z, smoke: smokeState(), cpuSnow: snow.geometry.attributes.position.array.slice(),

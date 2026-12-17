@@ -1,0 +1,4 @@
+# Generated intermediate arrays and Blender's rotating backup are reproducible.
+*-source.json
+source-manifest.json
+*.blend1

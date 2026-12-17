@@ -11,19 +11,31 @@ const context = {
   beginPath() {},
   moveTo() {},
   lineTo() {},
+  createImageData(width, height) {
+    return { data: new Uint8ClampedArray(width * height * 4) };
+  },
+  putImageData() {
+    strokes++;
+  },
+  bezierCurveTo() {},
+  ellipse() {},
   stroke() {
     strokes++;
   },
 };
 const document = { createElement: () => ({ getContext: () => context }) };
 const exportsObject = {};
+const albedoModule = {};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/scene/WoodAlbedo.ts','utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS },
+}).outputText, { exports: albedoModule });
 const code = ts.transpileModule(
   fs.readFileSync('src/lib/scene/materials.ts', 'utf8'),
   { compilerOptions: { module: ts.ModuleKind.CommonJS } },
 ).outputText;
 vm.runInNewContext(code, {
   exports: exportsObject,
-  require: () => THREE,
+  require: name => name === './WoodAlbedo' ? albedoModule : THREE,
   document,
 });
 const first = exportsObject.surfaceTexture('bark');

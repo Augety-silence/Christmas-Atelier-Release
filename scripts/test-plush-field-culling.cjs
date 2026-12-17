@@ -172,6 +172,8 @@ function geometrySnapshot(root) {
       const originalSurface = harness.field.createPlushSurface;
       let sampled;
       harness.field.createPlushSurface = (field, resolution = 76) => {
+        // 此夹具隔离原椭球剪枝，仍逐点检查完整网格；有界表面采样由独立几何等价夹具验证。
+        field.surfaceSamplingBounds = () => null;
         const values = new Float32Array(resolution ** 3);
         const raw = new Float64Array(resolution ** 3);
         let count = 0;

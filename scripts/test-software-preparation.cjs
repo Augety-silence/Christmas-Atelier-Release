@@ -119,6 +119,7 @@ function fixture({ software = true, seen = true, canvasSource = sources.canvas, 
     beginArrival(complete) { this.arrivalComplete = complete; return true; }
   }
   const loadExampleMemories = compile(sources.examples, {
+    AbortController, setTimeout, clearTimeout, setInterval, clearInterval,
     require: name => ({ default: name }),
     File: class { constructor(parts, name, options) { this.name = name; this.type = options.type; } },
     fetch: async url => {
@@ -134,6 +135,7 @@ function fixture({ software = true, seen = true, canvasSource = sources.canvas, 
       if (name === 'react') return hooks;
       if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx };
       if (name.includes('SceneStartupTrace')) return { SceneStartupTrace: { create() {} } };
+      if (name.includes('PackedGeometryRuntime')) return { preparePackedFurniture: async () => {} };
       if (name === '@/lib/scene/engine') return importPending ? importBlock.promise : { ChristmasScene: Engine };
       throw Error(`Unexpected canvas dependency: ${name}`);
     },
@@ -214,7 +216,9 @@ function blocked(f, label) {
 
 async function scenario(options) {
   const f = fixture(options); await f.settle();
-  assert.equal(f.constructions, 1); assert.equal(f.started.length, 50, '停绘不能阻断原50并行请求');
+  assert.equal(f.constructions, 1);
+  assert(f.started.length > f.accepted.length && f.started.length - f.accepted.length <= 6,
+    '停绘期间已请求但未消费的图片最多六张，后续仍按附件顺序加载');
   assert.deepEqual(f.accepted, [1, 2, 3, 4, 5, 6, 7]);
   if (!options.seen) {
     blocked(f, '首次loading');

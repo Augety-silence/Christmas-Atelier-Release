@@ -70,55 +70,108 @@ export async function loadExampleMemories(
   isCurrent: () => boolean,
   trace?: PhotoStartupTrace,
 ) {
-  // 图片请求并行发起，仍按附件顺序加入相册；单张失败不影响其余照片。
+  // 有界预取保留原件和附件顺序；当前解码与尚未消费的图片合计最多六张。
   const contexts = trace ? EXAMPLE_PHOTOS.map((_url, index) => trace.forPhoto(index + 1)) : undefined;
-  const blobs = EXAMPLE_PHOTOS.map(async (url, index) => {
+  const windowSize = 6, requestTimeout = 15_000;
+  const blobs = new Map<number, Promise<Blob | null>>();
+  const controllers = new Set<AbortController>();
+  let closed = false, next = 0;
+  let resolveCancelled!: (value: null) => void;
+  const cancelled = new Promise<null>(resolve => { resolveCancelled = resolve; });
+  const cancel = () => {
+    if (closed) return;
+    closed = true;
+    contexts?.forEach(context => context?.cancel());
+    for (const controller of controllers) controller.abort();
+    blobs.clear();
+    resolveCancelled(null);
+  };
+  if (!isCurrent()) { cancel(); return; }
+  // 页面卸载或批次替换时，即便正在等待网络/解码也能退出并中止预取。
+  const monitor = setInterval(() => { if (!isCurrent()) cancel(); }, 50);
+
+  const fetchPhoto = async (url: string, index: number): Promise<Blob | null> => {
     const context = contexts?.[index];
     let stage: PhotoStartupStage = 'fetch';
-    try {
-      context?.begin('fetch');
-      const response = await fetch(url);
-      context?.end('fetch');
-      if (!response.ok) { context?.fail('fetch'); return null; }
-      stage = 'blob';
-      context?.begin('blob');
-      const blob = await response.blob();
-      context?.end('blob');
-      return blob;
-    } catch {
-      context?.fail(stage);
-      return null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (closed || !isCurrent()) { context?.cancel(); return null; }
+      const controller = new AbortController();
+      controllers.add(controller);
+      let rejectAborted!: (reason: Error) => void;
+      const aborted = new Promise<never>((_resolve, reject) => { rejectAborted = reject; });
+      const onAbort = () => rejectAborted(new Error('照片请求已中止'));
+      controller.signal.addEventListener('abort', onAbort, { once: true });
+      const timeout = setTimeout(() => controller.abort(), requestTimeout);
+      try {
+        const request = async () => {
+          stage = 'fetch';
+          context?.begin('fetch');
+          const response = await fetch(url, { signal: controller.signal });
+          if (controller.signal.aborted || closed || !isCurrent()) return null;
+          context?.end('fetch');
+          if (!response.ok) throw new Error('照片响应未就绪');
+          stage = 'blob';
+          context?.begin('blob');
+          const blob = await response.blob();
+          if (controller.signal.aborted || closed || !isCurrent()) return null;
+          context?.end('blob');
+          return blob;
+        };
+        return await Promise.race([request(), aborted]);
+      } catch {
+        if (closed || !isCurrent()) { context?.cancel(); return null; }
+        // 网络、读取或超时最多重试一次，单图失败不会堵住整批。
+        if (attempt === 1) context?.fail(stage);
+      } finally {
+        clearTimeout(timeout);
+        controller.signal.removeEventListener('abort', onAbort);
+        controllers.delete(controller);
+      }
     }
-  });
-  for (let i = 0; i < EXAMPLE_PHOTOS.length; i++) {
-    const context = contexts?.[i];
-    let stage: PhotoStartupStage = 'blob';
-    try {
-      const blob = await blobs[i];
-      if (!isCurrent()) { context?.cancel(); return; }
-      if (!blob) continue;
-      stage = 'add';
-      const file = new File([blob], `photo-${String(i + 1).padStart(2, '0')}.webp`, { type: 'image/webp' });
-      context?.begin('add');
-      const record = context ? await engine.addPhoto(
-        file, false, 'contain', false, EXAMPLE_PHOTOS[i], context,
-      ) : await engine.addPhoto(
-        file,
-        false,
-        'contain',
-        false,
-        EXAMPLE_PHOTOS[i],
-      );
-      context?.end('add');
-      if (!isCurrent()) { context?.cancel(); return; }
-      stage = 'accept';
-      context?.begin('accept');
-      accept(record);
-      context?.end('accept');
-    } catch {
-      context?.fail(stage);
-      /* 单张加载失败时继续加载其他照片。 */
+    return null;
+  };
+  const fillWindow = () => {
+    while (!closed && blobs.size < windowSize && next < EXAMPLE_PHOTOS.length) {
+      const index = next++;
+      blobs.set(index, fetchPhoto(EXAMPLE_PHOTOS[index], index));
     }
+  };
+  fillWindow();
+  try {
+    for (let i = 0; i < EXAMPLE_PHOTOS.length; i++) {
+      const context = contexts?.[i];
+      let stage: PhotoStartupStage = 'blob';
+      try {
+        const blob = await Promise.race([blobs.get(i)!, cancelled]);
+        if (closed || !isCurrent()) { cancel(); return; }
+        if (!blob) continue;
+        stage = 'add';
+        const file = new File([blob], `photo-${String(i + 1).padStart(2, '0')}.webp`, { type: 'image/webp' });
+        context?.begin('add');
+        const added = context ? engine.addPhoto(
+          file, false, 'contain', false, EXAMPLE_PHOTOS[i], context,
+        ) : engine.addPhoto(file, false, 'contain', false, EXAMPLE_PHOTOS[i]);
+        const record = await Promise.race([added, cancelled]);
+        if (closed || !isCurrent()) { cancel(); return; }
+        context?.end('add');
+        if (!record) continue;
+        stage = 'accept';
+        context?.begin('accept');
+        accept(record);
+        context?.end('accept');
+      } catch {
+        if (closed || !isCurrent()) { cancel(); return; }
+        context?.fail(stage);
+        /* 单张加载失败时继续加载其他照片。 */
+      } finally {
+        blobs.delete(i);
+        fillWindow();
+      }
+    }
+    if (isCurrent()) engine.randomizeTreePhotos();
+  } finally {
+    clearInterval(monitor);
+    if (!isCurrent()) cancel();
+    blobs.clear();
   }
-  if (isCurrent()) engine.randomizeTreePhotos();
 }

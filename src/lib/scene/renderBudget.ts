@@ -43,16 +43,25 @@ export function batchStaticGeometry(root: THREE.Object3D): BatchResult {
       const material = child.material;
       if (
         !child.visible ||
+        !material.visible ||
         material.transparent ||
         material instanceof THREE.ShaderMaterial ||
         child.children.length ||
-        child.geometry.morphAttributes.position
+        child.customDepthMaterial || child.customDistanceMaterial ||
+        child.onBeforeRender !== THREE.Object3D.prototype.onBeforeRender ||
+        Object.keys(child.geometry.morphAttributes).length ||
+        child.geometry.drawRange.start !== 0 || child.geometry.drawRange.count !== Infinity
       )
         continue;
+      if (child.matrixAutoUpdate) child.updateMatrix();
+      if (child.matrix.determinant() <= 0) continue;
       const attributes = Object.keys(child.geometry.attributes)
         .sort()
+        .map(name => { const attribute = child.geometry.getAttribute(name);
+          return `${name}:${attribute.itemSize}:${attribute.normalized}:${attribute.array.constructor.name}`; })
         .join(',');
-      const key = `${material.uuid}:${child.castShadow}:${child.receiveShadow}:${child.renderOrder}:${attributes}`;
+      const key = `${material.uuid}:${child.castShadow}:${child.receiveShadow}:${child.renderOrder}:` +
+        `${child.layers.mask}:${child.frustumCulled}:${attributes}`;
       const group = groups.get(key) || [];
       group.push(child);
       groups.set(key, group);
@@ -63,11 +72,12 @@ export function batchStaticGeometry(root: THREE.Object3D): BatchResult {
         result.after += meshes.length;
         continue;
       }
+      const indexed = meshes.some(mesh => mesh.geometry.index !== null);
       const pieces = meshes.map(mesh => {
-        mesh.updateMatrix();
-        const geometry = mesh.geometry.index
-          ? mesh.geometry.toNonIndexed()
-          : mesh.geometry.clone();
+        if (mesh.matrixAutoUpdate) mesh.updateMatrix();
+        const geometry = mesh.geometry.clone();
+        if (indexed && !geometry.index) geometry.setIndex(Array.from(
+          { length: geometry.getAttribute('position').count }, (_, index) => index));
         geometry.applyMatrix4(mesh.matrix);
         geometry.clearGroups();
         return geometry;
@@ -84,11 +94,14 @@ export function batchStaticGeometry(root: THREE.Object3D): BatchResult {
       batch.castShadow = first.castShadow;
       batch.receiveShadow = first.receiveShadow;
       batch.renderOrder = first.renderOrder;
+      batch.layers.mask = first.layers.mask;
+      batch.frustumCulled = first.frustumCulled;
       for (const mesh of meshes) {
         parent.remove(mesh);
         result.retired.add(mesh.geometry);
       }
       geometry.computeBoundingSphere();
+      geometry.computeBoundingBox();
       parent.add(batch);
       result.after++;
     }
@@ -146,6 +159,12 @@ export class RenderBudget {
   private slowWindows = 0;
   private stableWindows = 0;
   private lastChange = -Infinity;
+  /** 暂停后只重建采样窗口，保留已有画质及调整冷却时间。 */
+  resetWindow(now: number) {
+    this.total = this.count = 0;
+    this.since = now;
+    this.slowWindows = this.stableWindows = 0;
+  }
   sample(frameMs: number, now: number) {
     this.total += frameMs;
     this.count++;

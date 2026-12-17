@@ -14,6 +14,8 @@ import { createModernOakFloor } from './home/ModernOakFloor';
 import { addSofaKeepsakes } from './home/SofaKeepsakes';
 import { addSofaReadingLight } from './home/SofaReadingLight';
 import { addInteriorDetails } from './interiorDetails';
+import { addWindowSeasonalDetails } from './SeasonalDetails';
+import { addWindowPaperStar } from './home/WindowPaperStar';
 import { fitSurfaceUV, randomSource, surfaceTexture, textileSurface, woodSurface } from './materials';
 import { createCoupleAlbumBook } from './props/CoupleAlbumBook';
 import { addHomeFood } from './props/HomeFood';
@@ -283,6 +285,8 @@ export function createInterior(
   }
   box(3.7, 0.04, 0.04, 0, 1.18, 0.2, brass, window);
   addWinterWindowDetails(window);
+  addWindowSeasonalDetails(window, brass);
+  addWindowPaperStar(window, brass);
   root.add(window);
   // 正门位于前墙中央，两侧厚墙与过梁形成贯通洞口。
   for (const x of [-3.37, 3.37]) box(5.38, 3.8, 0.16, x, 1.9, 5.52, plaster);

@@ -8,7 +8,9 @@ function load(file, dependency = () => THREE) {
   return exports;
 }
 const budget = load('src/lib/scene/renderBudget.ts');
-const { ChristmasScene } = load('src/lib/scene/engine.ts', name => name === './renderBudget' ? budget : THREE);
+const antialias = load('src/lib/scene/CaptureAntialias.ts');
+const { ChristmasScene } = load('src/lib/scene/engine.ts', name => name === './renderBudget' ? budget :
+  name === './CaptureAntialias' ? antialias : THREE);
 assert.equal(typeof budget.stillFrameSize, 'function', '保存画面有独立高清尺寸预算');
 for (const [width, height] of [[1920, 1563], [1440, 900], [390, 844], [3840, 2160], [1, 10000], [10000, 1], [NaN, 0]]) {
   const size = budget.stillFrameSize(width, height);

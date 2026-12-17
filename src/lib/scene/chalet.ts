@@ -6,6 +6,7 @@ import { createSmokeWispTexture, sampleSmokeWispShape } from './exterior/SmokeWi
 import { mineralSurface, randomSource } from './materials';
 import { addPorchDetails } from './exterior/PorchDetails';
 import { createExteriorWindowSurface, softenExteriorDoorWindow } from './exterior/WindowSurfaces';
+import { fillChaletTimberMicroSurface } from './ChaletTimberMicroSurface';
 
 let timberAlbedo: THREE.CanvasTexture | undefined;
 let timberRelief: THREE.DataTexture | undefined;
@@ -50,17 +51,7 @@ export function timberMicroSurface() {
   const size = 256;
   const pixels = new Uint8Array(size * size * 4);
   const rand = randomSource(1787);
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const u = x / size * Math.PI * 2, v = y / size * Math.PI * 2;
-    const fiber = Math.sin(v * 43 + Math.sin(u * 3) * .7);
-    const pores = Math.sin(v * 91 + Math.sin(u * 5) * .4);
-    const noise = rand() - .5;
-    const index = (y * size + x) * 4;
-    pixels[index] = Math.round(128 + fiber * 12 + pores * 5 + noise * 4);
-    pixels[index + 1] = Math.round(235 + fiber * 4 + noise * 3);
-    pixels[index + 2] = 128;
-    pixels[index + 3] = 255;
-  }
+  fillChaletTimberMicroSurface(pixels, size, rand);
   timberRelief = new THREE.DataTexture(pixels, size, size, THREE.RGBAFormat);
   timberRelief.name = 'chalet-timber-linear-micro-surface';
   timberRelief.colorSpace = THREE.NoColorSpace;

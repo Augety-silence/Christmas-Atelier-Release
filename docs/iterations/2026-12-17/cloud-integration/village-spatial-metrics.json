@@ -1,0 +1,46 @@
+{
+  "measurement": "Three.js CPU geometry/frustum fixture, not GPU FPS",
+  "fixtures": [
+    {
+      "name": "arrival-north",
+      "baselineTriangles": 25738,
+      "totalHouses": 42,
+      "visibleHouses": 13,
+      "visibleWindows": 57,
+      "visibleBuckets": 5,
+      "mainPassDraws": 3,
+      "submittedTriangles": 7966,
+      "visibleGeometrySamples": 20025
+    },
+    {
+      "name": "east-neighbours",
+      "baselineTriangles": 25738,
+      "totalHouses": 42,
+      "visibleHouses": 9,
+      "visibleWindows": 39,
+      "visibleBuckets": 4,
+      "mainPassDraws": 3,
+      "submittedTriangles": 5514,
+      "visibleGeometrySamples": 14124
+    },
+    {
+      "name": "west-trail",
+      "baselineTriangles": 25738,
+      "totalHouses": 42,
+      "visibleHouses": 5,
+      "visibleWindows": 21,
+      "visibleBuckets": 2,
+      "mainPassDraws": 3,
+      "submittedTriangles": 3062,
+      "visibleGeometrySamples": 8880
+    }
+  ],
+  "allHouses": 42,
+  "buckets": 12,
+  "allWindows": 185,
+  "materialCount": 2,
+  "maxDraws": 3,
+  "noNewTriangles": true,
+  "geometryLifecycleIsolation": true,
+  "rootTransformRestored": true
+}

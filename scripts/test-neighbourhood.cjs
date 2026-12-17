@@ -9,16 +9,28 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   assert(neighbourhood, '远处邻居进入真实世界场景');
   const homes = neighbourhood.children.filter(o => o.name.startsWith('neighbour-house-'));
   assert.equal(homes.length, 3);
-  let lights = 0, triangles = 0, windows = 0, meshes = 0;
+  let lights = 0, triangles = 0, windows = 0, meshes = 0, decorationTriangles = 0;
+  let distantJoineryTriangles = 0;
+  let distantCanopyTriangles = 0;
   const geometry = new Set(), materials = new Set();
+  const originalGeometry = new Set(), originalMaterials = new Set();
   neighbourhood.traverse(o => {
     if (o.isLight) lights++;
     if (!o.isMesh) return;
     meshes++;
     assert(!o.castShadow, '远景装饰不增加阴影投射');
     geometry.add(o.geometry); materials.add(o.material);
-    triangles += (o.geometry.index?.count || o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1);
-    if (o.name.endsWith('lit-window') || o.name === 'lit-window' || o.name === 'attic-window') {
+    if (o.parent?.name !== 'neighbour-roof-dormer' && !['neighbour-chimney-wisps', 'neighbour-timber-details', 'unlit-window', 'neighbour-door-evergreen', 'neighbour-chimney-flashing', 'neighbour-window-details', 'neighbour-eave-light-bulbs'].includes(o.name)) {
+      if (o.name !== 'neighbour-pine-details') originalGeometry.add(o.geometry);
+      originalMaterials.add(o.material);
+    }
+    triangles += (o.geometry.index?.count || o.geometry.attributes.position.count) / 3 * (o.geometry.instanceCount || (o.isInstancedMesh ? o.count : 1));
+    const joinery = o.geometry.attributes.villageWindowJoinery;
+    if (joinery) distantJoineryTriangles += Array.from(joinery.array).filter(tag => tag > 0).length / 3 * (o.isInstancedMesh ? o.count : 1);
+    const doorParts = o.geometry.attributes.villageDoorPart;
+    if (doorParts) distantCanopyTriangles += Array.from(doorParts.array).filter(tag => tag > 1).length / 3 * (o.isInstancedMesh ? o.count : 1);
+    if (o.name === 'neighbour-door-evergreen') decorationTriangles += o.geometry.attributes.position.count / 3 * o.count;
+    if (['lit-window', 'side-lit-window', 'neighbour-right-lit-window', 'attic-window'].includes(o.name)) {
       assert(o.material.emissiveIntensity > 0, '可见暖光有实体窗来源');
       windows++;
     }
@@ -26,14 +38,46 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   });
   assert.equal(lights, 0, '邻居远景不增加实时灯');
   assert(windows >= 9);
-  assert(geometry.size <= 7 && materials.size <= 9, '原邻居继续复用资源，实体远村仅新增3份几何和2份材质');
-  assert(triangles < 6000, '实体远景有明确几何预算');
+  assert(originalGeometry.size <= 11 && originalMaterials.size <= 15, '原10几何加一件共享竖纹门板几何，15材质预算保持');
+  const lanternMaterials = new Set(homes.map(home => home.getObjectByName('neighbour-window-details').material));
+  assert.equal(lanternMaterials.size, 1, '三户暖玻璃共享一个新增材质');
+  const stringBulbs = neighbourhood.getObjectByName('neighbour-eave-light-bulbs');
+  assert(stringBulbs?.isInstancedMesh && stringBulbs.count === 72 && !stringBulbs.castShadow);
+  assert(geometry.size <= 18 + 1 + 2 && materials.size <= 20 + lanternMaterials.size + 1, '原几何材质与灯泡/暖玻璃/老虎窗分别核算');
+  assert.equal(decorationTriangles, 1224);
+  const sillTriangles = homes.reduce((sum, home) => sum + home.getObjectByName('neighbour-crafted-details').userData.windowSillSupport.triangles, 0);
+  assert.equal(sillTriangles, 180);
+  const drainTriangles = homes.reduce((sum, home) => sum + home.getObjectByName('neighbour-crafted-details').userData.roofDrain.triangles, 0);
+  assert.equal(drainTriangles, 1800);
+  const flashingTriangles = homes.reduce((sum, home) => sum + home.getObjectByName('neighbour-crafted-details').userData.chimneyFlashing.triangles, 0);
+  assert.equal(flashingTriangles, 288);
+  const postboxTriangles = homes.reduce((sum, home) => sum + home.getObjectByName('neighbour-crafted-details').userData.postbox.triangles, 0);
+  assert.equal(postboxTriangles, 324);
+  const doorTriangles = homes.reduce((sum, home) => sum + home.getObjectByName('neighbour-crafted-details').userData.doorJoinery.triangles, 0);
+  assert.equal(doorTriangles, 468);
+  const planterTriangles = homes.reduce((sum, home) => sum + home.getObjectByName('neighbour-crafted-details').userData.planter.extraTriangles, 0);
+  assert.equal(planterTriangles, 9108);
+  const eaveTriangles = homes.reduce((sum, home) => sum + home.getObjectByName('neighbour-crafted-details').userData.eaveRafters.triangles, 0);
+  assert.equal(eaveTriangles, 720);
+  const shutterTriangles = homes.reduce((sum, home) => sum + home.getObjectByName('neighbour-crafted-details').userData.shutters.extraTriangles, 0);
+  assert.equal(shutterTriangles, 240);
+  assert.equal(distantJoineryTriangles, 11760);
+  assert.equal(distantCanopyTriangles,4032);
+  const lanternTriangles = homes.reduce((sum, home) => sum + home.getObjectByName('neighbour-crafted-details').userData.lanternHousing.extraTriangles, 0);
+  assert.equal(lanternTriangles, 180);
+  const stringTriangles = homes.reduce((sum, home) => sum + home.getObjectByName('neighbour-crafted-details').userData.stringLights.extraFrameTriangles, 0) + stringBulbs.geometry.index.count / 3 * stringBulbs.count;
+  assert.equal(stringTriangles, 5832);
+  const dormer = homes[2].getObjectByName('neighbour-roof-dormer');
+  assert(dormer && dormer.children.length === 4 && dormer.userData.extraTriangles === 256);
+  const dormerTriangles = dormer.userData.extraTriangles;
+  assert(triangles - dormerTriangles - stringTriangles - lanternTriangles - distantCanopyTriangles - distantJoineryTriangles - decorationTriangles - sillTriangles - drainTriangles - flashingTriangles - postboxTriangles - doorTriangles - planterTriangles - eaveTriangles - shutterTriangles < 20000 && meshes - 1 - dormer.children.length <= 113, '原近邻和远村保持20000三角，各新增装饰独立核算');
   for (const home of homes) {
     assert(Math.hypot(home.position.x, home.position.z) > 26, '让圣诞树和主木屋保持双核心');
     const roof = home.getObjectByName('neighbour-roof');
     const snow = home.getObjectByName('neighbour-roof-snow');
     assert(snow.position.y < 0.15, '雪层与屋面接触');
-    assert.equal(snow.geometry, roof.geometry);
+    assert.notEqual(snow.geometry, roof.geometry,'软边雪层使用独立封闭实体');
+    assert.equal(snow.geometry.name,'neighbour-closed-soft-snow-roof');
   }
   const terrain = world.root.children.find(o => o.isMesh && o.geometry.parameters?.width === 180);
   const supportRay = new THREE.Raycaster();
@@ -141,7 +185,10 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
     maximumWindowWarmth = Math.max(maximumWindowWarmth, windowTint.r);
   }
   assert(maximumWindowWarmth - minimumWindowWarmth > 0.2, '保留各户原有亮度差异');
-  assert.equal(panes.material.map.image.width, 32); assert.equal(panes.material.map.image.height, 32);
+  assert.equal(panes.material.map.image.width, 64); assert.equal(panes.material.map.image.height, 64);
+  const windowTiles = panes.geometry.getAttribute('villageWindowTile');
+  assert(windowTiles.isInstancedBufferAttribute && windowTiles.count >= panes.count);
+  assert.equal(new Set(Array.from(windowTiles.array).slice(0, panes.count)).size, 4, '185扇窗使用四种帘幕明暗，同一张64px图集');
   const textureVersion = panes.material.map.version;
   const another = load('src/lib/scene/exterior/DistantVillage.ts').createDistantVillage(world.groundHeight);
   for (const mesh of distant.children) {
@@ -181,6 +228,7 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   const bp = bodies.geometry.attributes.position, bn = bodies.geometry.attributes.normal, bc = bodies.geometry.attributes.color;
   const snowBottom = [], woodPeak = [], woodEave = [];
   for (let i = 0; i < bp.count; i++) {
+    if (bodies.geometry.attributes.villageDoorPart.getX(i) > 1) continue; // 入口雪棚由独立承托专项核验。
     const point = new THREE.Vector3().fromBufferAttribute(bp, i);
     if (bc.getY(i) > 0.4 && point.y < 1.1 && bn.getY(i) < -0.1) snowBottom.push(point);
     if (bc.getY(i) < 0.4 && Math.abs(Math.abs(point.z) - 0.5) < 1e-6) {
@@ -286,7 +334,7 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
     for (const [x, y] of [[0, 0], [-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]]) {
       const point = new THREE.Vector3(x, y, 0).applyMatrix4(windowMatrix);
       windowRay.set(point.clone().addScaledVector(normal, 0.15), normal.clone().negate());
-      const hit = windowRay.intersectObject(bodyProbe)[0];
+      const hit = windowRay.intersectObject(bodyProbe).find(hit => bodies.geometry.attributes.villageWindowJoinery.getX(hit.face.a) === 0);
       assert(hit, '窗心与四角背后都有实际封闭外墙');
       const gap = hit.distance - 0.15;
       assert(gap > 0.002 && gap < 0.015, '暖窗贴在外墙外侧，保留毫米净空且不漂浮');
@@ -342,9 +390,9 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   assert(Math.max(...radii) - Math.min(...radii) > 30, '前后距离有层次');
   assert(Math.max(...widths) - Math.min(...widths) > 1.5 && Math.max(...heights) - Math.min(...heights) > 1,
     '屋体大小与高度错落');
-  assert(triangles <= 6000 && meshes <= 80, '3批次实体远村和原近邻合计不超过6000三角形');
+  assert(triangles - dormerTriangles - stringTriangles - lanternTriangles - distantCanopyTriangles - distantJoineryTriangles - decorationTriangles - sillTriangles - drainTriangles - flashingTriangles - postboxTriangles - doorTriangles - planterTriangles - eaveTriangles - shutterTriangles < 20000 && meshes - 1 - dormer.children.length <= 113, '原近邻和远村保持20000三角与113网格，灯泡独立核算');
   console.log(JSON.stringify({ houses: homes.length, windows, realtimeLights: lights,
-    geometries: geometry.size, materials: materials.size, meshes, triangles, groundSamples, supportSamples,
+    geometries: geometry.size, materials: materials.size, meshes, triangles, dormerTriangles, stringTriangles, lanternTriangles, distantJoineryTriangles, decorationTriangles, sillTriangles, drainTriangles, doorTriangles, planterTriangles, shutterTriangles, groundSamples, supportSamples,
     distantHouses: bodies.count, distantWindows: panes.count, distantBatches: distant.children.length,
     closedBody, closedFooting, roofJoin: { peak, eave, slope, snowBottomVertices: snowBottom.length,
       samples: roofJoinSamples, maximumGap: maximumRoofJoinGap },

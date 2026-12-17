@@ -27,6 +27,7 @@
   },
   "files": [
     "src/local-main.tsx",
+    "src/packed-geometry-env.d.ts",
     "src/audio-env.d.ts"
   ]
 }

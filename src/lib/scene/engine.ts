@@ -25,6 +25,8 @@ import { RoomJourney } from './RoomJourney';
 import { RoomLookControls } from './RoomLookControls';
 import { SceneDefocus } from './SceneDefocus';
 import { disposeSceneCompositor } from './SceneResources';
+import { renderWithVisibleMatrices } from './VisibleSceneMatrices';
+import { installStaticModelBatches } from './StaticRenderBatches';
 import { SceneWarmup, createWarmupTarget } from './SceneWarmup';
 import {
   WalkControls,
@@ -42,6 +44,7 @@ import { installSnowMicroSurface } from './exterior/SnowMicroSurface';
 import { installScopedMaterialFinish } from './ScopedMaterialFinish';
 import { addFurnitureContactShadows } from './ContactShadows';
 import { FrameHealth } from './FrameHealth';
+import { frameDeadline } from './FramePacing';
 import { SceneStartupTrace } from './SceneStartupTrace';
 import { PhotoStartupTrace, type PhotoStartupContext } from './PhotoStartupTrace';
 import { COMPUTER_EGG_ID } from './home/DeskExam';
@@ -52,6 +55,7 @@ import { NIGHT_PALETTES } from './nightPalette';
 import { PRESETS } from './presets';
 import { ScenePresentation } from './ScenePresentation';
 import { SceneFilmCapture } from './SceneFilmCapture';
+import { holdCaptureAntialias } from './CaptureAntialias';
 import {
   RenderBudget,
   batchStaticGeometry,
@@ -183,6 +187,9 @@ export class ChristmasScene {
   private snowMicroSurface?: ReturnType<typeof installSnowMicroSurface>;
   private scopedMaterialFinish?: ReturnType<typeof installScopedMaterialFinish>;
   private retiredGeometry = new Set<THREE.BufferGeometry>();
+  private staticModelBatches?: ReturnType<typeof installStaticModelBatches>;
+  private neighbourhood?: THREE.Object3D;
+  private distantVillage?: THREE.Object3D;
   private lastShadow = 0;
   private lastDoorShadow = 0;
   private lastBasementShadow = 0;
@@ -276,6 +283,8 @@ export class ChristmasScene {
     this.startupTrace?.mark('lighting-ready');
     this.world = createWorld();
     this.scene.add(this.world.root);
+    this.neighbourhood = this.world.root.getObjectByName('winter-neighbourhood');
+    this.distantVillage = this.world.root.getObjectByName('distant-village');
     this.startupTrace?.mark('world-ready');
     this.tree = createTree(compact);
     this.ornamentInstances = new OrnamentInstances(
@@ -649,6 +658,11 @@ export class ChristmasScene {
       this.world.gifts.readyPromise,
     ]).then(() => {
       if (this.disposed) return;
+      this.staticModelBatches = installStaticModelBatches([this.interior.root, this.basement.root]);
+      for (const geometry of this.staticModelBatches.retired) this.retiredGeometry.add(geometry);
+      const models = this.staticModelBatches.stats;
+      host.dataset.furnitureDraws = `${models.meshesBefore}/${models.meshesAfter}`;
+      host.dataset.furnitureTriangles = String(models.trianglesAfter);
       this.roomAssetsReady = true;
       this.cameraGiftProgress.fill(NaN);
       host.dataset.giftAssets = this.world.gifts.items[0].content.userData
@@ -1428,12 +1442,14 @@ export class ChristmasScene {
       this.nextFrame = 0;
       return;
     }
-    if (document.hidden || timestamp < this.nextFrame) return;
+    if (document.hidden) return;
+    const deadline = frameDeadline(this.nextFrame, timestamp);
+    if (deadline === null) return;
     if (this.startupTrace?.has('first-submit-end'))
       this.startupTrace.mark('visible-frame-after-submit');
     // 降低分辨率时仍保留输入与相机的 60Hz 更新，不突然切到30帧手感。
-    const interval = 1000 / 60;
-    this.nextFrame = Math.max(this.nextFrame + interval, timestamp);
+    this.nextFrame = deadline;
+    if (!this.last) this.budget.resetWindow(timestamp);
     const frameInterval = this.last ? Math.max(0, timestamp - this.last) : 16;
     this.frameHealth.sample(frameInterval);
     const animationDt = frameInterval / 1000;
@@ -1547,18 +1563,19 @@ export class ChristmasScene {
       )) positions.needsUpdate = true;
     }
     const scattered = this.settings.scattered;
+    const settling = 1 - Math.exp(-animationDt * 3);
     let ornamentsMoving = false;
     for (const ornament of this.tree.ornaments) {
       const target = scattered ? ornament.away : ornament.home;
       ornamentsMoving ||=
         ornament.object.position.distanceToSquared(target) > 0.00001;
-      ornament.object.position.lerp(target, 1 - Math.exp(-animationDt * 3));
+      ornament.object.position.lerp(target, settling);
       if (scattered) ornament.object.rotation.y += animationDt * 0.3;
     }
     const targetOpacity = scattered ? 0.15 : 1;
     const foliage = this.tree.needles.material as THREE.MeshStandardMaterial;
     foliage.opacity +=
-      (targetOpacity - foliage.opacity) * (1 - Math.exp(-animationDt * 3));
+      (targetOpacity - foliage.opacity) * settling;
     const frost = this.tree.frosted.material as THREE.MeshStandardMaterial;
     frost.opacity = foliage.opacity;
     const branches = this.tree.foliage.material as THREE.MeshStandardMaterial;
@@ -1624,6 +1641,10 @@ export class ChristmasScene {
       this.host.dataset.frameP99 = health.p99.toFixed(1);
       this.host.dataset.longFrames = String(health.longFrames);
       this.host.dataset.atmosphere = this.softwareRendering ? 'cpu-fallback' : 'gpu-layered';
+      if (this.staticModelBatches) {
+        this.host.dataset.staticMatrixUpdates = String(this.staticModelBatches.stats.matrixUpdates);
+        this.host.dataset.staticMatrixSkips = String(this.staticModelBatches.stats.matrixSkips);
+      }
     }
   };
 
@@ -1633,18 +1654,25 @@ export class ChristmasScene {
     const firstSubmit = this.startupTrace && !this.startupTrace.has('first-submit-start');
     if (firstSubmit) this.startupTrace?.mark('first-submit-start');
     this.defocus.setActive(this.showcase.active);
-    this.composer.render();
-    if (this.showcase.active) {
-      this.renderer.autoClear = false;
-      this.renderer.clearDepth();
-      this.camera.layers.set(1);
-      try {
-        this.renderer.render(this.scene, this.camera);
-      } finally {
-        this.camera.layers.set(0);
-        this.renderer.autoClear = true;
+    renderWithVisibleMatrices(this.scene, () => {
+      if (!this.inside) {
+        const detail = highTreeDetail || this.filmCaptureActive;
+        this.neighbourhood?.userData.updateCloudModels?.(this.camera, detail);
+        this.distantVillage?.userData.updateSpatialVisibility?.(this.camera, detail);
       }
-    }
+      this.composer.render();
+      if (this.showcase.active) {
+        this.renderer.autoClear = false;
+        this.renderer.clearDepth();
+        this.camera.layers.set(1);
+        try {
+          this.renderer.render(this.scene, this.camera);
+        } finally {
+          this.camera.layers.set(0);
+          this.renderer.autoClear = true;
+        }
+      }
+    });
     if (this.pendingRoomRender && this.roomAssetsReady && this.inside && !this.journey.busy) {
       this.pendingRoomRender = false;
       this.host.dispatchEvent(new CustomEvent('room-rendered'));
@@ -2014,6 +2042,7 @@ export class ChristmasScene {
   capture(): Promise<Blob> {
     return new Promise((resolve, reject) => {
       let releaseTreeDetail: (() => void) | undefined;
+      let releaseAntialias: (() => void) | undefined;
       let restoreSize = false;
       const previousAspect = this.camera.aspect;
       try {
@@ -2032,6 +2061,7 @@ export class ChristmasScene {
         this.atmosphere.resize(height);
         this.camera.aspect = width / height;
         this.camera.updateProjectionMatrix();
+        releaseAntialias = holdCaptureAntialias(this.renderer, this.composer, this.softwareRendering);
         // 单次高清保存不依赖RAF；toBlob在调用时取得当前画布快照。
         this.renderScene(true);
         this.renderer.domElement.toBlob(
@@ -2042,6 +2072,7 @@ export class ChristmasScene {
         reject(cause);
       } finally {
         try {
+          releaseAntialias?.();
           if (restoreSize) {
             this.resize();
             this.camera.aspect = previousAspect;
@@ -2084,6 +2115,7 @@ export class ChristmasScene {
     this.host.style.pointerEvents = 'none';
     let previousFilmTime = 0;
     let filmItem = '', filmYaw = 0, filmTurnedBook = false;
+    let releaseAntialias: (() => void) | undefined;
     const restore = () => {
       try {
         if (this.showcase.active) {
@@ -2130,6 +2162,7 @@ export class ChristmasScene {
         this.last = this.nextFrame = 0;
         this.lastCameraZone = -1;
         try {
+          releaseAntialias?.();
           this.world.chalet.door.setOpen(previous.door);
           this.world.chalet.door.update(0, true);
           this.interior.door.setOpen(previous.indoorDoor);
@@ -2201,6 +2234,7 @@ export class ChristmasScene {
         },
         render: () => this.renderScene(), restore,
       }, width, height);
+      releaseAntialias = holdCaptureAntialias(this.renderer, this.composer, this.softwareRendering);
       this.defocus.resize(width, height);
       return this.filmCapture;
     } catch (cause) { restore(); throw cause; }
@@ -2258,6 +2292,11 @@ export class ChristmasScene {
       try { this.forestSilhouette?.restore(); }
       catch { /* 第三方接管资源时继续销毁场景；安装器保留其资源并等待归还。 */ }
       this.disposed = true;
+      this.neighbourhood?.userData.disposeCloudModels?.();
+      this.distantVillage?.userData.restoreSpatialVisibility?.();
+      this.staticModelBatches?.restore();
+      if (this.staticModelBatches)
+        for (const geometry of this.staticModelBatches.retired) this.retiredGeometry.add(geometry);
       this.startupTrace?.dispose();
       this.photoStartupTrace?.dispose();
       const warmupStopped = this.warmup.cancel();

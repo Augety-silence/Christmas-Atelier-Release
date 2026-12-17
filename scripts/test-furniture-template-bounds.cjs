@@ -54,7 +54,10 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
         const original = actual.clone(true);
         const originalModel = original.getObjectByName('imported-furniture-model');
         originalModel.position.set(0, 0, 0); originalModel.scale.set(1, 1, 1);
-        const oldSize = oldFit(original, originalModel, width);
+        // 用户已要求藤椅放大1.5倍；原fit算法仍按实际目标宽度独立复核。
+        const targetWidth = name.startsWith('papasan-') ? width * 1.5 : width;
+        if (name.startsWith('papasan-')) assert.equal(actual.userData.requestedSizeMultiplier, 1.5);
+        const oldSize = oldFit(original, originalModel, targetWidth);
         near(actual.userData.furnitureDimensions, oldSize, `${name}真实尺寸与原fit一致`);
         near(actual.userData.furnitureDimensions,
           new THREE.Box3().setFromObject(actual.getObjectByName('imported-furniture-model'), true)

@@ -24,7 +24,11 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   const code = ts.transpileModule(fs.readFileSync('src/lib/scene/materials.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS },
   }).outputText;
-  vm.runInNewContext(code, { exports: surfaces, require: () => THREE, document });
+  vm.runInNewContext(code, { exports: surfaces, require: name => {
+    if (name === 'three') return THREE;
+    assert(['./WoodMicroSurface', './WovenSurface', './WoodAlbedo', './MineralSurfacePixels'].includes(name));
+    return load(`src/lib/scene/${name.slice(2)}.ts`);
+  }, document });
   const oak = surfaces.woodSurface('#bba17c', 37);
   const darkerOak = surfaces.woodSurface('#71573f', 37);
   const walnut = surfaces.woodSurface('#71573f', 948);
