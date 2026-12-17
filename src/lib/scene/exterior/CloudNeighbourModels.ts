@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 
 type Level = 'high' | 'medium' | 'low';
-const LEVELS: Level[] = ['medium', 'low', 'high'];
 const MODEL_URLS = [
   { high: new URL('../../../assets/models/neighbours/neighbour-1-high.glb', import.meta.url).href,
     medium: new URL('../../../assets/models/neighbours/neighbour-1-medium.glb', import.meta.url).href,
@@ -32,7 +31,7 @@ interface Home {
   bounds: THREE.Box3;
   sphere: THREE.Sphere;
   ao?: THREE.Texture;
-  bindings: { clone: THREE.MeshStandardMaterial; source: THREE.MeshStandardMaterial }[];
+  desired: Level | null;
 }
 
 /** 保留原命名对象，用于现有碰撞快照和加载失败时的回退。 */
@@ -61,15 +60,18 @@ export function installCloudNeighbourModels(neighbourhood: THREE.Group) {
       } else bounds.union(mesh.geometry.boundingBox!.clone().applyMatrix4(local));
     }
     homes.push({ root, source, materials, models: {}, selected: null, bounds,
-      sphere: bounds.getBoundingSphere(new THREE.Sphere()), bindings: [] });
+      sphere: bounds.getBoundingSphere(new THREE.Sphere()), desired: null });
   }
-  let disposed = false, started = false;
+  let disposed = false;
   const resources = { geometries: new Set<THREE.BufferGeometry>(), materials: new Set<THREE.Material>(), textures: new Set<THREE.Texture>() };
-  const status = { started: false, loaded: 0, failed: 0, ready: false, levels: ['original', 'original', 'original'], errors: [] as string[] };
+  const status = { started: false, loaded: 0, failed: 0, ready: false, levels: ['original', 'original', 'original'], requested: 0, inFlight: 0, errors: [] as string[] };
   let readyPromise: Promise<void> | null = null;
   const cameraPosition = new THREE.Vector3(), center = new THREE.Vector3();
 
+  const bindings = new WeakMap<THREE.Group, { clone: THREE.MeshStandardMaterial; source: THREE.MeshStandardMaterial }[]>();
   const prepare = (home: Home, model: THREE.Group) => {
+    const materialBindings: { clone: THREE.MeshStandardMaterial; source: THREE.MeshStandardMaterial }[] = [];
+    bindings.set(model, materialBindings);
     model.name = 'cloud-neighbour-visual'; model.userData.cameraObstacle = false;
     model.userData.cloudBaked = true;
     model.updateMatrixWorld(true);
@@ -102,55 +104,62 @@ export function installCloudNeighbourModels(neighbourhood: THREE.Group) {
       material.aoMap = home.ao; material.aoMapIntensity = .38;
       material.vertexColors = !!object.geometry.getAttribute('color');
       material.needsUpdate = true; object.material = material;
-      resources.materials.add(material); home.bindings.push({ clone: material, source: original });
+      resources.materials.add(material); materialBindings.push({ clone: material, source: original });
       object.castShadow = false; object.receiveShadow = true; object.frustumCulled = true;
       object.geometry.computeBoundingSphere(); object.matrixAutoUpdate = false;
     });
     model.visible = false; home.root.add(model); model.updateWorldMatrix(true, true);
   };
 
-  const start = () => {
-    if (started || disposed || typeof window === 'undefined' || typeof window.fetch !== 'function') return;
-    started = true; status.started = true;
-    readyPromise = (async () => {
-      const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
-        import('three/examples/jsm/loaders/GLTFLoader.js'),
-        import('three/examples/jsm/libs/meshopt_decoder.module.js'),
-      ]);
-      const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-      // 先加载全景常用中档，随后加载近景和远景档位，不阻塞入场。
-      for (const level of LEVELS) {
-        await Promise.all(homes.map(async (home, index) => {
-          if (disposed) return;
-          let decoded: THREE.Group | null = null;
-          try {
-            const gltf = await loader.loadAsync(MODEL_URLS[index][level]);
-            decoded = gltf.scene;
-            if (disposed) {
-              gltf.scene.traverse(object => { if (object instanceof THREE.Mesh) { object.geometry.dispose();
-                const material = object.material as THREE.MeshStandardMaterial; material.aoMap?.dispose(); material.dispose(); } });
-              return;
-            }
-            prepare(home, gltf.scene); home.models[level] = gltf.scene; status.loaded++;
-          } catch (cause) {
-            decoded?.traverse(object => {
-              if (!(object instanceof THREE.Mesh)) return;
-              if (!resources.geometries.has(object.geometry)) object.geometry.dispose();
-              const material = object.material as THREE.MeshStandardMaterial;
-              if (material.aoMap && !resources.textures.has(material.aoMap)) material.aoMap.dispose();
-              if (!resources.materials.has(material)) material.dispose();
-            });
-            status.failed++; status.errors.push(String(cause));
-          }
-        }));
-      }
-      status.ready = status.loaded === 9;
-    })().catch(cause => { status.failed++; status.errors.push(String(cause)); });
+  let loaderPromise: Promise<import('three/examples/jsm/loaders/GLTFLoader.js').GLTFLoader> | undefined;
+  const requests = homes.map(() => new Map<Level, Promise<void>>());
+  let previousRequests: Promise<void>[] = [];
+  const refreshReady = () => { status.ready = !disposed && homes.every(home =>
+    home.desired !== null && !!home.models[home.desired]); };
+  // 仅加载当前实际需要的档位，避免入场时解码三套模型和创建隐藏材质。
+  const request = (home: Home, index: number, level: Level): Promise<void> => {
+    const existing = requests[index].get(level);
+    if (existing) return existing;
+    if (disposed || typeof window === 'undefined' || typeof window.fetch !== 'function') return Promise.resolve();
+    status.started = true; status.requested++; status.inFlight++;
+    loaderPromise ??= Promise.all([
+      import('three/examples/jsm/loaders/GLTFLoader.js'),
+      import('three/examples/jsm/libs/meshopt_decoder.module.js'),
+    ]).then(([{ GLTFLoader }, { MeshoptDecoder }]) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder));
+    const pending = (async () => {
+      let decoded: THREE.Group | null = null;
+      try {
+        const loader = await loaderPromise!;
+        if (disposed) return;
+        const gltf = await loader.loadAsync(MODEL_URLS[index][level]);
+        decoded = gltf.scene;
+        if (disposed) {
+          decoded.traverse(object => { if (object instanceof THREE.Mesh) {
+            object.geometry.dispose(); const material = object.material as THREE.MeshStandardMaterial;
+            material.aoMap?.dispose(); material.dispose();
+          } });
+          return;
+        }
+        prepare(home, decoded); home.models[level] = decoded; status.loaded++;
+      } catch (cause) {
+        decoded?.traverse(object => {
+          if (!(object instanceof THREE.Mesh)) return;
+          if (!resources.geometries.has(object.geometry)) object.geometry.dispose();
+          const material = object.material as THREE.MeshStandardMaterial;
+          if (material.aoMap && !resources.textures.has(material.aoMap)) material.aoMap.dispose();
+          if (!resources.materials.has(material)) material.dispose();
+        });
+        status.failed++; status.errors.push(String(cause));
+      } finally { status.inFlight--; refreshReady(); }
+    })();
+    requests[index].set(level, pending);
+    return pending;
   };
 
   const update = (camera: THREE.Camera, forceDetail = false) => {
     if (disposed) return;
-    start(); camera.getWorldPosition(cameraPosition);
+    camera.getWorldPosition(cameraPosition);
+    const activeRequests: Promise<void>[] = [];
     const perspective = camera as THREE.PerspectiveCamera;
     const height = typeof window !== 'undefined' ? Math.max(1, window.innerHeight || 900) : 900;
     const tangent = Math.tan(THREE.MathUtils.degToRad(perspective.fov || 43) / 2);
@@ -159,6 +168,8 @@ export function installCloudNeighbourModels(neighbourhood: THREE.Group) {
       const distance = Math.max(.1, cameraPosition.distanceTo(center));
       const radius = home.sphere.radius * home.root.scale.x;
       const level = cloudNeighbourLevel(radius * height / (distance * tangent), home.selected, forceDetail || distance < radius * 2);
+      home.desired = level;
+      activeRequests.push(request(home, index, level));
       const model = home.models[level];
       // 高档缺失时恢复原件近景，保持原始细节。
       if (!model) {
@@ -174,11 +185,16 @@ export function installCloudNeighbourModels(neighbourhood: THREE.Group) {
         for (const item of Object.values(home.models)) if (item) item.visible = item === model;
         home.selected = level; status.levels[index] = level;
       }
-      for (const binding of home.bindings) {
+      for (const binding of bindings.get(model) ?? []) {
         binding.clone.color.copy(binding.source.color); binding.clone.emissive.copy(binding.source.emissive);
         binding.clone.emissiveIntensity = binding.source.emissiveIntensity;
       }
     });
+    if (activeRequests.some((pending, index) => pending !== previousRequests[index])) {
+      previousRequests = activeRequests;
+      readyPromise = Promise.all(activeRequests).then(refreshReady);
+    }
+    refreshReady();
   };
   const dispose = () => {
     if (disposed) return; disposed = true;

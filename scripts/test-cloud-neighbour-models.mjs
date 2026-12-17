@@ -13,8 +13,10 @@ globalThis.self=globalThis;
 globalThis.createImageBitmap=async blob=>{const a=new DataView(await blob.arrayBuffer());return{width:a.getUint32(16),height:a.getUint32(20),close(){}}};
 globalThis.ProgressEvent=class{constructor(type,properties){this.type=type;Object.assign(this,properties)}};
 const nativeFetch=globalThis.fetch;
+const modelRequests=[];
 globalThis.fetch=async(input,options)=>{
   const url=typeof input==='string'?input:input.url;
+  if(url.endsWith('.glb'))modelRequests.push(url);
   if(url.startsWith('file:'))return new Response(await fs.readFile(new URL(url)),{status:200});
   return nativeFetch(input,options);
 };
@@ -94,15 +96,21 @@ try{
  }
  const scene=new THREE.Scene();scene.add(root);scene.updateMatrixWorld(true);
  const api=installCloudNeighbourModels(root),camera=new THREE.PerspectiveCamera(43,1,.1,180);camera.position.set(0,3,12);camera.updateMatrixWorld(true);
- api.update(camera);assert(api.readyPromise);await api.readyPromise;
- assert.equal(api.status.failed,0,JSON.stringify(api.status.errors));assert.equal(api.status.loaded,9);assert.equal(api.status.ready,true);
+ api.update(camera,true);assert(api.readyPromise);await api.readyPromise;
+ assert.equal(api.status.failed,0,JSON.stringify(api.status.errors));assert.equal(api.status.loaded,3);assert.equal(api.status.ready,true);
+ assert.equal(modelRequests.length,3);assert(modelRequests.every(url=>url.includes('-high.glb')));
+ api.update(camera,true);assert.equal(api.status.requested,3);
  api.update(camera,true);assert(api.status.levels.every(value=>value==='high'));assert(originals.every(object=>!object.visible));
- camera.position.set(0,3,160);camera.updateMatrixWorld(true);api.update(camera);
+ camera.position.set(0,3,160);camera.updateMatrixWorld(true);api.update(camera);await api.readyPromise;api.update(camera);
  assert(api.status.levels.every(value=>value==='low'));
  let visibleModels=0;root.traverse(object=>{if(object.name==='cloud-neighbour-visual'&&object.visible)visibleModels++});assert.equal(visibleModels,3);
+ assert.equal(api.status.loaded,6);
+ camera.position.set(0,3,80);camera.updateMatrixWorld(true);api.update(camera);await api.readyPromise;api.update(camera);
+ assert(api.status.levels.every(value=>value==='medium'));assert.equal(api.status.loaded,9);
+ assert.equal(new Set(modelRequests).size,9);assert.equal(modelRequests.length,9);
  api.dispose();api.dispose();assert(originals.every(object=>object.visible));assert.equal(originalDisposed,0);
  root.traverse(object=>assert.notEqual(object.name,'cloud-neighbour-visual'));
- const report={models:geometryReport,lifecycle:{loaded:9,failed:0,forcedHigh:true,farLow:true,visibleModels:3,originalObjectsRestored:true,originalResourcesDisposed:0},note:'Node image wrapper checks PNG dimensions; GPU visual validation is separate'};
+ const report={models:geometryReport,lifecycle:{initialLoaded:3,initialRequests:3,loaded:9,onDemandOnly:true,failed:0,forcedHigh:true,farLow:true,visibleModels:3,originalObjectsRestored:true,originalResourcesDisposed:0},note:'Node image wrapper checks PNG dimensions; GPU visual validation is separate'};
  await fs.mkdir('docs/iterations/2026-12-17/cloud-integration',{recursive:true});await fs.writeFile('docs/iterations/2026-12-17/cloud-integration/neighbour-loader-validation.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify(report));
 }finally{await fs.rm(temporary,{force:true});globalThis.fetch=nativeFetch;delete globalThis.window;}

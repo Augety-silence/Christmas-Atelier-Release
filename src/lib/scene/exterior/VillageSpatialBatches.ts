@@ -28,6 +28,8 @@ export function installVillageSpatialBatches(
   windowOwners: number[],
 ) {
   const sources: SourceBatch[] = meshes.map(mesh => {
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    mesh.instanceColor?.setUsage(THREE.DynamicDrawUsage);
     mesh.geometry.computeBoundingBox();
     const attributes = Object.entries(mesh.geometry.attributes)
       .filter(([, attribute]) => attribute instanceof THREE.InstancedBufferAttribute)
@@ -67,7 +69,13 @@ export function installVillageSpatialBatches(
   function isolateInstanceAttributes() {
     if (privateGeometry) return;
     // 静态源几何仍可缓存；可重排的shader实例属性由本场景独占。
-    for (const source of sources) source.mesh.geometry = source.geometry.clone();
+    for (const source of sources) {
+      source.mesh.geometry = source.geometry.clone();
+      for (const attribute of source.attributes) {
+        const target = source.mesh.geometry.getAttribute(attribute.name) as THREE.InstancedBufferAttribute;
+        target.setUsage(THREE.DynamicDrawUsage);
+      }
+    }
     privateGeometry = true;
   }
 
@@ -89,7 +97,8 @@ export function installVillageSpatialBatches(
     if (destination.instanceColor) destination.instanceColor.needsUpdate = true;
     for (const attribute of source.attributes) destination.geometry.getAttribute(attribute.name).needsUpdate = true;
     destination.userData.sourceInstanceIds = ids;
-    destination.computeBoundingSphere();
+    // 原完整实例包围球保守包含所有压紧后的实例，避免每次变更重新扫描矩阵。
+    destination.boundingSphere = destination.userData.sourceBoundingSphere;
   }
 
   function updateSpatialVisibility(camera: THREE.Camera, _forceDetail = false) {

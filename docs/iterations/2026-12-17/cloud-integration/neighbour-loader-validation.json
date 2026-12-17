@@ -113,7 +113,10 @@
     }
   ],
   "lifecycle": {
+    "initialLoaded": 3,
+    "initialRequests": 3,
     "loaded": 9,
+    "onDemandOnly": true,
     "failed": 0,
     "forcedHigh": true,
     "farLow": true,
