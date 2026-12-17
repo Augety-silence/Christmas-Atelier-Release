@@ -21,7 +21,6 @@ const watchdog = setTimeout(() => {
     }).join('\n');
   }
   const sources = {
-    camera: functions('src/lib/scene/home/HomeFurnishings.ts', ['loadCamera', 'restOn', 'markSupported']),
     teddy: functions('src/lib/scene/ImportedGiftAssets.ts', ['loadTeddyBear']),
   };
   function baseline(source) {
@@ -113,7 +112,7 @@ const watchdog = setTimeout(() => {
   assert(isObjectDisposed(root) && isObjectDisposed(nested), '真实祖先释放标记完整后代');
   assert(!isObjectDisposed(nested.clone()), '新克隆不继承旧实例生命周期');
   const rows = [];
-  for (const kind of ['camera', 'teddy']) {
+  for (const kind of ['teddy']) {
     rows.push(await scenario(kind, 'late', true), await scenario(kind, 'late'),
       await scenario(kind, 'before'), await scenario(kind, 'import'), await scenario(kind, 'success'));
   }

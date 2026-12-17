@@ -1,8 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { disposeObject, isObjectDisposed, fitSurfaceUV, mineralSurface, surfaceTexture, woodSurface } from '../materials';
+import { fitSurfaceUV, mineralSurface, surfaceTexture, woodSurface } from '../materials';
 import { createBook } from '../props/Book';
 import { createBrickPolaroid } from '../props/BrickPolaroid';
 import { createCasioCalculator } from '../props/CasioCalculator';
@@ -625,20 +624,6 @@ export function createGlassDisplayCabinet(
   frame.finish();
   addCabinetLighting(root);
 
-  const book = createBook({
-    width: 0.05,
-    height: 0.245,
-    depth: 0.165,
-    color: '#6c7d70',
-  });
-  book.rotation.y = 0.09;
-  const bookSlot = root.shelfSlots[10];
-  // 收藏书竖放在右格内侧，避开中缝门框，给相机镜头和遮光罩留出净空。
-  restOn(book, 0.19, bookSlot.position.y, -0.07);
-  markSupported(book, bookSlot.position.y, bookSlot.id);
-  root.add(book);
-  bookSlot.occupied = true;
-
   // 纪念礼物各占独立层板位置，正面朝柜门，避免中央门框遮挡。
   const keepsakes: [THREE.Group, number, number, number][] = [
     [createPigIceCream({ coneHeightScale: 2 }), 6, 0.08, 0.75],
@@ -688,14 +673,7 @@ export function createGlassDisplayCabinet(
   root.userData.shelfSlots = root.shelfSlots;
   root.userData.dimensions = { width: 2.1, depth: 0.52, height: 2.25 };
   root.userData.frontAxis = '+Z';
-  root.userData.externalModel = {
-    source: 'KhronosGroup/glTF-Sample-Assets/Models/AntiqueCamera',
-    author: 'Maximillan Kamps (UX3D, 2018)',
-    license: 'CC0-1.0',
-    status: options.loadExternalAssets === false ? 'skipped' : 'loading',
-  };
-  root.ready =
-    options.loadExternalAssets === false ? Promise.resolve() : loadCamera(root);
+  root.ready = Promise.resolve();
   return root;
 }
 
@@ -810,46 +788,6 @@ function addCabinetLighting(root: THREE.Group) {
   fixture.userData.litCompartments = 8;
   housing.finish();
   root.add(fixture);
-}
-
-async function loadCamera(root: HomeFurnishing) {
-  try {
-    if (isObjectDisposed(root)) { root.userData.externalModel.status = 'cancelled'; return; }
-    const { default: antiqueCameraAsset } = await import('../../../assets/models/home/antique-camera.json');
-    if (isObjectDisposed(root)) { root.userData.externalModel.status = 'cancelled'; return; }
-    const gltf = await new GLTFLoader().loadAsync(antiqueCameraAsset.dataURI);
-    const miniature = gltf.scene;
-    if (isObjectDisposed(root)) {
-      disposeObject(miniature, [], { closeImageBitmaps: true });
-      root.userData.externalModel.status = 'cancelled';
-      return;
-    }
-    miniature.name = 'cc0-antique-camera-collectible';
-    miniature.rotation.y = -0.2;
-    miniature.updateMatrixWorld(true);
-    const bounds = new THREE.Box3().setFromObject(miniature);
-    const size = bounds.getSize(new THREE.Vector3());
-    miniature.scale.multiplyScalar(
-      Math.min(0.3 / size.y, 0.38 / size.x, 0.285 / size.z),
-    );
-    const slot = root.shelfSlots![1];
-    restOn(miniature, slot.position.x, slot.position.y, slot.position.z);
-    markSupported(miniature, slot.position.y, slot.id);
-    miniature.traverse(object => {
-      if (object instanceof THREE.Mesh) {
-        object.castShadow = object.receiveShadow = true;
-        object.userData.importedModel = 'Khronos AntiqueCamera, CC0-1.0';
-      }
-    });
-    root.add(miniature);
-    slot.occupied = true;
-    root.userData.externalModel.status = 'loaded';
-  } catch (error) {
-    if (isObjectDisposed(root)) { root.userData.externalModel.status = 'cancelled'; return; }
-    root.userData.externalModel.status = 'failed';
-    root.userData.externalModel.error =
-      error instanceof Error ? error.message : String(error);
-  }
 }
 
 function diningChair() {

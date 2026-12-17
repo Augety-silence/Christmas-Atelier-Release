@@ -79,11 +79,11 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   assert.equal(cabinet.shelfSlots.length, 12, '12 个可寻址陈列位');
   assert.equal(
     cabinet.shelfSlots.filter(slot => !slot.occupied).length,
-    3,
-    '九个既有陈列对象保留，留出 3 个空位（未加载外部相机）',
+    4,
+    '八件指定纪念物保留，留出四个空位',
   );
-  assert.equal(cabinet.shelfSlots.filter(slot => slot.occupied).length, 9,
-    '一本收藏书、七件纪念物与项链占用九个独立陈列位');
+  assert.equal(cabinet.shelfSlots.filter(slot => slot.occupied).length, 8,
+    '七件纪念物与项链占用八个独立陈列位');
   const frontGlass = cabinet.getObjectByName('cabinet-glass-door-left');
   assert.equal(frontGlass.material.depthWrite, false, '薄玻璃不写深度');
   assert(

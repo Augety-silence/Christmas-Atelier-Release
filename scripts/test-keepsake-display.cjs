@@ -33,8 +33,8 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   }
   assert.equal(
     slots.filter(s => s.occupied).length,
-    9,
-    '八件纪念物与一本收藏各占独立陈列位',
+    8,
+    '八件指定纪念物各占独立陈列位',
   );
   cabinet.updateMatrixWorld(true);
   const placement = [];
@@ -80,21 +80,10 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
       max: bounds.max.toArray(),
     });
   }
-  const book = cabinet.getObjectByName('shelf-book');
-  const bookBounds = new THREE.Box3().setFromObject(book, true);
-  assert(bookBounds.min.x > 0.05, '顶层书完整避开中央竖框');
-  assert(
-    bookBounds.min.z > -0.22 && bookBounds.max.z < 0.21,
-    '书籍与前后板留出净空',
-  );
-  assert(bookBounds.max.y < 2.115, '直立书籍不碰顶层灯槽');
-  for (const name of ['sony-a7c-ii-keepsake', 'fuji-xt50-keepsake']) {
-    const cameraBounds = new THREE.Box3().setFromObject(
-      cabinet.getObjectByName(name),
-      true,
-    );
-    assert(!bookBounds.intersectsBox(cameraBounds), '收藏书不侵占相机展位');
-  }
+  assert.equal(cabinet.getObjectByName('shelf-book'), undefined, '额外占位书已移除');
+  assert.equal(cabinet.getObjectByName('cc0-antique-camera-collectible'), undefined, '额外老相机已移除');
+  assert.equal(slots[1].occupied, false, '老相机展位保持空置');
+  assert.equal(slots[10].occupied, false, '占位书展位保持空置');
   const frontGlassZ = cabinet.getObjectByName('cabinet-glass-door-left')
     .position.z;
   const sonyBounds = new THREE.Box3().setFromObject(
