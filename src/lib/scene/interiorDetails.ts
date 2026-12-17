@@ -5,7 +5,6 @@ import { createBookshelfBook } from './props/BookshelfBook';
 import { createEntrySconce } from './props/EntrySconce';
 import { createEntryAccessories } from './props/EntryAccessories';
 import { createCushion } from './props/Textiles';
-import { addBookshelfPinecones } from './home/BookshelfPinecones';
 
 export function addInteriorDetails(
   root: THREE.Group,
@@ -119,7 +118,6 @@ export function addInteriorDetails(
       bookshelf.add(book);
     }
   }
-  addBookshelfPinecones(bookshelf, trim, cream);
   // 壁炉工具架、炭铲和储柴篮落地。
   box(0.24, 0.06, 0.29, -1.1, 0.13, -3.25, trim);
   box(0.025, 0.78, 0.025, -1.1, 0.54, -3.25, brass);

@@ -1,8 +1,4 @@
 import * as THREE from 'three';
-import { fillWoodMicroSurfacePixels } from './WoodMicroSurface';
-import { fillWovenSurfacePixels } from './WovenSurface';
-import { fillWoodAlbedoPixels } from './WoodAlbedo';
-import { fillMineralSurfacePixels } from './MineralSurfacePixels';
 
 const surfaceSources = new Map<string, THREE.CanvasTexture>();
 
@@ -27,7 +23,16 @@ export function mineralSurface(color: string, finish: 'stone'|'metal'|'paint'='s
     const ctx=c.getContext('2d'),height=h.getContext('2d');if(!ctx||!height)throw new Error('家具微表面生成失败');
     const albedo=ctx.createImageData(size,size),relief=height.createImageData(size,size);
     const random=randomSource(family==='metal'?728:729);
-    fillMineralSurfacePixels(albedo.data, relief.data, size, family, random);
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      const noise=random()-.5;
+      const cloud=Math.sin(x/size*Math.PI*8+Math.sin(y/size*Math.PI*4))*Math.sin(y/size*Math.PI*6);
+      const grain=family==='metal'?Math.sin(y/size*Math.PI*180)*.5+noise*.18:cloud*.3+noise*.5;
+      const i=(y*size+x)*4;
+      for(let channel=0;channel<3;channel++)albedo.data[i+channel]=Math.round(244+grain*(family==='metal'?3:16));
+      relief.data[i]=Math.round(128+grain*68);
+      relief.data[i+1]=Math.round((family==='metal'?191:224)+grain*12);
+      relief.data[i+2]=128;albedo.data[i+3]=relief.data[i+3]=255;
+    }
     ctx.putImageData(albedo,0,0);height.putImageData(relief,0,0);
     const map=new THREE.CanvasTexture(c),bump=new THREE.CanvasTexture(h);
     for(const t of [map,bump]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.name=`home-${family}-${t===map?'color':'linear-micro-surface'}`;}
@@ -67,9 +72,37 @@ function wovenMaps(style: TextileStyle) {
   const h = height.getContext('2d');
   if (!c || !h) throw new Error('织物纹理生成失败');
   // 每个 tile 表示 8cm 布料，亚麻经纬交错、羊毛斜纹、绒布短绒。
+  const cell = style === 'wool' ? 10 : style === 'velvet' ? 4 : 12;
   const data = c.createImageData(size, size);
   const relief = h.createImageData(size, size);
-  fillWovenSurfacePixels(data.data, relief.data, size, style);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = x / size * Math.PI * 2;
+    const v = y / size * Math.PI * 2;
+    const warp = Math.cos(u * cell * 4);
+    const weft = Math.cos(v * cell * 4);
+    const crossing = Math.cos(u * cell * 2) * Math.cos(v * cell * 2);
+    const fiber = Math.sin(u * 83 + Math.sin(v * 7)) * Math.sin(v * 79);
+    let weave = style === 'wool' ? Math.cos((u-v)*32)*.45 + (warp+weft)*.16 :
+      fiber*.18 + warp*.08;
+    if (style === 'linen') {
+      // 平纹经纬在相邻交点交替浮起；圆纱截面沿各自方向延续，不形成统一凸点网格。
+      const warpYarn = ((warp + 1) / 2) ** 2;
+      const weftYarn = ((weft + 1) / 2) ** 2;
+      const warpOver = (crossing + 1) / 2;
+      const yarn = warpYarn * warpOver + weftYarn * (1 - warpOver);
+      const slub = Math.sin(v * 12 + Math.sin(u * 6) * .35) * warpOver +
+        Math.sin(u * 12 + Math.sin(v * 6) * .35) * (1 - warpOver);
+      weave = (yarn - .45) * .95 + slub * yarn * .045;
+    }
+    const melange = Math.sin(u*3+Math.sin(v*2)) * Math.sin(v*5+Math.cos(u*2));
+    const luminance = Math.round(239 + weave * (style==='linen'?12:7) + fiber * 2 + melange * (style==='wool'?7:4));
+    const elevation = Math.round(146 + weave * 59 + fiber * 9);
+    const i = (y * size + x) * 4;
+    for (let k=0;k<3;k++) {data.data[i+k]=luminance;relief.data[i+k]=elevation;}
+    // bump 读取 R，roughness 读取 G：共用一个线性纹理而不把布料变亮滑。
+    relief.data[i+1] = Math.round(247 + weave * 6);
+    data.data[i+3]=relief.data[i+3]=255;
+  }
   c.putImageData(data,0,0);h.putImageData(relief,0,0);
   const color = new THREE.CanvasTexture(canvas);
   const bump = new THREE.CanvasTexture(height);
@@ -114,7 +147,15 @@ export function woodSurface(color: string, seed = 947) {
     const size=256,canvas=document.createElement('canvas');canvas.width=canvas.height=size;
     const context=canvas.getContext('2d');if(!context)throw new Error('木材微表面生成失败');
     const pixels=context.createImageData(size,size),rand=randomSource(947);
-    fillWoodMicroSurfacePixels(pixels.data, size, rand);
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      const u=x/size*Math.PI*2,v=y/size*Math.PI*2;
+      const pores=Math.sin(u*67+Math.sin(v*3)*.7)*(.65+.25*Math.cos(v*11));
+      const fiber=Math.sin(u*31+Math.sin(v*2)*.4),noise=rand()-.5;
+      const i=(y*size+x)*4;
+      pixels.data[i]=Math.round(128+pores*12+fiber*4+noise*5);
+      pixels.data[i+1]=Math.round(235+fiber*3+noise*3);
+      pixels.data[i+2]=128;pixels.data[i+3]=255;
+    }
     context.putImageData(pixels,0,0);
     woodMicroSurface=new THREE.CanvasTexture(canvas);
     woodMicroSurface.wrapS=woodMicroSurface.wrapT=THREE.RepeatWrapping;
@@ -175,7 +216,13 @@ export function surfaceTexture(
   if (kind === 'wood') {
     const grain=ctx.createImageData(512,512);
     const phase=rand()*Math.PI*2;
-    fillWoodAlbedoPixels(grain.data, 512, phase);
+    for(let y=0;y<512;y++)for(let x=0;x<512;x++){
+      const bend=Math.sin(y/512*Math.PI*2+phase)*12+Math.sin(y/512*Math.PI*4)*3;
+      const fiber=Math.sin((x+bend)*.16+Math.sin(y*.009)*1.8);
+      const growth=Math.sin((x+bend)*.031+phase)*Math.sin(y*.007+phase);
+      const value=Math.round(247-fiber*3-growth*4);const i=(y*512+x)*4;
+      grain.data[i]=value;grain.data[i+1]=value-2;grain.data[i+2]=value-6;grain.data[i+3]=255;
+    }
     ctx.putImageData(grain,0,0);
     for (let i = 0; i < 260; i++) {
       const x = rand() * 512;

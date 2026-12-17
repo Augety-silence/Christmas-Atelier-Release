@@ -29,12 +29,7 @@ const {createSceneLoader}=require('./scene-test-loader.cjs');
  const {OutputPass}=await import('three/examples/jsm/postprocessing/OutputPass.js');
  const bloomModule=await import('three/examples/jsm/postprocessing/UnrealBloomPass.js');
  const api={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/scene/SceneBloom.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,
-   {exports:api,require:n=>{
-     if(n==='three')return THREE;
-     if(n==='three/examples/jsm/postprocessing/UnrealBloomPass.js')return bloomModule;
-     assert.equal(n,'./SceneBloomGaussian');
-     return load('src/lib/scene/SceneBloomGaussian.ts');
-   }});
+   {exports:api,require:n=>n==='three'?THREE:bloomModule});
  const bloom=api.createSceneBloom(new THREE.Vector2(32,32),.3,.4,1.4);
  let high=0,targets=0;bloom.materialHighPassFilter.addEventListener('dispose',()=>high++);
  for(const target of [...bloom.renderTargetsHorizontal,...bloom.renderTargetsVertical,bloom.renderTargetBright])target.addEventListener('dispose',()=>targets++);

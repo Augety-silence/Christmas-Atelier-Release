@@ -26,17 +26,12 @@ function load(file, requireModule = () => ({})) {
 const tour = load('src/lib/scene/CinematicTour.ts');
 const film = load('src/lib/scene/SceneFilmCapture.ts', () => tour);
 const budget = load('src/lib/scene/renderBudget.ts', () => THREE);
-const antialias = load('src/lib/scene/CaptureAntialias.ts', () => THREE);
 const { ChristmasScene } = load('src/lib/scene/engine.ts', name =>
-  name === './SceneFilmCapture' ? film : name === './renderBudget' ? budget :
-    name === './CaptureAntialias' ? antialias : THREE);
+  name === './SceneFilmCapture' ? film : name === './renderBudget' ? budget : THREE);
 const { RoomLookControls } = load('src/lib/scene/RoomLookControls.ts', () => THREE);
 
 function sceneFixture() {
   const scene = Object.create(ChristmasScene.prototype);
-  const targets = [0, 1].map(() => new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
-  const gl = { RENDERBUFFER: 36161, SAMPLES: 32937, RGBA16F: 34842, DEPTH_COMPONENT24: 33190,
-    isContextLost: () => false, getInternalformatParameter: () => new Int32Array([8, 4, 2]) };
   Object.assign(scene, {
     roomAssetsReady: true, disposed: false, filmCaptureActive: false,
     previewTouches: new Map(), previewPinch: 0, activePointer: -1, pointerGestureVersion: 0,
@@ -59,12 +54,11 @@ function sceneFixture() {
     snow: new THREE.Points(new THREE.BufferGeometry().setAttribute('position',
       new THREE.BufferAttribute(new Float32Array(3), 3)), new THREE.PointsMaterial()),
     snowSimulation: { update() { return false; } },
-    renderer: { getContext: () => gl, setPixelRatio: value => operations.push(['ratio', value]),
+    renderer: { setPixelRatio: value => operations.push(['ratio', value]),
       setSize: (width, height) => operations.push(['size', width, height]), info: { reset() {} },
       domElement: { toBlob: callback => callback(new Blob(['saved-frame'])),
         addEventListener() {}, removeEventListener() {}, hasPointerCapture: () => false } },
-    composer: { renderTarget1: targets[0], renderTarget2: targets[1],
-      setPixelRatio: value => operations.push(['composerRatio', value]), setSize() {} },
+    composer: { setPixelRatio: value => operations.push(['composerRatio', value]), setSize() {} },
     defocus: { resize: (width, height) => operations.push(['defocus', width, height]) },
     cancelInteraction() {},
     world: { seek() {}, chalet: { door: { openness: 0.3, setOpen(value) { this.openness = value; }, update() {} } } },
@@ -112,8 +106,6 @@ function sceneFixture() {
   const position = camera.position.clone(), target = scene.controls.target.clone();
   const lagCenter = scene.atmosphereCenter.clone();
   const capture = scene.beginFilmCapture(1920, 1080);
-  assert.equal(scene.composer.renderTarget1.samples, 2);
-  assert.equal(scene.composer.renderTarget2.samples, 2);
   assert(scene.renderingDeferred && !scene.explorationEnabled && !scene.controls.enabled);
   assert.equal(camera.aspect, 16 / 9);
   assert.equal(scene.host.style.pointerEvents, 'none');
@@ -122,8 +114,6 @@ function sceneFixture() {
   assert(!scene.atmosphereCenter.equals(lagCenter), '影片实际改变雪场中心');
   assert(scene.atmosphereCenter.equals(scene.atmosphereCenterTarget), '影片帧使用真实snap方法');
   capture.close(); capture.close();
-  assert.equal(scene.composer.renderTarget1.samples, 0);
-  assert.equal(scene.composer.renderTarget2.samples, 0);
   assert.equal(scene.inside, true); assert.equal(scene.underground, true);
   assert.equal(scene.camera, camera); assert.equal(scene.renderer, renderer);
   assert(camera.position.equals(position)); assert(scene.controls.target.equals(target));
@@ -196,8 +186,6 @@ function sceneFixture() {
     assert.equal(broken.atmosphereCenterReady, false, '异常恢复原ready状态');
     assert.deepEqual(broken.lastAtmosphereSeek.center, originalCenter.toArray());
     assert(!broken.filmCaptureActive && !broken.renderingDeferred);
-    assert.equal(broken.composer.renderTarget1.samples, 0, `${failure}归还第一多采样目标`);
-    assert.equal(broken.composer.renderTarget2.samples, 0, `${failure}归还第二多采样目标`);
     brokenFilm.close();
   }
 

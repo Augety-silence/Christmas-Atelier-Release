@@ -72,12 +72,7 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
     if (o.isMesh) triangles += (o.geometry.index?.count || o.geometry.attributes.position.count) / 3 * (o.count || 1);
   });
   assert.equal(lights, 0, '外壳细节不增加实时灯');
-  let basketTriangles = 0;
-  root.getObjectByName('porch-pinecone-basket')?.traverse(o => {
-    if (o.isMesh) basketTriangles += (o.geometry.index?.count || o.geometry.attributes.position.count) / 3;
-  });
-  assert(triangles - basketTriangles < 10000, '原针叶、木柴和布结保持原有细节预算');
-  assert(triangles < 13000 && basketTriangles < 5000, '新松果篮和原门廊共用13000三角上限');
+  assert(triangles < 10000, '针叶、木柴和布结有细节预算');
   console.log(JSON.stringify({ wreathVisible: visible.object.name, closedRibbons: bows.length,
     logs: logs.count, cutEnds: cut.count, realtimeLights: lights, triangles }));
 })().catch(error => { console.error(error); process.exitCode = 1; });

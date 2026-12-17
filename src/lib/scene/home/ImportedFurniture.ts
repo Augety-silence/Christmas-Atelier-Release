@@ -9,7 +9,6 @@ import floorLampData from '../../../assets/models/home/modern-floor-lamp.json';
 import { furnitureTextureUrls } from './FurnitureTextureUrls';
 import { createCushion } from '../props/Textiles';
 import { fitSoftTopperContact } from './SoftTopperContact';
-import { decodeFurnitureBuffer as decode } from './FurnitureDecode';
 
 interface TextureInfo { index: number; texCoord?: number; scale?: number; strength?: number;
   extensions?: { KHR_texture_transform?: { offset?: number[]; scale?: number[]; rotation?: number; texCoord?: number } } }
@@ -24,6 +23,22 @@ interface Asset { source: string; roots: number[]; images: string[];
   nodes: { name?: string; mesh?: number; children?: number[]; matrix?: number[]; translation?: number[]; rotation?: number[]; scale?: number[] }[];
   meshes: { name: string; primitives: { attributes: Record<string, { size: number; data: string }>;
     indices: string | null; material: number; triangles: number }[] }[] }
+
+/** 在浏览器与离线几何审计中使用同一份原始二进制顶点。 */
+function decode(value: string) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  const length = value.length * 3 / 4 - (value.endsWith('==') ? 2 : value.endsWith('=') ? 1 : 0);
+  const bytes = new Uint8Array(length);
+  let at = 0;
+  for (let i = 0; i < value.length; i += 4) {
+    const n = (alphabet.indexOf(value[i]) << 18) | (alphabet.indexOf(value[i + 1]) << 12) |
+      ((alphabet.indexOf(value[i + 2]) & 63) << 6) | (alphabet.indexOf(value[i + 3]) & 63);
+    if (at < length) bytes[at++] = n >> 16;
+    if (at < length) bytes[at++] = n >> 8;
+    if (at < length) bytes[at++] = n;
+  }
+  return bytes.buffer;
+}
 
 export type ImportedFurniture = THREE.Group & { ready: Promise<void> };
 interface FurnitureTemplate { model: THREE.Group; bounds: THREE.Box3; ready: Promise<void>; disposed: boolean }

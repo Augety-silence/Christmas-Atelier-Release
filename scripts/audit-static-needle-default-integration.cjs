@@ -177,9 +177,7 @@ const noop = () => {};
     close() { if (!this.closed) { this.closed = true; this.access.restore(); } } }
   let sceneDisposals = 0, rendererDisposals = 0, sourceRestoredBeforeCleanup = false;
   vm.runInNewContext(js(`class EngineMethods { ${[render, film, dispose].map(node => node.getText(ast)).join('\n')} } exports.EngineMethods=EngineMethods;`),
-    { exports: module, SceneFilmCapture: FilmProbe,
-      holdCaptureAntialias: load('src/lib/scene/CaptureAntialias.ts').holdCaptureAntialias,
-      document: { querySelector: () => null, removeEventListener: noop },
+    { exports: module, SceneFilmCapture: FilmProbe, document: { querySelector: () => null, removeEventListener: noop },
       window: { removeEventListener: noop }, disposeObject(root, retired) {
         assert.equal(scene.onBeforeRender, previousHook); assert(sources.every((source, i) => source.visible === originals[i].visible));
         assert(candidate.batches.every(mesh => mesh.parent === null)); sourceRestoredBeforeCleanup = true;
@@ -208,7 +206,7 @@ const noop = () => {};
     host: { style: { pointerEvents: 'auto' }, dispatchEvent: noop }, presentation: { ...disposable, changing: false, arriving: false, blocked: false },
     journey: disposable, floorJourney: disposable, currentFocus: disposable, reducedMotion: { matches: false },
     pendingGift: '', pendingRoomRender: false, manualExploration: false, explorationEnabled: true,
-    renderer: { getContext: () => ({}), domElement: { height: 695, removeEventListener: noop, remove: noop }, info: { reset: noop },
+    renderer: { domElement: { height: 695, removeEventListener: noop, remove: noop }, info: { reset: noop },
       setAnimationLoop: noop, dispose() { rendererDisposals++; } },
     composer: { render: beforeClassify }, defocus: { setActive: noop, resize: noop },
     showcase: { ...disposable, active: false }, observer: { disconnect: noop }, exhibitFocus: disposable, basementFocus: disposable,

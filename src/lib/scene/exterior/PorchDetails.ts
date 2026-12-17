@@ -1,9 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { randomSource, surfaceTexture, textileSurface } from '../materials';
-import { addPorchSeasonalDetails } from '../SeasonalDetails';
-import { addPorchPineconeBasket } from './PorchPineconeBasket';
-import { addPorchLetterbox } from './PorchLetterbox';
 
 interface PorchMaterials {
   timber: THREE.Material;
@@ -182,7 +179,6 @@ export function addPorchDetails(root: THREE.Group, doorLeaf: THREE.Group, materi
     box(bench, 'porch-bench-back-support', materials.dark, [0.054, 0.69, 0.054], [x, 1.07, -0.168]);
   const dust = new THREE.Mesh(new RoundedBoxGeometry(1.16, 0.016, 0.09, 3, 0.006), materials.snow);
   dust.name = 'porch-bench-snow-dust'; dust.position.set(0, 1.0205, 0.153); bench.add(dust);
-  addPorchPineconeBasket(bench, materials.timber);
   const mat = new THREE.Mesh(new RoundedBoxGeometry(0.97, 0.025, 0.55, 3, 0.008), textileSurface('#766047', 'wool'));
   mat.name = 'porch-woven-doormat'; mat.position.set(0, 0.5525, 3.02); mat.receiveShadow = true; detail.add(mat);
 
@@ -195,7 +191,5 @@ export function addPorchDetails(root: THREE.Group, doorLeaf: THREE.Group, materi
     brace.rotation.z = Math.atan2(end.y - start.y, end.x - start.x);
   }
   detail.userData.addedRealtimeLights = 0;
-  addPorchLetterbox(detail, unitBox, materials.dark, materials.brass);
-  addPorchSeasonalDetails(root, materials.brass);
   return { detail, wreath };
 }

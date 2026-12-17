@@ -27,19 +27,9 @@ const ts = require('typescript');
   ]) {
     assert(Math.abs(pass.uniforms[axis].value * pixels - 1) < 1e-8,
       '以实际颜色缓冲的一个像素连续采样');
-    const fetches = [...pass.material.fragmentShader.matchAll(
+    const samples = [...pass.material.fragmentShader.matchAll(
       /vUv \+ direction \* (-?\d+\.\d+) \) \* (0\.\d+);/g,
     )].map(match => ({ offset: Number(match[1]), weight: Number(match[2]) }));
-    assert.equal(fetches.length, axis === 'h' ? 25 : 13,
-      '水平隔离全部异常输入，垂直等尺寸有限输入合并相邻读取');
-    // 依据真实着色器采样常量展开线性过滤，继续核对原25像素响应。
-    const kernel = new Map();
-    for (const sample of fetches) {
-      const low = Math.floor(sample.offset), part = sample.offset - low;
-      kernel.set(low, (kernel.get(low) || 0) + sample.weight * (1 - part));
-      if (part) kernel.set(low + 1, (kernel.get(low + 1) || 0) + sample.weight * part);
-    }
-    const samples = [...kernel].sort((a, b) => a[0] - b[0]).map(([offset, weight]) => ({ offset, weight }));
     const weights = samples.map(sample => sample.weight);
     assert.equal(weights.length, 25, '两轴均使用连续25采样');
     assert.deepEqual(samples.map(sample => sample.offset), Array.from({ length: 25 }, (_, i) => i - 12));
@@ -47,10 +37,6 @@ const ts = require('typescript');
       Math.abs(weights.reduce((sum, weight) => sum + weight, 0) - 1) < 1e-12,
       '亮度保持，背景不会因模糊变黑',
     );
-    const expected = Array.from({ length: 25 }, (_, i) => Math.exp(-((i - 12) ** 2) / 128));
-    const sum = expected.reduce((a, b) => a + b, 0);
-    weights.forEach((weight, i) => assert(Math.abs(weight - expected[i] / sum) < 1e-12,
-      '配对仍保持原sigma8高斯权重，不能通过改变柔化宽度减少读取'));
     assert(
       !pass.material.fragmentShader.includes('toneMapping'),
       '在最终色调映射前处理线性场景',
@@ -69,8 +55,8 @@ const ts = require('typescript');
     const oldOffsets = Array.from({ length: 9 }, (_, i) => (i - 4) * 3);
     assert(!oldOffsets.includes(1), '旧稀疏采样会漏掉与亮线相邻的像素');
     const shader = pass.material.fragmentShader;
-    assert.equal((shader.match(/sum \+= safeTexel\(/g) || []).length, fetches.length,
-      '每次实际读取仍有非有限保护；水平25输入先建立有限的垂直源');
+    assert.equal((shader.match(/sum \+= safeTexel\(/g) || []).length, 25,
+      '每一个卷积输入都先隔离非有限值，不能只处理最终sum');
     for (const channel of ['r', 'g', 'b', 'a'])
       assert(shader.includes(`if (!(texel.${channel} >= 0.0)) texel.${channel} = 0.0;`));
     assert(shader.includes('return min( texel, vec4( 64.0 ) );'));

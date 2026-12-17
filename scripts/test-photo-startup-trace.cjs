@@ -10,8 +10,7 @@ function moduleFrom(source, extras = {}) {
   const exports = {};
   vm.runInNewContext(ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  }).outputText, { exports, URLSearchParams, AbortController,
-    setTimeout, clearTimeout, setInterval, clearInterval, ...extras });
+  }).outputText, { exports, URLSearchParams, ...extras });
   return exports;
 }
 const { PhotoStartupTrace } = moduleFrom(traceSource);
@@ -124,9 +123,7 @@ function textureProbe(source, createImageBitmap, drawing) {
 
 (async () => {
   const baseline = await defaultRun(originalExamples), current = await defaultRun(exampleSource);
-  assert.deepEqual(current.args, baseline.args, '默认addPhoto的5参数完全保持');
-  assert.deepEqual(current.accepted, baseline.accepted, '全部照片附件顺序完全保持');
-  assert.deepEqual(current.handlers.slice().sort(), baseline.handlers.slice().sort(), '每张照片fetch/blob/add仍只各处理一次');
+  assert.deepEqual(current, baseline, '默认原fetch/blob/add Promise handlers、顺序和5参数完全保持');
   assert.equal(current.handlers.length, 150); assert(current.args.every(count => count === 5));
 
   for (const pending of ['fetch', 'decode']) {
@@ -139,10 +136,7 @@ function textureProbe(source, createImageBitmap, drawing) {
       if (pending === 'decode' && indexOf(file.name) === 8) { ctx.begin('decode'); await blocked; ctx.end('decode'); }
       return { name: file.name }; }, randomizeTreePhotos() {} };
     const job = load(engine, r => accepted.push(r), () => true, trace); await flush();
-    assert.equal(accepted.length, 7);
-    assert(started.length > accepted.length && started.length - accepted.length <= 6, '七张消费后，预取窗口最多保留后续六张');
-    assert.deepEqual(started, Array.from({ length: started.length }, (_, index) => index + 1));
-    assert.deepEqual(plain(trace.snapshot().records[started.length].stages), {}, '窗口之外的照片保持queued，没有提前请求');
+    assert.equal(started.length, 50); assert.equal(accepted.length, 7);
     assert.equal(trace.snapshot().records[7].phase, pending);
     assert.equal(trace.snapshot().records[8].phase, 'queued');
     release(); await job; assert.equal(accepted.length, 50); assert.equal(trace.snapshot().summary.complete, 50);

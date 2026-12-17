@@ -13,7 +13,7 @@ function load(path, reduced) {
   }).outputText;
   vm.runInNewContext(code, {
     exports,
-    require: name => name === 'three' ? THREE : ['./JourneyMotion', './VisibleSceneMatrices'].includes(name)
+    require: name => name === 'three' ? THREE : name === './JourneyMotion'
       ? load(require('node:path').resolve(require('node:path').dirname(path), name + '.ts'), reduced) : {},
     window: { matchMedia: () => ({ matches: reduced }) },
     document: {
@@ -126,7 +126,7 @@ const renderer = {
 const fake = {
   renderer,
   camera,
-  scene: new THREE.Scene(),
+  scene: {},
   composer: {
     render() {
       steps.push('background');

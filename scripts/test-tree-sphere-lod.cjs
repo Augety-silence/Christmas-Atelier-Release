@@ -91,22 +91,16 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   const api = {};
   vm.runInNewContext(ts.transpileModule(`export class Probe { ${members.map(node => node.getText(engine)).join('\n')} }`, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  }).outputText, { exports: api, THREE,
-    renderWithVisibleMatrices: load('src/lib/scene/VisibleSceneMatrices.ts').renderWithVisibleMatrices,
-    holdCaptureAntialias: load('src/lib/scene/CaptureAntialias.ts').holdCaptureAntialias,
-    stillFrameSize: load('src/lib/scene/renderBudget.ts').stillFrameSize });
+  }).outputText, { exports: api, THREE });
   const probe = new api.Probe(); let failRender = false, captured = 0;
-  Object.assign(probe, { treeSphereLod: lod, camera, scene: new THREE.Scene(), disposed: false, filmCaptureActive: false,
+  Object.assign(probe, { treeSphereLod: lod, camera, disposed: false, filmCaptureActive: false,
     atmosphereCenter: new THREE.Vector3(1.25, 0, -4.75), atmosphereCenterTarget: new THREE.Vector3(),
     atmosphereCenterReady: true,
     settings: { scattered: false }, scattering: false,
     journey: { busy: false }, floorJourney: { busy: false }, showcase: { active: false },
-    host: { clientWidth: 800, clientHeight: 600 },
-    renderer: { getContext: () => ({}), setPixelRatio() {}, setSize(width, height) { this.domElement.height = height; },
-      domElement: { height: 800, toBlob(callback) { captured++; callback(new Blob(['high-detail'])); } } },
-    resize() { this.renderer.domElement.height = 800; }, atmosphere: { resize() {} },
-    defocus: { setActive() {}, resize() {} }, warmup: { start() {} }, pendingRoomRender: false,
-    composer: { setPixelRatio() {}, setSize() {}, render() { assert(!lod.isLowDetail && orbBatches.every(mesh => mesh.geometry === sphere), '保存真正提交完整原几何');
+    renderer: { domElement: { height: 800, toBlob(callback) { captured++; callback(new Blob(['high-detail'])); } } },
+    defocus: { setActive() {} }, warmup: { start() {} }, pendingRoomRender: false,
+    composer: { render() { assert(!lod.isLowDetail && orbBatches.every(mesh => mesh.geometry === sphere), '保存真正提交完整原几何');
       if (failRender) throw new Error('render-failure'); } } });
   const savedCenter = probe.atmosphereCenter.clone(), centerIdentity = probe.atmosphereCenter;
   await probe.capture(); assert.equal(captured, 1); assert(lod.isLowDetail, '真实capture在无RAF时恢复原滞回档位');

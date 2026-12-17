@@ -6,27 +6,6 @@
 
 ![雪夜木屋全景](docs/release/screenshots/01-snow-home.jpg)
 
-## 云端建模与高清场景
-
-三户近邻沿用小屋原有造型，在云端生成 AO 贴图与三档模型，网页首次只加载镜头需要的档位：木板、窗框、雪沿、门棚和烟囱都保留各自的细节。远处 42 户房子按实际视野筛选，窗光与房屋一起出入视野。
-
-![新版雪夜与邻里全景](docs/release/cloud-exterior.jpg)
-
-<table>
-<tr>
-<td width="50%"><img src="docs/release/cloud-neighbour-wide.jpg" alt="邻居木屋、暖窗与雪顶" width="420"><br>邻居木屋、暖窗与雪顶</td>
-<td width="50%"><img src="docs/release/cloud-neighbour-detail.jpg" alt="木板、门棚、窗沿与墙角" width="420"><br>木板、门棚、窗沿与墙角</td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/release/cloud-living-room.jpg" alt="壁炉、沙发与居家陈列" width="420"><br>壁炉、沙发与居家陈列</td>
-<td width="50%"><img src="docs/release/cloud-basement.jpg" alt="楼下值得纪念的时光" width="420"><br>楼下值得纪念的时光</td>
-</tr>
-</table>
-
-这一轮同时调整了网页的加载与渲染方式：家具顶点使用无损压缩资源，照片最多六张有序预取，静态几何合批保留索引。近邻静态绘制提交从 105 次降至 34 次；远村三个视角测试的提交三角数减少约 69%–88%。这些是模型与提交成本的实测结果，实际帧率仍取决于设备和视角。完整几何、加载与资源释放检查见 `docs/iterations/2026-12-17/`，运行 `npm run test:optimization` 可复核本轮优化。
-
-近邻屋檐附近的高视角返程误碰撞已修正，保留真实屋顶的阻挡和原有外观。相册、地下室投影、收藏拿起与场景切换均已复核，136 项回归检查累计全部通过。
-
 ## 木屋与客厅
 
 从雪夜和门廊走进客厅，看看壁炉、沙发、甜点与桌上的实体相册。

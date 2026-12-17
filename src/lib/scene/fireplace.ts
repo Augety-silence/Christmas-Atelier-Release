@@ -4,8 +4,6 @@ import { atmosphereAt } from './cpuAtmosphere';
 import { mineralSurface, randomSource, softParticleTexture, surfaceTexture, woodSurface } from './materials';
 import { createCandle } from './props/Candle';
 import { attachFireSparkLifetime } from './FireSparkLifetime';
-import { addMantelStockings } from './home/MantelStockings';
-import { addMantelEvergreen } from './home/MantelEvergreen';
 
 let forgedIron: THREE.MeshStandardMaterial | undefined;
 function ironSurface() {
@@ -279,8 +277,6 @@ export function createFireplace() {
     root.add(candle.root);
     return candle;
   });
-  addMantelStockings(root, iron);
-  addMantelEvergreen(root, timber);
   let burning = true;
   let reducedMotion = false;
   return {

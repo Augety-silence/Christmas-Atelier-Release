@@ -1,11 +1,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript');
 (async()=>{
   const THREE=await import('three'), bloom=await import('three/examples/jsm/postprocessing/UnrealBloomPass.js');
-  const gaussian={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/scene/SceneBloomGaussian.ts','utf8'),{
-    compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:gaussian});
   const exported={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/scene/SceneBloom.ts','utf8'),{
     compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{
-    exports:exported,require:n=>n==='three'?THREE:n==='./SceneBloomGaussian'?gaussian:bloom});
+    exports:exported,require:n=>n==='three'?THREE:bloom});
   const pass=exported.createSceneBloom(new THREE.Vector2(1280,720),.3,.4,1.4);
   const shader=pass.materialHighPassFilter.fragmentShader;
   for(const channel of ['r','g','b','a']) assert(shader.includes(`if (!(texel.${channel} >= 0.0)) texel.${channel} = 0.0;`));

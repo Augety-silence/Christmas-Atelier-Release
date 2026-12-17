@@ -19,7 +19,6 @@ vm.runInNewContext(compile(`export class Probe { ${methods.map(n => n.getText(pa
     vm.runInNewContext(compile(fs.readFileSync('src/lib/scene/examples.ts', 'utf8')), {
       exports: exported,
       require: url => ({ default: url }),
-      AbortController, setTimeout, clearTimeout, setInterval, clearInterval,
       File: class { constructor(bytes, name, options) { this.name = name; this.type = options.type; } },
       fetch: async url => ({ ok: !url.endsWith(failed || '__never__'), blob: async () => ({}) }),
     });

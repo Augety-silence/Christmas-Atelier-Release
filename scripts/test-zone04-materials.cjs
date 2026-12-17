@@ -23,18 +23,11 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   } finally { fs.readFileSync = originalRead; }
   const { load, THREE } = await createSceneLoader();
   const after = load(file).createArcMemoryDesk({ paper: new THREE.Texture(), screen: new THREE.Texture() });
-  // ccd4614新增的两组居家陈列单独审计；原ZIP完整桌体、书籍和电脑局部几何仍锁定原SHA。
-  const approvedDecorNames = new Set(['desk-ceramic-pencil-pot', 'desk-handwritten-note']);
-  const isApprovedDecor = object => {
-    for (let node = object; node; node = node.parent) if (approvedDecorNames.has(node.name)) return true;
-    return false;
-  };
-  function measure(root, includeApprovedDecor = false) {
+  function measure(root) {
     const geometries = new Set(), materials = new Set(), textures = new Set();
     const hash = crypto.createHash('sha256');
     let meshes = 0, lights = 0, triangles = 0;
     root.traverse(object => {
-      if (!includeApprovedDecor && isApprovedDecor(object)) return;
       if (object.isLight) lights++;
       if (!object.isMesh) return;
       meshes++; geometries.add(object.geometry);
@@ -59,31 +52,6 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   const changed = measure(after);
   assert.deepEqual(measure(before), baseline, '内存旧UV负例仍保持固定实物几何与资源基线');
   assert.deepEqual(changed, baseline, '仅修改木纹UV，几何/实例/材料/纹理/光源预算完全保持');
-  assert.deepEqual(measure(before, true), measure(after, true), '旧新UV完整桌组连同已授权桌面陈列保持全部几何与资源');
-  const approvedDecor = { meshes: 0, triangles: 0, lights: 0 };
-  after.updateMatrixWorld(true);
-  after.traverse(object => {
-    if (!isApprovedDecor(object)) return;
-    if (object.isLight) approvedDecor.lights++;
-    if (object.isMesh) {
-      approvedDecor.meshes++;
-      approvedDecor.triangles += (object.geometry.index?.count ?? object.geometry.attributes.position.count) / 3;
-    }
-  });
-  assert.deepEqual(approvedDecor, { meshes: 6, triangles: 1130, lights: 0 }, '笔筒和便签精确保持已批准的6网格低成本陈列');
-  for (const name of approvedDecorNames) {
-    const item = after.getObjectByName(name);
-    assert(item && item.userData.supportSurface?.y === .78, '新增陈列落在真实桌面支撑');
-    assert(Math.abs(new THREE.Box3().setFromObject(item).min.y - .78) < 1e-7, '新增陈列没有悬空或穿过桌面');
-    assert.equal(item.userData.walkObstacle, false);
-  }
-  // c438078已授权16寸电脑比例；原局部网格继续受上述固定SHA保护，组尺度另行审计。
-  for (const root of [before, after]) {
-    const laptop = root.getObjectByName('arc-desk-mac-laptop');
-    assert.deepEqual(laptop.scale.toArray(), [16 / 13, 16 / 13, 16 / 13]);
-    assert.equal(laptop.userData.presentationScale, 16 / 13);
-    assert(Math.abs(laptop.userData.screenDiagonalInches - 16) < .01, '电脑保留已批准的16寸真实屏幕尺度');
-  }
   const desktop = after.getObjectByName('arc-continuous-desktop').geometry;
   const original = before.getObjectByName('arc-continuous-desktop').geometry;
   const p = desktop.getAttribute('position'), n = desktop.getAttribute('normal');
@@ -159,6 +127,5 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   }
   console.log(JSON.stringify({ result: '长弧桌立边、圆腿、曲线木条UV实物尺度与预算通过',
     before: baseline, after: changed, topVertices, sideVertices, visiblyChanged, legacyUVRejected: true,
-    gitIndependentBaseline: true, legSamples, rimLengthMeters: length,
-    approvedDecor, completeCurrentDesk: measure(after, true), approvedLaptopInches: 16 }, null, 2));
+    gitIndependentBaseline: true, legSamples, rimLengthMeters: length }, null, 2));
 })().catch(error => { console.error(error); process.exitCode = 1; });

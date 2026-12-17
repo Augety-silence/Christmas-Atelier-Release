@@ -60,7 +60,6 @@ class Events {
     const { WalkControls, canWalkSafelyAt } = load('src/lib/scene/WalkControls.ts');
     const { RoomLookControls } = load('src/lib/scene/RoomLookControls.ts');
     const { constrainCameraMove } = load('src/lib/scene/CameraCollision.ts');
-    const { frameDeadline } = load('src/lib/scene/FramePacing.ts');
     const exports = {};
     vm.runInNewContext(ts.transpileModule(`export class Probe {
       ${selectedCenterFields.map(node => node.getText(source)).join('\n')}
@@ -68,7 +67,7 @@ class Events {
       setupControls() { ${controlsSetup.map(node => node.getText(source)).join('\n')} }
       setupManual() { ${manualSetup.map(node => node.getText(source)).join('\n')} }
     }`, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText,
-    { ...environment, exports, WalkControls, RoomLookControls, constrainCameraMove, frameDeadline,
+    { ...environment, exports, WalkControls, RoomLookControls, constrainCameraMove,
       IDLE_INTERACTION: { phase: 'idle', name: '', actionLabel: '' },
       UPPER_BOUNDS: { minX: -5.65, maxX: 5.65, minZ: -4.27, maxZ: 5.12 },
       BASEMENT_BOUNDS: { minX: -5.65, maxX: 5.65, minZ: -4.4, maxZ: 5.65 } });
@@ -88,7 +87,7 @@ class Events {
       floorJourney: { busy: false, update: noop }, showcase: { active: false, update: noop, rotate: noop, canActivateDetail: () => false, activateDetail: () => false },
       exhibitFocus: focus(), basementFocus: focus(), reducedMotion: { matches: false },
       settings: { rotation: false, snow: 0, scattered: false },
-      budget: { quality: 1, sample: () => null, resetWindow: noop }, sky: { material: { uniforms: { time: { value: 0 } } } },
+      budget: { quality: 1, sample: () => null }, sky: { material: { uniforms: { time: { value: 0 } } } },
       frameHealth: { sample: noop, snapshot: () => ({p50: 0, p95: 0, p99: 0, longFrames: 0}) },
       atmosphere: { update: (...args) => assert.equal(args[5], probe.atmosphereCenter, '真实 animate 将复用的中心对象传给雪场') },
       world: { groundHeight: () => 0, update: noop, chalet: { door: { openness: 0, leaf: new THREE.Object3D() } }, gifts: { items: [] } },

@@ -128,11 +128,8 @@ export function ChristmasCanvas({
       (event as CustomEvent<SceneInteractionState>).detail);
     host.addEventListener('scene-interaction-change', interactionChange);
     startup?.mark('module-import-start');
-    Promise.all([
-      import('@/lib/scene/engine'),
-      import('@/lib/scene/PackedGeometryRuntime').then(module => module.preparePackedFurniture()),
-    ])
-      .then(([{ ChristmasScene: Engine }]) => {
+    import('@/lib/scene/engine')
+      .then(({ ChristmasScene: Engine }) => {
         if (cancelled) return;
         startup?.mark('module-import-end');
         try {

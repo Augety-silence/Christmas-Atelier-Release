@@ -2,7 +2,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const ts = require('typescript');
-const THREE = require('three');
 
 function transitionHarness(initial, reduced = false) {
   let now = 0, nextTimer = 1, cursor = 0, dirty = true, mounted = true;
@@ -171,21 +170,15 @@ function testRenderReadiness() {
   const scene = parsed.statements.find(n => ts.isClassDeclaration(n) && n.name.text === 'ChristmasScene');
   const member = scene.members.find(n => n.name?.getText(parsed) === 'renderScene');
   const exported = {};
-  const matrices = {};
-  vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/scene/VisibleSceneMatrices.ts', 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  }).outputText, { exports: matrices, require });
   vm.runInNewContext(ts.transpileModule(`export class Probe { ${member.getText(parsed)} }`, {
     compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022},
-  }).outputText, {exports:exported,renderWithVisibleMatrices:matrices.renderWithVisibleMatrices,
-    CustomEvent:class {constructor(type){this.type=type;}}});
+  }).outputText, {exports:exported,CustomEvent:class {constructor(type){this.type=type;}}});
   const probe = new exported.Probe(), order = [], events = [];
   Object.assign(probe, {
     defocus:{setActive(){order.push('defocus');}}, showcase:{active:false},
     composer:{render(){order.push('draw');}}, warmup:{start(){order.push('warmup');}},
     host:{dispatchEvent(event){order.push('event');events.push(event.type);}},
     pendingRoomRender:true, roomAssetsReady:false, inside:true, journey:{busy:false},
-    scene: new THREE.Scene(),
   });
   probe.renderScene(); assert.equal(events.length,0);
   probe.roomAssetsReady = true; probe.journey.busy = true;

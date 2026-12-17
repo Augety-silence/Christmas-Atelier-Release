@@ -116,26 +116,7 @@ export function createPlushField(parts: PlushVolume[], blend = 0.014) {
     }
     return Math.abs(distance) < 0.0006;
   };
-  // 若所有椭球距离D≥blend，smooth-min始终≥0：当result落在[0,blend]
-  // 时，减项≤result³/(6*blend²)≤result/6。该包络只用于静态表面的网格采样。
-  const surfaceSamplingBounds = () => {
-    if (!(blend > 0 && blend < 1) || !volumes.length) return null;
-    const boxes: THREE.Box3[] = [];
-    for (const part of volumes) {
-      if (!part.radius.every(radius => radius >= 1e-140 && radius <= 1e9) ||
-          !part.at.every(position => Number.isFinite(position) && Math.abs(position) <= 1e6)) return null;
-      const inflation = 1 + (blend + 1e-12) / Math.min(...part.radius), m = part.inverse;
-      // 使用当前半径及距离场已经固定的逆旋转；调用方改动半径/中心后仍按当前值量测。
-      const extent = new THREE.Vector3(...[0, 1, 2].map(axis => Math.hypot(
-        m[axis * 4] * part.radius[0], m[axis * 4 + 1] * part.radius[1],
-        m[axis * 4 + 2] * part.radius[2]) * inflation) as [number, number, number]);
-      if (!extent.toArray().every(Number.isFinite)) return null;
-      const center = new THREE.Vector3(...part.at);
-      boxes.push(new THREE.Box3(center.clone().sub(extent), center.add(extent)));
-    }
-    return boxes;
-  };
-  return { value, normal, project, bounds, blend, surfaceSamplingBounds };
+  return { value, normal, project, bounds, blend };
 }
 
 export type PlushField = ReturnType<typeof createPlushField>;
@@ -156,26 +137,13 @@ export function createPlushSurface(field: PlushField, resolution = 76) {
   // 避免对称爪尖恰好落在格点上，形成亚微米退化三角面。
   center.y += (half.y / resolution) * 0.137;
   const values = polygonizer.field;
-  const boxes = field.surfaceSamplingBounds();
-  const ranges = boxes?.map(box => {
-    const low = box.min.clone().sub(center).divide(half).addScalar(1).multiplyScalar(resolution / 2);
-    const high = box.max.clone().sub(center).divide(half).addScalar(1).multiplyScalar(resolution / 2);
-    // 四格护圈完整保留跨零单元及MarchingCubes中心差分法线邻域。
-    return { low: low.toArray().map(n => Math.floor(n) - 4), high: high.toArray().map(n => Math.ceil(n) + 4) };
-  });
-  values.fill(-1);
+  let index = 0;
   for (let z = 0; z < resolution; z++) {
     const pz = center.z + ((z * 2) / resolution - 1) * half.z;
     for (let y = 0; y < resolution; y++) {
       const py = center.y + ((y * 2) / resolution - 1) * half.y;
-      let first = ranges ? resolution : 0, last = ranges ? -1 : resolution - 1;
-      for (const range of ranges ?? []) if (y >= range.low[1] && y <= range.high[1] &&
-          z >= range.low[2] && z <= range.high[2]) {
-        first = Math.min(first, Math.max(0, range.low[0]));
-        last = Math.max(last, Math.min(resolution - 1, range.high[0]));
-      }
-      for (let x = first; x <= last; x++)
-        values[(z * resolution + y) * resolution + x] = -field.value(
+      for (let x = 0; x < resolution; x++)
+        values[index++] = -field.value(
           center.x + ((x * 2) / resolution - 1) * half.x,
           py,
           pz,

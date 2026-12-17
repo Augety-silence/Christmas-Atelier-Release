@@ -14,7 +14,7 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   let baseCalls = 0;
   originalSnow.onBeforeCompile = shader => { baseCalls++; shader.uniforms.originalSnowHook = { value: 7 }; };
   const micro = installSnowMicroSurface(roof), finish = installScopedMaterialFinish(chalet);
-  assert.deepEqual(JSON.parse(JSON.stringify(finish.stats())), { meshes: 210, clonedMaterials: 4, releasedMaterials: 0,
+  assert.deepEqual(JSON.parse(JSON.stringify(finish.stats())), { meshes: 206, clonedMaterials: 4, releasedMaterials: 0,
     woodMaterials: 3, brassMaterials: 1, addedTextures: 0, addedDraws: 0, addedTriangles: 0, addedLights: 0 });
   assert.equal(roof.geometry, geometry); assert.deepEqual([roof.castShadow, roof.receiveShadow], flags);
   assert(micro.material.color.equals(originalSnow.color)); assert.equal(micro.material.map, originalSnow.map);
@@ -59,6 +59,6 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   console.log(JSON.stringify({ roofShaderHookCalls: baseCalls, roofGeometryPreserved: true,
     worldTileMetres: .64, texturePixels: 128, reliefMicrometres: (heightMax - heightMin) / 255 * .0012 * 1e6,
     roughnessRange: [roughMin / 255 * .98, roughMax / 255 * .98], woodMaterials: 3, brassMaterials: 1,
-    meshes: finish.stats().meshes, ownedMaterialDisposals: materialDisposals, ownedTextureDisposals: textureDisposals,
+    meshes: 206, ownedMaterialDisposals: materialDisposals, ownedTextureDisposals: textureDisposals,
     lifecycleChecks: ['restore-twice', 'third-party-material-preserved', 'clone-failure-retry'] }));
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });

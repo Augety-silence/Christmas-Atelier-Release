@@ -253,7 +253,7 @@ const THREE = require('three');
   const triangleCount = building.children
     .filter(o => o.name === 'static-detail-batch')
     .reduce(
-      (sum, mesh) => sum + (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3,
+      (sum, mesh) => sum + mesh.geometry.attributes.position.count / 3,
       0,
     );
   assert.equal(triangleCount, beforeTriangles, '合批保留全部模型三角形');

@@ -10,20 +10,11 @@ const weightSum = rawWeights.reduce((sum, weight) => sum + weight, 0);
 function continuousBlur(axis: 'h' | 'v') {
   // 逐像素连续采样；旧的3px稀疏步距会把单像素亮边变成多条平行线。
   // 保留±12px覆盖及接近原来的柔化宽度，不增加后处理缓冲或pass。
-  const weights = rawWeights.map(weight => weight / weightSum);
-  const taps = axis === 'h' ? weights.map((weight, index) => ({ offset: index - RADIUS, weight }))
-    : [{ offset: 0, weight: weights[RADIUS] }];
-  if (axis === 'v') for (let i = 1; i < RADIUS; i += 2) {
-    const a = weights[RADIUS + i], b = weights[RADIUS + i + 1];
-    const weight = a + b, offset = i + b / weight;
-    taps.push({ offset, weight }, { offset: -offset, weight });
-  }
-  // 水平仍逐输入隔离NaN/Inf并限制HDR；垂直源已有限且同尺寸，线性过滤可配对。
-  const samples = taps.map(({ offset, weight }) =>
-    `  sum += safeTexel( vUv + direction * ${offset.toFixed(axis === 'h' ? 1 : 15)} ) * ${weight.toFixed(15)};`,
+  const samples = rawWeights.map((weight, index) =>
+    `  sum += safeTexel( vUv + direction * ${(index - RADIUS).toFixed(1)} ) * ${(weight / weightSum).toFixed(15)};`,
   ).join('\n');
   return {
-    name: axis === 'h' ? 'ContinuousHorizontalDefocus' : 'PairedVerticalDefocus',
+    name: axis === 'h' ? 'ContinuousHorizontalDefocus' : 'ContinuousVerticalDefocus',
     uniforms: { tDiffuse: { value: null }, [axis]: { value: 1 / 512 } },
     vertexShader: `
 varying vec2 vUv;

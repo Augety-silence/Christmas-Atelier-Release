@@ -17,12 +17,6 @@ export function cameraObstacleBoxes(root: THREE.Object3D) {
     }
     const materials = Array.isArray(object.material) ? object.material : [object.material];
     if (materials.every(material => material.transparent && material.opacity < .65)) return;
-    // 旋转斜屋顶提供紧致局部条带，避免整个世界轴对齐盒把屋檐外空中误当实体。
-    const localBoxes = object.userData.cameraCollisionBoxes;
-    if (Array.isArray(localBoxes) && localBoxes.length && localBoxes.every(box => box instanceof THREE.Box3)) {
-      for (const box of localBoxes) boxes.push(box.clone().applyMatrix4(object.matrixWorld));
-      return;
-    }
     const geometry = object.geometry;
     if (geometry instanceof THREE.PlaneGeometry && geometry.parameters.width > 60) return;
     geometry.computeBoundingBox();
@@ -32,13 +26,7 @@ export function cameraObstacleBoxes(root: THREE.Object3D) {
         object.getMatrixAt(i, matrix);
         boxes.push(geometry.boundingBox.clone().applyMatrix4(matrix.clone().premultiply(object.matrixWorld)));
       }
-    } else {
-      const bounds = geometry.boundingBox.clone().applyMatrix4(object.matrixWorld);
-      const extensionName = object.userData.cameraBoundsObject;
-      const extension = typeof extensionName === 'string' ? object.parent?.getObjectByName(extensionName) : undefined;
-      if (extension) bounds.union(new THREE.Box3().setFromObject(extension, true));
-      boxes.push(bounds);
-    }
+    } else boxes.push(geometry.boundingBox.clone().applyMatrix4(object.matrixWorld));
   });
   // 小于相机净空的针叶、莓果由门扇/树的主体保护，不为装饰逐片建立碰撞。
   return boxes.filter(box => box.max.distanceTo(box.min) > .18);
