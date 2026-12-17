@@ -92,10 +92,11 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   vm.runInNewContext(ts.transpileModule(`export class Probe { ${members.map(node => node.getText(engine)).join('\n')} }`, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText, { exports: api, THREE,
+    renderWithVisibleMatrices: load('src/lib/scene/VisibleSceneMatrices.ts').renderWithVisibleMatrices,
     holdCaptureAntialias: load('src/lib/scene/CaptureAntialias.ts').holdCaptureAntialias,
     stillFrameSize: load('src/lib/scene/renderBudget.ts').stillFrameSize });
   const probe = new api.Probe(); let failRender = false, captured = 0;
-  Object.assign(probe, { treeSphereLod: lod, camera, disposed: false, filmCaptureActive: false,
+  Object.assign(probe, { treeSphereLod: lod, camera, scene: new THREE.Scene(), disposed: false, filmCaptureActive: false,
     atmosphereCenter: new THREE.Vector3(1.25, 0, -4.75), atmosphereCenterTarget: new THREE.Vector3(),
     atmosphereCenterReady: true,
     settings: { scattered: false }, scattering: false,

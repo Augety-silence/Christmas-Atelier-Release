@@ -17,6 +17,7 @@ import { neighbourDoorGeometry } from './NeighbourDoorJoinery';
 import { addNeighbourStringLights } from './NeighbourStringLights';
 import { addNeighbourDormer } from './NeighbourDormer';
 import { installCloudNeighbourModels } from './CloudNeighbourModels';
+import { roofCollisionBounds } from './RoofCollisionBounds';
 
 type GroundHeight = (x: number, z: number) => number;
 
@@ -147,9 +148,11 @@ export function createNeighbourhood(groundHeight: GroundHeight, snow: THREE.Mesh
     }
     const roof = new THREE.Mesh(roofGeometry, houseTrim);
     roof.name = 'neighbour-roof';
+    roof.userData.cameraCollisionBoxes = roofCollisionBounds(roofGeometry);
     cabin.add(roof);
     const roofSnow = new THREE.Mesh(neighbourSnowRoof(), snow);
     roofSnow.name = 'neighbour-roof-snow';
+    roofSnow.userData.cameraCollisionBoxes = roofCollisionBounds(roofSnow.geometry);
     cabin.add(roofSnow);
     box(cabin, 'chimney', brick, [0.45, 1.49, 0.48], [-1.2, 3.48, -0.5]);
     addNeighbourChimneyMouth(cabin, brick, houseTrim, snow);

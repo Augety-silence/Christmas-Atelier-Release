@@ -67,10 +67,31 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
     oldFireplace = negativeLoader.load(fireplaceFile).createFireplace();
   } finally { fs.readFileSync = originalRead; }
 
+  // 后续已授权的羊毛袜与常青枝束分别有独立几何/承托审计。
+  // 原ZIP的全区指纹继续锁定原壁炉核心，不能把新增装饰混入历史指纹。
+  const approvedDecorNames = new Set(['mantel-wool-stockings', 'mantel-resting-evergreen']);
+  const isApprovedDecor = object => {
+    for (let node = object; node; node = node.parent) if (approvedDecorNames.has(node.name)) return true;
+    return false;
+  };
+  const approvedDecor = { meshes: 0, triangles: 0, lights: 0 };
+  fireplace.root.traverse(object => {
+    if (!isApprovedDecor(object)) return;
+    if (object.isLight) approvedDecor.lights++;
+    if (object.isMesh) {
+      approvedDecor.meshes++;
+      approvedDecor.triangles += (object.geometry.index?.count ?? object.geometry.attributes.position.count) / 3 *
+        (object.isInstancedMesh ? object.count : 1);
+    }
+  });
+  assert.equal(approvedDecor.meshes, 5, '已授权四个挂袜实例批次与一个枝束批次全部保留');
+  assert.equal(approvedDecor.lights, 0, '既有装饰继续不增加实时灯光');
+  assert(approvedDecor.triangles < 6600, '挂袜和枝束保留各自已批准的几何预算');
+
   const fingerprint = root => {
     const result = crypto.createHash('sha256');
     root.traverse(object => {
-      if (!object.isMesh) return;
+      if (!object.isMesh || isApprovedDecor(object)) return;
       for (const attribute of [object.geometry.attributes.position, object.geometry.index]) {
         if (attribute) result.update(Buffer.from(attribute.array.buffer, attribute.array.byteOffset, attribute.array.byteLength));
       }
@@ -89,7 +110,7 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   const fixedMeshes = root => {
     const result = new Map();
     const visit = (object, key) => {
-      if (object.name === 'firebox-flames') return;
+      if (object.name === 'firebox-flames' || approvedDecorNames.has(object.name)) return;
       if (object.isMesh) result.set(key, object);
       object.children.forEach((child, index) => visit(child, `${key}/${index}`));
     };
@@ -143,7 +164,7 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   let lights = 0;
   fireplace.root.traverse(object => {
     if (object.isLight) lights++;
-    if (!object.isMesh) return;
+    if (!object.isMesh || isApprovedDecor(object)) return;
     meshes++;
     geometry.add(object.geometry);
     for (const attribute of [object.geometry.attributes.position, object.geometry.index]) {
@@ -177,7 +198,7 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
     geometries: geometry.size, materials: materials.size, textures: textures.size,
     baselineMaterials: 32, baselineTextures: 9, newGlobalTextures: 0,
     staticFrames: 120, unchangedMeshes: unchangedMeshes.size, unchangedInstances,
-    oldBudget, addedMeshes: 2, addedTriangles: 4, oldFingerprint, newFingerprint,
+    oldBudget, addedMeshes: 2, addedTriangles: 4, oldFingerprint, newFingerprint, approvedDecor,
     oldFlameRejected: true, gitIndependentNegative: true,
     result: '独立燃烧、共享材质、授权5片火焰及其余32网格原位置拓扑与线性色域通过' }));
 })().catch(error => { console.error(error); process.exitCode = 1; });

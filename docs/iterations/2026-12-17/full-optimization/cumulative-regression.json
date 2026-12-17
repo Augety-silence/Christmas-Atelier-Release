@@ -1,0 +1,309 @@
+{
+  "scope": "正式 npm test 所覆盖的136项，顺序累计验证；失败修复后从失败项往后续跑，未重复已通过组",
+  "status": "136项累计全部通过，优化专项及真实屋顶覆盖测试通过",
+  "totalTestCases": 136,
+  "passedTestCases": 136,
+  "pendingTestCases": [],
+  "groups": {
+    "test": {
+      "cases": 15,
+      "passed": 15
+    },
+    "test:revision": {
+      "cases": 39,
+      "passed": 39
+    },
+    "test:winter": {
+      "cases": 15,
+      "passed": 15
+    },
+    "test:render": {
+      "cases": 20,
+      "passed": 20
+    },
+    "test:takeover": {
+      "cases": 11,
+      "passed": 11
+    },
+    "test:exploration": {
+      "cases": 36,
+      "passed": 36
+    }
+  },
+  "actualRuns": [
+    {
+      "session": 57685,
+      "command": "npm test",
+      "exitCode": 1,
+      "failedAt": "test-zone03-materials.cjs",
+      "resolution": "历史fixture，已精确独立审计获授权挂袜与枝束，原固定SHA保留，定向重跑退出0"
+    },
+    {
+      "session": 4081,
+      "command": "remaining from zone04",
+      "exitCode": 1,
+      "failedAt": "test-zone04-materials.cjs",
+      "resolution": "历史fixture，桌面笔筒和便签独立审计，原76网格/85292三角与固定SHA保留，16寸电脑尺度另测，定向重跑退出0"
+    },
+    {
+      "session": 28630,
+      "command": "zone05 onward, test:takeover, test:exploration",
+      "exitCode": 1,
+      "failedAt": "test-fire-spark-lifetime.cjs",
+      "resolution": "历史fixture仅扣除挂袜遗漏常青枝束，精确验证枝束1网格且无Points/灯，54火星与全部寿命/恢复断言保留，session9663退出0"
+    },
+    {
+      "session": 34173,
+      "command": "test-tree-sphere-lod onward",
+      "exitCode": 1,
+      "failedAt": "test-neighbour-trail-clearance.cjs",
+      "resolution": "待模型负责人核对历史基线并修复真实雪顶AABB净空"
+    },
+    {
+      "session": 15462,
+      "command": "test-neighbour-snow-surface through test-neighbour-approach",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/test-neighbour-trail-clearance.cjs",
+      "exitCode": 0,
+      "resolution": "a128583同值历史误碰撞；按真实三角裁出局部碰撞条带后原断言全部通过",
+      "evidence": "../cloud-integration/neighbour-trail-clearance.json"
+    }
+  ],
+  "fixtureRepairs": [
+    {
+      "file": "scripts/test-render-movement.cjs",
+      "change": "索引几何三角统计遵循index.count，960三角断言保持"
+    },
+    {
+      "file": "scripts/test-floor-journey.cjs",
+      "change": "加载真实VisibleSceneMatrices与THREE.Scene，保留绘制顺序和异常恢复断言"
+    },
+    {
+      "file": "scripts/test-cabin-entry-flow.cjs",
+      "change": "注入真实renderWithVisibleMatrices与Scene，保留首帧后才ready和异常不提前ready断言"
+    },
+    {
+      "file": "scripts/test-tree-sphere-lod.cjs",
+      "change": "真实engine AST提取上下文接入矩阵wrapper与Scene，保留高清捕获与异常恢复断言"
+    },
+    {
+      "file": "scripts/test-nearby-details.cjs",
+      "change": "扩为16方位及4合法半径采样；14物件、8展柜物件、实际表面2米、无遮挡实体和直接打开断言保持"
+    },
+    {
+      "file": "scripts/test-zone03-materials.cjs",
+      "change": "原SHA及核心预算保持，明确挂袜/枝束子树独立验证5网格/5144三角/0新增灯"
+    },
+    {
+      "file": "scripts/test-zone04-materials.cjs",
+      "change": "原SHA及核心预算保持，明确笔筒/便签子树独立验证6网格/1130三角/0新增灯，完整旧新UV预算和SHA一致"
+    },
+    {
+      "file": "scripts/test-fire-spark-lifetime.cjs",
+      "change": "独立扣除已授权枝束1网格，原37核心网格/54火星/寿命/一年相位/影片恢复断言保持"
+    }
+  ],
+  "note": "原完整npm test实际退出1；累计通过数不可改写为曾有一次完整npm test退出0。生产源码由主负责人/模型负责人修改，本次测试修复未改生产。",
+  "testsByGroup": {
+    "test": [
+      "node scripts/test-room-look.cjs",
+      "node scripts/test-exterior-controls.cjs",
+      "node scripts/test-render-movement.cjs",
+      "node scripts/test-door-journey.cjs",
+      "node scripts/test-floor-journey.cjs",
+      "node scripts/test-mac-laptop.cjs",
+      "node scripts/test-basement-cozy.cjs",
+      "node scripts/test-bedroom-projection.cjs",
+      "node scripts/test-basement-detail-audit.cjs",
+      "node scripts/test-home-detail-audit.cjs",
+      "node scripts/test-exhibit-focus.cjs",
+      "node scripts/test-exhibit-layout.cjs",
+      "node scripts/test-night-lighting.cjs",
+      "node scripts/test-knitted-scarf.cjs",
+      "node scripts/test-gifts.cjs"
+    ],
+    "test:revision": [
+      "node scripts/test-studio-controls.cjs",
+      "node scripts/test-exam-viewer.cjs",
+      "node scripts/test-couple-cameras.cjs",
+      "node scripts/test-scene-defocus.cjs",
+      "node scripts/test-keepsake-display.cjs",
+      "node scripts/test-room-interaction.cjs",
+      "node scripts/test-ornament-upload-budget.cjs",
+      "node scripts/test-memory-display.cjs",
+      "node scripts/test-desktop-privacy.cjs",
+      "node scripts/test-memory-loading.cjs",
+      "node scripts/test-natural-photo-wall.cjs",
+      "node scripts/test-upper-soft-ground.cjs",
+      "node scripts/test-showcase-material-reuse.cjs",
+      "node scripts/test-interaction-shortcuts.cjs",
+      "node scripts/test-gift-showcase-fit.cjs",
+      "node scripts/test-album-spreads.cjs",
+      "node scripts/test-pooh-crystal.cjs",
+      "node scripts/test-soft-blanket-contact.cjs",
+      "node scripts/test-furniture-surfaces.cjs",
+      "node scripts/test-bed-linen-contact.cjs",
+      "node scripts/test-scene-presentation.cjs",
+      "node scripts/test-couple-album-book.cjs",
+      "node scripts/test-entry-accessories.cjs",
+      "node scripts/test-schopenhauer-book.cjs",
+      "node scripts/test-requested-prop-interactions.cjs",
+      "node scripts/test-ferryman-books.cjs",
+      "node scripts/test-inspectable-props.cjs",
+      "node scripts/test-wall-clock.cjs",
+      "node scripts/test-arrival-ui.cjs",
+      "node scripts/test-cabin-entry-flow.cjs",
+      "node scripts/test-fullscreen-escape.cjs",
+      "node scripts/test-static-photo-source.cjs",
+      "node scripts/test-bloom-finite.cjs",
+      "node scripts/test-lucrece-necklace.cjs",
+      "node scripts/test-lucrece-display.cjs",
+      "node scripts/test-software-compositor.cjs",
+      "node scripts/test-campfire-sound.cjs",
+      "node scripts/test-exploration-interaction.cjs",
+      "node scripts/test-exploration-ui.cjs"
+    ],
+    "test:winter": [
+      "node scripts/test-neighbourhood.cjs",
+      "node scripts/test-winter-porch.cjs",
+      "node scripts/test-home-fit.cjs",
+      "node scripts/test-sculpted-seating.cjs",
+      "node scripts/test-textile-diversity.cjs",
+      "node scripts/test-bookshelf-library.cjs",
+      "node scripts/test-home-food.cjs",
+      "node scripts/test-dessert-platter.cjs",
+      "node scripts/test-dessert-interaction.cjs",
+      "node scripts/test-nearby-details.cjs",
+      "node scripts/test-discovery-journal.cjs",
+      "node scripts/test-discovery-config.cjs",
+      "node scripts/test-discovery-visibility.cjs",
+      "node scripts/test-camera-collision.cjs",
+      "node scripts/test-discovery-chime.cjs"
+    ],
+    "test:render": [
+      "node scripts/test-cpu-atmosphere.cjs",
+      "node scripts/test-scene-warmup.cjs",
+      "node scripts/test-material-micro-surfaces.cjs",
+      "node scripts/test-showcase-idle.cjs",
+      "node scripts/test-album-motion.cjs",
+      "node scripts/test-cinematic-tour.cjs",
+      "node scripts/test-film-capture.cjs",
+      "node scripts/test-zone01-materials.cjs",
+      "node scripts/test-zone02-materials.cjs",
+      "node scripts/test-zone03-materials.cjs",
+      "node scripts/test-zone04-materials.cjs",
+      "node scripts/test-zone05-materials.cjs",
+      "node scripts/test-zone06-materials.cjs",
+      "node scripts/test-zone07-materials.cjs",
+      "node scripts/test-zone08-materials.cjs",
+      "node scripts/test-zone09-materials.cjs",
+      "node scripts/test-zone10-materials.cjs",
+      "node scripts/test-walk-height.cjs",
+      "node scripts/test-inspect-scarf-motion.cjs",
+      "node scripts/test-entry-hat-finite.cjs"
+    ],
+    "test:takeover": [
+      "node scripts/test-textiles.cjs",
+      "node scripts/test-package03-soft-weave.cjs",
+      "node scripts/test-package03-cushion-panels.cjs",
+      "node scripts/test-package04-pillow-seam.cjs",
+      "node scripts/test-package05-desk-batches.cjs",
+      "node scripts/test-arc-desk.cjs",
+      "node scripts/test-scene-keyboard.cjs",
+      "node scripts/test-scene-resource-release.cjs",
+      "node scripts/test-package06-food-caps.cjs",
+      "node scripts/test-package06-cocoa-continuity.cjs",
+      "node scripts/test-entry-scarf-restshape.cjs"
+    ],
+    "test:exploration": [
+      "node scripts/test-exploration-render.cjs",
+      "node scripts/test-atmosphere-phase.cjs",
+      "node scripts/test-room-look-motion.cjs",
+      "node scripts/test-exploration-world.cjs",
+      "node scripts/test-exploration-collision.cjs",
+      "node scripts/test-mountain-layers.cjs",
+      "node scripts/test-cabin-bridge-trail.cjs",
+      "node scripts/test-settled-upholstery.cjs",
+      "node scripts/test-exterior-view.cjs",
+      "node scripts/test-contact-shadow-receivers.cjs",
+      "node scripts/test-film-phase-restore.cjs",
+      "node scripts/test-bridge-discovery.cjs",
+      "node scripts/test-startup-trace.cjs",
+      "node scripts/test-bridge-stone.cjs",
+      "node scripts/test-plush-field-culling.cjs",
+      "node scripts/test-showcase-wheel.cjs",
+      "node scripts/test-interaction-interruption.cjs",
+      "node scripts/test-pointer-pick-budget.cjs",
+      "node scripts/test-fire-spark-lifetime.cjs",
+      "node scripts/test-tree-sphere-lod.cjs",
+      "node scripts/test-photo-startup-trace.cjs",
+      "node scripts/test-software-preparation.cjs",
+      "node scripts/test-snow-volume-continuity.cjs",
+      "node scripts/test-west-trail-clearance.cjs",
+      "node scripts/test-chimney-life.cjs",
+      "node scripts/test-preparation-retry.cjs",
+      "node scripts/test-creek-fence-clearance.cjs",
+      "node scripts/test-bank-stone-snow.cjs",
+      "node scripts/test-snow-trail-blend.cjs",
+      "node scripts/test-frosted-pine-spray.cjs",
+      "node scripts/test-neighbour-trail-clearance.cjs",
+      "node scripts/test-neighbour-snow-surface.cjs",
+      "node scripts/test-forest-root-contact.cjs",
+      "node scripts/test-neighbour-stone-clearance.cjs",
+      "node scripts/test-neighbour-trail-opening.cjs",
+      "node scripts/test-neighbour-approach.cjs"
+    ]
+  },
+  "resolvedReproduction": {
+    "test": "scripts/test-neighbour-trail-clearance.cjs:123",
+    "classification": "a128583同值历史问题，已修复",
+    "mesh": "neighbour-roof-snow",
+    "parent": "neighbour-house-2",
+    "parentPosition": [
+      22.5,
+      -0.14345784208406986,
+      -26
+    ],
+    "parentYaw": -0.34,
+    "lane": -1,
+    "eyeHeight": 4.3,
+    "reverse": true,
+    "from": [
+      20.996965408325195,
+      3.9696775758606337,
+      -22.45417594909668
+    ],
+    "desired": [
+      20.810171127319336,
+      3.9800280604372036,
+      -22.102214813232422
+    ],
+    "safe": [
+      20.810171127319336,
+      3.9800280604372036,
+      -22.06758036660466
+    ],
+    "maximumCorrectionMeters": 0.03463444662776283,
+    "aabbMin": [
+      19.212894765586203,
+      2.5905940149105593,
+      -29.348458497531084
+    ],
+    "aabbMax": [
+      25.787105234413797,
+      4.2587351701534795,
+      -22.651541502468916
+    ],
+    "forestSweepPassed": true,
+    "assertionRelaxed": false,
+    "correctedMaximumCorrectionMetres": 0
+  },
+  "additionalValidation": {
+    "neighbourRoofSamples": 23268,
+    "realRoofPenetrationStillBlocked": true,
+    "generalCollisionAndFiveNeighbourTests": "passed",
+    "publicOptimizationSuite": "8项全部通过；包含真实屋顶覆盖与历史负例"
+  }
+}

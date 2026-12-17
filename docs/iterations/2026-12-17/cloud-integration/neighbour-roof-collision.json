@@ -1,0 +1,86 @@
+{
+  "baselineCommit": "a128583",
+  "historicalError": 0.03463444662776283,
+  "correctedError": 0,
+  "historicalBox": {
+    "min": [
+      19.212894765586203,
+      2.5905940149105593,
+      -29.348458497531084
+    ],
+    "max": [
+      25.787105234413797,
+      4.2587351701534795,
+      -22.651541502468916
+    ]
+  },
+  "localFrom": [
+    -0.22123237903132065,
+    3.880316432023305,
+    3.6264950966947254
+  ],
+  "localDesired": [
+    -0.276634911263713,
+    3.8900810401144086,
+    3.998293666998375
+  ],
+  "triangleSamples": 23268,
+  "coverage": [
+    {
+      "id": 1,
+      "name": "neighbour-roof",
+      "boxes": 12,
+      "triangles": 20,
+      "emptyVolumeRatio": 0.2473118176197283,
+      "realRoofEntryCorrection": 0.7120000000000002,
+      "visualGeometryUnchanged": true
+    },
+    {
+      "id": 1,
+      "name": "neighbour-roof-snow",
+      "boxes": 12,
+      "triangles": 1088,
+      "emptyVolumeRatio": 0.2508812378400057,
+      "realRoofEntryCorrection": 0.8588917846679691,
+      "visualGeometryUnchanged": true
+    },
+    {
+      "id": 2,
+      "name": "neighbour-roof",
+      "boxes": 12,
+      "triangles": 20,
+      "emptyVolumeRatio": 0.2473118176197283,
+      "realRoofEntryCorrection": 0.7620000000000005,
+      "visualGeometryUnchanged": true
+    },
+    {
+      "id": 2,
+      "name": "neighbour-roof-snow",
+      "boxes": 12,
+      "triangles": 1088,
+      "emptyVolumeRatio": 0.2508812378400057,
+      "realRoofEntryCorrection": 0.9241930122375495,
+      "visualGeometryUnchanged": true
+    },
+    {
+      "id": 3,
+      "name": "neighbour-roof",
+      "boxes": 12,
+      "triangles": 20,
+      "emptyVolumeRatio": 0.2473118176197283,
+      "realRoofEntryCorrection": 0.6520000000000001,
+      "visualGeometryUnchanged": true
+    },
+    {
+      "id": 3,
+      "name": "neighbour-roof-snow",
+      "boxes": 12,
+      "triangles": 1088,
+      "emptyVolumeRatio": 0.2508812378400057,
+      "realRoofEntryCorrection": 0.7805303115844726,
+      "visualGeometryUnchanged": true
+    }
+  ],
+  "noVisualGeometryMaterialsLayoutChanges": true,
+  "noRoofCollisionDisabled": true
+}

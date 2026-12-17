@@ -1,0 +1,39 @@
+{
+  "zone": "hearth-and-candle",
+  "meshes": 37,
+  "triangles": 46956,
+  "lights": 1,
+  "geometries": 37,
+  "materials": 16,
+  "textures": 6,
+  "baselineMaterials": 32,
+  "baselineTextures": 9,
+  "newGlobalTextures": 0,
+  "staticFrames": 120,
+  "unchangedMeshes": 32,
+  "unchangedInstances": 42,
+  "oldBudget": {
+    "meshes": 35,
+    "geometries": 35,
+    "triangles": 46952
+  },
+  "addedMeshes": 2,
+  "addedTriangles": 4,
+  "oldFingerprint": "3b7c11aec5926d7266603682abed5018787fbfac5b1de2c4ec5bfe0522800961",
+  "newFingerprint": "55ca04906a52bc92ffdbb4102a66a28e863198055f6511dbfe73a44f9f1fa25a",
+  "approvedDecor": {
+    "meshes": 5,
+    "triangles": 5144,
+    "lights": 0
+  },
+  "oldFlameRejected": true,
+  "gitIndependentNegative": true,
+  "result": "独立燃烧、共享材质、授权5片火焰及其余32网格原位置拓扑与线性色域通过",
+  "productionSourceUnchangedFromHEAD": true,
+  "productionSourceSHA256": "c6c86207f0fa733acf632c8c20c05e2c8b0de9bfcb3014ad71fa0e2f7428a4f3",
+  "authorizedDecorationCommits": [
+    "08904e4",
+    "f26b1be"
+  ],
+  "scope": "原ZIP核心SHA固定值全部保留；后续已授权装饰另行审计，无生产代码修改"
+}

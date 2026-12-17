@@ -47,13 +47,19 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   let meshes = 0, points = 0, lights = 0;
   fireplace.root.traverse(object => { meshes += Number(Boolean(object.isMesh));
     points += Number(Boolean(object.isPoints)); lights += Number(Boolean(object.isLight)); });
-  // 羊毛袜独立使用四个实例批次，原37个壁炉mesh和火星结构仍单独验证。
+  // 羊毛袜四个实例批次与后续授权枝束一批次独立审计，原37个壁炉mesh和火星结构保持。
   let stockingMeshes = 0;
   fireplace.root.getObjectByName('mantel-wool-stockings')?.traverse(object => {
     stockingMeshes += Number(Boolean(object.isMesh));
   });
   assert.equal(stockingMeshes, 4);
-  assert.equal(meshes - stockingMeshes, 37); assert.equal(points, 1); assert.equal(lights, 1, '原壁炉网格、火星批次和灯保持');
+  let evergreenMeshes = 0;
+  fireplace.root.getObjectByName('mantel-resting-evergreen')?.traverse(object => {
+    evergreenMeshes += Number(Boolean(object.isMesh));
+    assert(!object.isLight && !object.isPoints, '已授权常青枝束只增加静态网格');
+  });
+  assert.equal(evergreenMeshes, 1);
+  assert.equal(meshes - stockingMeshes - evergreenMeshes, 37); assert.equal(points, 1); assert.equal(lights, 1, '原壁炉网格、火星批次和灯保持');
   const shader = { vertexShader: THREE.ShaderLib.points.vertexShader,
     fragmentShader: THREE.ShaderLib.points.fragmentShader, uniforms: {} };
   material.onBeforeCompile(shader, {});

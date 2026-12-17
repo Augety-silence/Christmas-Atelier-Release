@@ -14,7 +14,7 @@ const MODEL_URLS = [
     low: new URL('../../../assets/models/neighbours/neighbour-3-low.glb', import.meta.url).href },
 ];
 
-/** A visible footprint with hysteresis: high preserves close inspection, tiny houses use low. */
+/** 按屏幕占比迟滞切档：近景保留高档，微小远景使用低档。 */
 export function cloudNeighbourLevel(pixels: number, previous: Level | null, forceDetail = false): Level {
   if (forceDetail || !Number.isFinite(pixels)) return 'high';
   if (previous === 'high' && pixels >= 198) return 'high';
@@ -35,12 +35,12 @@ interface Home {
   bindings: { clone: THREE.MeshStandardMaterial; source: THREE.MeshStandardMaterial }[];
 }
 
-/** The original named objects remain for existing collision snapshots and graceful fallback. */
+/** 保留原命名对象，用于现有碰撞快照和加载失败时的回退。 */
 export function installCloudNeighbourModels(neighbourhood: THREE.Group) {
   const homes: Home[] = [];
   for (let id = 1; id <= 3; id++) {
     const root = neighbourhood.getObjectByName(`neighbour-house-${id}`) as THREE.Group;
-    // LOD swaps own this subtree; the later generic batcher must not detach its source meshes.
+    // LOD切换管理此子树，后续通用合批不能摘除其原网格。
     root.userData.dynamic = true;
     const source: THREE.Mesh[] = [], materials: THREE.MeshStandardMaterial[] = [];
     root.traverse(object => {
@@ -96,7 +96,7 @@ export function installCloudNeighbourModels(neighbourhood: THREE.Group) {
       else if (ao !== home.ao) ao.dispose();
       decoded.dispose();
       const material = original.clone();
-      // clone() omits callbacks: retain current timber, snow and curtain shader customization.
+      // clone()不复制编译回调，显式保留原木纹、积雪和窗帘着色定制。
       material.onBeforeCompile = original.onBeforeCompile;
       material.customProgramCacheKey = () => `${original.customProgramCacheKey()}:cloud-neighbour-ao-v1`;
       material.aoMap = home.ao; material.aoMapIntensity = .38;
@@ -118,7 +118,7 @@ export function installCloudNeighbourModels(neighbourhood: THREE.Group) {
         import('three/examples/jsm/libs/meshopt_decoder.module.js'),
       ]);
       const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-      // Medium arrives first for the normal overview; close and far tiers follow without blocking entry.
+      // 先加载全景常用中档，随后加载近景和远景档位，不阻塞入场。
       for (const level of LEVELS) {
         await Promise.all(homes.map(async (home, index) => {
           if (disposed) return;
@@ -160,7 +160,7 @@ export function installCloudNeighbourModels(neighbourhood: THREE.Group) {
       const radius = home.sphere.radius * home.root.scale.x;
       const level = cloudNeighbourLevel(radius * height / (distance * tangent), home.selected, forceDetail || distance < radius * 2);
       const model = home.models[level];
-      // A missing high tier keeps the exact original close-up rather than substituting low geometry.
+      // 高档缺失时恢复原件近景，保持原始细节。
       if (!model) {
         if (level === 'high' && home.selected) {
           for (const source of home.source) source.visible = true;
@@ -188,7 +188,7 @@ export function installCloudNeighbourModels(neighbourhood: THREE.Group) {
     }
     for (const geometry of resources.geometries) geometry.dispose();
     for (const material of resources.materials) material.dispose();
-    // The original material maps remain owned by the original scene.
+    // 原材质贴图继续由原场景管理。
     for (const texture of resources.textures) texture.dispose();
   };
   const api = { update, dispose, status, get readyPromise() { return readyPromise; } };

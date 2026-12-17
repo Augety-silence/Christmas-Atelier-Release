@@ -1,0 +1,60 @@
+{
+  "preview": "https://9b84936cf411.aime-app.bytedance.net/",
+  "observed": {
+    "photos": 50,
+    "cloudModelsLoaded": 9,
+    "cloudModelFailures": 0,
+    "cloudModelErrors": [],
+    "visibleNearLevels": [
+      "high",
+      "high",
+      "high"
+    ],
+    "visibleVillageHouses": 12,
+    "visibleVillageWindows": 52,
+    "villageTriangles": 7352,
+    "villageDraws": 3,
+    "canvas": [
+      2229,
+      1076
+    ],
+    "softwareRendering": false,
+    "glError": 0,
+    "failedPrograms": 0,
+    "httpErrors": 0
+  },
+  "tableAlbum": {
+    "opening": "front",
+    "coverWidth": 2048,
+    "spreadIndex": 0,
+    "imageWidths": [
+      768,
+      1376
+    ],
+    "controlsRestored": true
+  },
+  "photoWall": {
+    "opening": "spread",
+    "spreadIndex": 13,
+    "imageWidths": [
+      896,
+      1376
+    ],
+    "imagesLoaded": true,
+    "controlsRestored": true
+  },
+  "screenshots": {
+    "count": 5,
+    "source": "public irreversible-blur release",
+    "dimensions": [
+      2281,
+      1051
+    ],
+    "embeddedInReadme": true
+  },
+  "measurementLimit": {
+    "documentHidden": true,
+    "fpsMeasured": false,
+    "gpuMemoryMeasured": false
+  }
+}

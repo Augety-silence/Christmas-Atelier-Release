@@ -1,0 +1,45 @@
+(node:3376799) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "result": "长弧桌立边、圆腿、曲线木条UV实物尺度与预算通过",
+  "before": {
+    "meshes": 76,
+    "geometries": 76,
+    "materials": 37,
+    "textures": 19,
+    "lights": 0,
+    "triangles": 85292,
+    "geometryHash": "fd70c045b7e7104d8f010064a08fb97fe2d2b69ea9ea15bb9a1327c7eee1f6df"
+  },
+  "after": {
+    "meshes": 76,
+    "geometries": 76,
+    "materials": 37,
+    "textures": 19,
+    "lights": 0,
+    "triangles": 85292,
+    "geometryHash": "fd70c045b7e7104d8f010064a08fb97fe2d2b69ea9ea15bb9a1327c7eee1f6df"
+  },
+  "topVertices": 23103,
+  "sideVertices": 19362,
+  "visiblyChanged": 18738,
+  "legacyUVRejected": true,
+  "gitIndependentBaseline": true,
+  "legSamples": 384,
+  "rimLengthMeters": 14.004772259509195,
+  "approvedDecor": {
+    "meshes": 6,
+    "triangles": 1130,
+    "lights": 0
+  },
+  "completeCurrentDesk": {
+    "meshes": 82,
+    "geometries": 82,
+    "materials": 43,
+    "textures": 21,
+    "lights": 0,
+    "triangles": 86422,
+    "geometryHash": "aaa7e3c253c7b2887bdfc8e1e6c0671159fe080bb11a691d7e5c97301885c499"
+  },
+  "approvedLaptopInches": 16
+}

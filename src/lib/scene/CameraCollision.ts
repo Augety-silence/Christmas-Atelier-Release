@@ -17,6 +17,12 @@ export function cameraObstacleBoxes(root: THREE.Object3D) {
     }
     const materials = Array.isArray(object.material) ? object.material : [object.material];
     if (materials.every(material => material.transparent && material.opacity < .65)) return;
+    // 旋转斜屋顶提供紧致局部条带，避免整个世界轴对齐盒把屋檐外空中误当实体。
+    const localBoxes = object.userData.cameraCollisionBoxes;
+    if (Array.isArray(localBoxes) && localBoxes.length && localBoxes.every(box => box instanceof THREE.Box3)) {
+      for (const box of localBoxes) boxes.push(box.clone().applyMatrix4(object.matrixWorld));
+      return;
+    }
     const geometry = object.geometry;
     if (geometry instanceof THREE.PlaneGeometry && geometry.parameters.width > 60) return;
     geometry.computeBoundingBox();

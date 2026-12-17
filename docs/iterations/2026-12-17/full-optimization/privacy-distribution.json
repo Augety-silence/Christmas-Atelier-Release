@@ -1,0 +1,28 @@
+{
+  "protectedPhotoAndAlbumAssets": 66,
+  "releaseManifestAssets": 66,
+  "ok": true,
+  "checks": [
+    {
+      "folder": "christmas-release/dist",
+      "files": 163,
+      "privateOriginalMatches": []
+    },
+    {
+      "folder": "website-public/christmas",
+      "files": 163,
+      "privateOriginalMatches": []
+    },
+    {
+      "folder": "website-public/our_christmas",
+      "files": 172,
+      "privateOriginalMatches": []
+    }
+  ],
+  "publicFilesWithPrivateAccessKey": [],
+  "privateEncryption": {
+    "assets": 166,
+    "eachAssetDecryptsToSource": true,
+    "wrongKeyRejected": true
+  }
+}

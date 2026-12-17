@@ -1,0 +1,40 @@
+{
+  "cover": {
+    "stage": "front",
+    "width": 2048
+  },
+  "debug": {
+    "action": null,
+    "blocked": false,
+    "camera": [
+      -2.8,
+      1.35,
+      -2.25
+    ],
+    "exploration": true,
+    "floor": false,
+    "focus": false,
+    "inside": true,
+    "journey": false,
+    "memory": null,
+    "pending": "",
+    "pointer": -1,
+    "room": {
+      "distance": 1.1742534236598205,
+      "name": "couple-album-front-cover"
+    },
+    "target": [
+      -2.891000002026558,
+      0.5893307678324167,
+      -1.3099999999999998
+    ]
+  },
+  "restored": true,
+  "spread": {
+    "index": "0",
+    "widths": [
+      768,
+      1376
+    ]
+  }
+}

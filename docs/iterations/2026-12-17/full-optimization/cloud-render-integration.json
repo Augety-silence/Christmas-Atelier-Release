@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "actualEngineMethod": true,
+  "cases": [
+    {
+      "mode": "normal",
+      "nearAndFarUseUpdatedMatrices": true,
+      "forceDetail": false,
+      "exceptionRestored": true
+    },
+    {
+      "mode": "still",
+      "nearAndFarUseUpdatedMatrices": true,
+      "forceDetail": true,
+      "exceptionRestored": true
+    },
+    {
+      "mode": "film",
+      "nearAndFarUseUpdatedMatrices": true,
+      "forceDetail": true,
+      "exceptionRestored": true
+    },
+    {
+      "mode": "interior",
+      "nearAndFarUseUpdatedMatrices": false,
+      "forceDetail": false,
+      "exceptionRestored": true
+    }
+  ]
+}

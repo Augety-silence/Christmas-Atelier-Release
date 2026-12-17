@@ -1,0 +1,181 @@
+{
+  "ok": true,
+  "revision": "170",
+  "productionFilesChanged": [
+    "src/lib/scene/memories.ts"
+  ],
+  "photoWallFile": "src/lib/scene/PhotoWall.ts",
+  "photoWallChanged": false,
+  "sourceSha256": "73a911b6ca79067ada68b9d997007915f93c45f3f20f60fd6af6ce307f006390",
+  "photoWallSourceSha256": "a0c8a8b6c662aacc0051fa443c91b5961d77b43c3c8574306eb367f4462910ba",
+  "baselineSourceSha256": "4bad0506ad28f4169d425c24751c8fadbf2c785ab481411216b0a977784663bb",
+  "baselineStyleSha256": "ca34416f800403f1c85431e1ae323354057ea2c7a4e436e95af42560442d0355",
+  "baselineFixtureScope": "冻结修复前setStyle逐字原文，仅替换该方法；add/replace/50实际WebP资源/纹理/材质/随机四挂照来自真实工厂。DOM解码与画布为显式CPU替身。",
+  "actualPhotos": 50,
+  "repetitionRows": [
+    {
+      "style": "wood",
+      "objects": 50,
+      "repetitions": 20,
+      "baselineTotalMaterialVersionGrowth": 1000,
+      "afterTotalMaterialVersionGrowth": 0
+    },
+    {
+      "style": "gold",
+      "objects": 50,
+      "repetitions": 20,
+      "baselineTotalMaterialVersionGrowth": 1000,
+      "afterTotalMaterialVersionGrowth": 0
+    },
+    {
+      "style": "polaroid",
+      "objects": 50,
+      "repetitions": 20,
+      "baselineTotalMaterialVersionGrowth": 1000,
+      "afterTotalMaterialVersionGrowth": 0
+    }
+  ],
+  "transitions": [
+    {
+      "from": "wood",
+      "to": "gold",
+      "totalVersionGrowth": 50
+    },
+    {
+      "from": "gold",
+      "to": "polaroid",
+      "totalVersionGrowth": 0
+    },
+    {
+      "from": "polaroid",
+      "to": "gold",
+      "totalVersionGrowth": 0
+    },
+    {
+      "from": "gold",
+      "to": "wood",
+      "totalVersionGrowth": 50
+    },
+    {
+      "from": "wood",
+      "to": "polaroid",
+      "totalVersionGrowth": 50
+    },
+    {
+      "from": "polaroid",
+      "to": "wood",
+      "totalVersionGrowth": 50
+    }
+  ],
+  "additionsAndReplacements": [
+    {
+      "style": "wood",
+      "addedId": "memory-51",
+      "existingMaterialsVersionGrowth": 0,
+      "replacementFrameVersionGrowth": 0,
+      "oldImageTextureDisposedExactlyOnce": true,
+      "styleSynchronized": true
+    },
+    {
+      "style": "gold",
+      "addedId": "memory-52",
+      "existingMaterialsVersionGrowth": 0,
+      "replacementFrameVersionGrowth": 0,
+      "oldImageTextureDisposedExactlyOnce": true,
+      "styleSynchronized": true
+    },
+    {
+      "style": "polaroid",
+      "addedId": "memory-53",
+      "existingMaterialsVersionGrowth": 0,
+      "replacementFrameVersionGrowth": 0,
+      "oldImageTextureDisposedExactlyOnce": true,
+      "styleSynchronized": true
+    }
+  ],
+  "randomizedFourSelections": [
+    [
+      "memory-24",
+      "memory-30",
+      "memory-42",
+      "memory-45"
+    ],
+    [
+      "memory-14",
+      "memory-27",
+      "memory-30",
+      "memory-39"
+    ],
+    [
+      "memory-20",
+      "memory-37",
+      "memory-45",
+      "memory-6"
+    ],
+    [
+      "memory-2",
+      "memory-24",
+      "memory-32",
+      "memory-35"
+    ],
+    [
+      "memory-11",
+      "memory-23",
+      "memory-31",
+      "memory-44"
+    ],
+    [
+      "memory-2",
+      "memory-22",
+      "memory-27",
+      "memory-30"
+    ],
+    [
+      "memory-11",
+      "memory-14",
+      "memory-18",
+      "memory-4"
+    ],
+    [
+      "memory-28",
+      "memory-31",
+      "memory-35",
+      "memory-49"
+    ]
+  ],
+  "colorMetalnessRoughnessMapScaleAndPositionPreserved": true,
+  "allFiftyPhotosPreserved": true,
+  "photoWall": {
+    "file": "src/lib/scene/PhotoWall.ts",
+    "changeNeeded": false,
+    "reason": "setStyle只更新颜色和metalness；同一wood map保持，没有原needsUpdate失效。",
+    "rows": [
+      {
+        "style": "wood",
+        "repetitions": 20,
+        "materialVersionGrowth": 0
+      },
+      {
+        "style": "gold",
+        "repetitions": 20,
+        "materialVersionGrowth": 0
+      },
+      {
+        "style": "polaroid",
+        "repetitions": 20,
+        "materialVersionGrowth": 0
+      }
+    ]
+  },
+  "mechanism": {
+    "material": "three r170 Material.needsUpdate=true每次递增version。WebGLRenderer发现version不一致会进入program-change路径；可能复用缓存，不能等同每次重新编译。",
+    "style": "颜色、metalness、roughness走现有材质uniform更新。正常style转换只有wood与非wood之间切换map有无，需要shader变体失效；gold与polaroid的map均为null。按每item的实际map引用变化设置needsUpdate，避免同style同对象重复失效，并允许新item和其它map变体变化同步。",
+    "sourceReferences": [
+      "node_modules/three/src/materials/Material.js:530",
+      "node_modules/three/src/renderers/WebGLRenderer.js:1839",
+      "node_modules/three/src/renderers/webgl/WebGLMaterials.js:370",
+      "node_modules/three/src/renderers/webgl/WebGLPrograms.js:116"
+    ]
+  },
+  "limitations": "证明材料version及实际对象最终状态，不宣称native GPU毫秒或FPS提升；未构建或部署默认产物。"
+}

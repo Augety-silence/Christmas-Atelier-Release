@@ -165,8 +165,12 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
       const f=fixture(root,underground,false);
       const b=new THREE.Box3().setFromObject(source), center=b.getCenter(new THREE.Vector3());
       const origins=[owner.userData.roomFocus.position.clone()];
-      for(const angle of [0,Math.PI/2,Math.PI,3*Math.PI/2])
-        origins.push(center.clone().add(new THREE.Vector3(Math.cos(angle)*1.1,0,Math.sin(angle)*1.1)).setY(Math.max(1.1,Math.min(2.3,center.y+.35))));
+      // 弧形书桌的真实可站区域常在斜侧；四个轴向样本无法覆盖它。
+      // 扩充探测站位，仍逐点验证实际步行净空、无遮挡实体及两米表面距离。
+      for(const radius of [1.1,1.4,1.7,2]) for(let step=0;step<16;step++) {
+        const angle=step*Math.PI/8;
+        origins.push(center.clone().add(new THREE.Vector3(Math.cos(angle)*radius,0,Math.sin(angle)*radius)).setY(Math.max(1.1,Math.min(2.3,center.y+.35))));
+      }
       let picked=null;
       for(const origin of origins) {
         if(!canWalkAt(origin.x,origin.z,true,underground?basementObstacles:upperObstacles,underground?BASEMENT_BOUNDS:UPPER_BOUNDS))continue;
