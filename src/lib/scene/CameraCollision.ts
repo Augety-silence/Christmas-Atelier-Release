@@ -17,6 +17,21 @@ export function cameraObstacleBoxes(root: THREE.Object3D) {
     }
     const materials = Array.isArray(object.material) ? object.material : [object.material];
     if (materials.every(material => material.transparent && material.opacity < .65)) return;
+    const localBoxes = object.userData.cameraObstacleLocalBoxes;
+    if (localBoxes !== undefined) {
+      if (!Array.isArray(localBoxes) || !localBoxes.length || object instanceof THREE.InstancedMesh)
+        throw new Error('显式局部相机盒需要非实例网格和非空列表');
+      for (const local of localBoxes) {
+        if (!local || !Array.isArray(local.min) || !Array.isArray(local.max) ||
+          local.min.length !== 3 || local.max.length !== 3 ||
+          ![...local.min, ...local.max].every(Number.isFinite) ||
+          local.min.some((value: number, axis: number) => value >= local.max[axis]))
+          throw new Error('显式局部相机盒需要有限且为正的三维范围');
+        boxes.push(new THREE.Box3(new THREE.Vector3().fromArray(local.min), new THREE.Vector3().fromArray(local.max))
+          .applyMatrix4(object.matrixWorld));
+      }
+      return;
+    }
     const geometry = object.geometry;
     if (geometry instanceof THREE.PlaneGeometry && geometry.parameters.width > 60) return;
     geometry.computeBoundingBox();

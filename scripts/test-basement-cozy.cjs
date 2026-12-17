@@ -162,7 +162,17 @@ const { createSceneLoader } = require('./scene-test-loader.cjs');
   );
   const laptop = desk.getObjectByName('mac-laptop');
   assert(laptop?.userData.inspectable, 'Mac 二次点击可独立3D查看');
-  assert.equal(laptop.userData.roomFocus, desk.userData.roomFocus);
+  const laptopFocus = laptop.userData.roomFocus;
+  const deskFocus = desk.userData.roomFocus;
+  assert.notEqual(laptopFocus, deskFocus, '笔记本独立近身观察点');
+  assert.equal(root.getObjectByName('basement-writing-chair').userData.roomFocus, deskFocus,
+    '桌椅继续共享办公观察点');
+  assert.notEqual(laptopFocus.target, deskFocus.target);
+  assert.deepEqual(laptopFocus.target.toArray(), deskFocus.target.toArray(), '目标坐标保持一致');
+  assert(Math.abs(laptopFocus.position.x - deskFocus.position.x - 0.08) < 1e-10);
+  assert.equal(laptopFocus.position.y, deskFocus.position.y);
+  assert.equal(laptopFocus.position.z, deskFocus.position.z);
+  assert(free(laptopFocus.position.x, laptopFocus.position.z), '笔记本近身观察点净空合法');
   assert.equal(laptop.userData.openAngle, 112);
   const direction = new THREE.Vector3(0, 0, 1).applyQuaternion(
     laptop.getWorldQuaternion(new THREE.Quaternion()),

@@ -1423,7 +1423,7 @@ export class ChristmasScene {
       return;
     }
     // 图片详情打开时保留最后一帧，供半透明背景柔化；暂停重复三维绘制。
-    if (document.querySelector('dialog.exam-viewer[open]')) {
+    if (document.querySelector('dialog.exam-viewer[open], dialog.memory-viewer[open]')) {
       this.last = 0;
       this.nextFrame = 0;
       return;

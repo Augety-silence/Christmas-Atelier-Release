@@ -40,6 +40,9 @@ function fixtures() {
   const hidden = new THREE.Group();
   hidden.visible = false;
   hidden.add(new THREE.PointLight());
+  const hiddenTexture = new THREE.Texture({ width: 16, height: 16 });
+  const hiddenMaterial = new THREE.MeshStandardMaterial({ map: hiddenTexture });
+  for (let i = 0; i < 512; i++) hidden.add(new THREE.Mesh(geometry, hiddenMaterial));
   root.add(hidden);
   const ambient = new THREE.HemisphereLight();
   const key = new THREE.DirectionalLight();

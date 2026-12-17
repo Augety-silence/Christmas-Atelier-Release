@@ -140,9 +140,26 @@
 </tr>
 </table>
 
+## 12月18日：纯代码细节迭代
+
+这次保留纯代码场景，调整邻居屋顶的积雪表面与碰撞范围。照片故事编辑复用已有照片资源；打开相册时，三维背景停留在最后一帧，关闭后恢复。地下室书桌的笔记本也可以靠近拿起查看。
+
+以下四张截图均来自这一轮公开网页，私人照片仍使用不可逆模糊素材。
+
+<table>
+<tr>
+<td width="50%"><img src="docs/release/screenshots/45-pure-code-living-room.jpg" alt="客厅沙发、壁炉与书桌" width="420"><br>客厅沙发、壁炉与书桌</td>
+<td width="50%"><img src="docs/release/screenshots/46-pure-code-table.jpg" alt="烛光、热饮、甜点与桌面相册" width="420"><br>烛光、热饮、甜点与桌面相册</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/release/screenshots/47-pure-code-neighbour.jpg" alt="邻居木屋与薄积雪屋顶" width="420"><br>邻居木屋与薄积雪屋顶</td>
+<td width="50%"><img src="docs/release/screenshots/48-pure-code-basement.jpg" alt="地下室投影：值得纪念的时光" width="420"><br>地下室投影：值得纪念的时光</td>
+</tr>
+</table>
+
 ## 视频与素材
 
-介绍视频为 **40秒 · 1920×1080 · 60fps**，包含中文字幕、配乐和轻柔柴火声。完整细节图共44张，均直接展示在本 README 中；[分镜与素材清单](docs/release/README.md)可用于后续发布介绍。
+介绍视频为 **40秒 · 1920×1080 · 60fps**，包含中文字幕、配乐和轻柔柴火声。完整细节图共48张，均直接展示在本 README 中；[分镜与素材清单](docs/release/README.md)可用于后续发布介绍。视频保留原有版本，本轮新增画面见上方四张截图。
 
 ## 隐私与开发
 

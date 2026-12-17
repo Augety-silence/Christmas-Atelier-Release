@@ -212,6 +212,8 @@ export class SceneWarmup {
         this.now() - started < this.budget
       ) {
         const object = this.stack.pop()! as Renderable;
+        // 房间根初始隐藏，仍预热；明确隐藏的子树不参与实际首帧。
+        if (object !== room.root && !object.visible) continue;
         this.stack.push(...object.children);
         if (!object.material) continue;
         const key = variantKey(object);

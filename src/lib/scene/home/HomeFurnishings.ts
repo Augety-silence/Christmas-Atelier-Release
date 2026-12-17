@@ -39,8 +39,42 @@ const palette = {
   brass: '#b59a76',
 };
 
+/** 只共享全部属性完全一致的顶点，不移动顶点或跨法线/UV接缝焊接。 */
+function indexExactCabinetGeometry(source: THREE.BufferGeometry) {
+  const entries = Object.entries(source.attributes) as [string, THREE.BufferAttribute][];
+  const count = source.getAttribute('position').count;
+  const unique: number[] = [];
+  const indices: number[] = [];
+  const lookup = new Map<string, number>();
+  for (let vertex = 0; vertex < count; vertex++) {
+    const key = entries.map(([, attribute]) =>
+      Array.from(attribute.array.slice(vertex * attribute.itemSize,
+        (vertex + 1) * attribute.itemSize)).map(value =>
+          Object.is(value, -0) ? '-0' : String(value)).join(',')).join('|');
+    let index = lookup.get(key);
+    if (index === undefined) {
+      index = unique.length;
+      lookup.set(key, index);
+      unique.push(vertex);
+    }
+    indices.push(index);
+  }
+  const indexed = new THREE.BufferGeometry();
+  for (const [name, attribute] of entries) {
+    const array = attribute.array.slice(0, unique.length * attribute.itemSize);
+    unique.forEach((vertex, index) => {
+      for (let component = 0; component < attribute.itemSize; component++)
+        array[index * attribute.itemSize + component] =
+          attribute.array[vertex * attribute.itemSize + component];
+    });
+    indexed.setAttribute(name, new THREE.BufferAttribute(array, attribute.itemSize, attribute.normalized));
+  }
+  indexed.setIndex(indices);
+  return indexed;
+}
+
 /** 静态木构件按材质合并，避免每根框条各占一次 draw call。 */
-function builder(root: THREE.Group, roundedSegments = 3) {
+function builder(root: THREE.Group, roundedSegments = 3, exactIndex = false) {
   const buckets = new Map<
     THREE.Material,
     { name: string; geometries: THREE.BufferGeometry[] }
@@ -112,7 +146,9 @@ function builder(root: THREE.Group, roundedSegments = 3) {
         const geometry = mergeGeometries(bucket.geometries, false);
         for (const part of bucket.geometries) part.dispose();
         if (!geometry) throw new Error('家庭家具静态构件合并失败');
-        const mesh = new THREE.Mesh(geometry, material);
+        const finalGeometry = exactIndex ? indexExactCabinetGeometry(geometry) : geometry;
+        if (finalGeometry !== geometry) geometry.dispose();
+        const mesh = new THREE.Mesh(finalGeometry, material);
         mesh.name = bucket.name;
         mesh.castShadow = mesh.receiveShadow = true;
         root.add(mesh);
@@ -531,7 +567,7 @@ export function createGlassDisplayCabinet(
   root.name = 'glass-memory-display-cabinet';
   root.userData.walkObstacle = true;
   const m = materials();
-  const frame = builder(root, 1);
+  const frame = builder(root, 1, true);
   const metal = new THREE.MeshStandardMaterial({ name: 'cabinet-modern-graphite-frame',
     color: '#363b38', metalness: .65, roughness: .4 });
   const paleOak = m.oak.clone();

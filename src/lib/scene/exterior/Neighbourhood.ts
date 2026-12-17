@@ -5,6 +5,7 @@ import { applyNeighbourSnowSurface } from './NeighbourSnowSurface';
 import { refineNeighbourApproachGeometry } from './NeighbourApproach';
 import { createExteriorWindowSurface } from './WindowSurfaces';
 import { timberTexture, timberMicroSurface } from '../chalet';
+import { neighbourSnowRoof, neighbourSnowRoofCollisionBoxes } from './NeighbourSnowRoof';
 
 type GroundHeight = (x: number, z: number) => number;
 
@@ -93,9 +94,9 @@ export function createNeighbourhood(groundHeight: GroundHeight, snow: THREE.Mesh
     const roof = new THREE.Mesh(roofGeometry, trim);
     roof.name = 'neighbour-roof';
     cabin.add(roof);
-    const roofSnow = new THREE.Mesh(roofGeometry, snow);
+    const roofSnow = new THREE.Mesh(neighbourSnowRoof(), snow);
     roofSnow.name = 'neighbour-roof-snow';
-    roofSnow.position.y = 0.14;
+    roofSnow.userData.cameraObstacleLocalBoxes = neighbourSnowRoofCollisionBoxes();
     cabin.add(roofSnow);
     box(cabin, 'chimney', brick, [0.45, 1.65, 0.48], [-1.2, 3.56, -0.5]);
     box(cabin, 'chimney-cap', trim, [0.59, 0.13, 0.62], [-1.2, 4.44, -0.5]);

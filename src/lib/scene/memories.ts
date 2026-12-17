@@ -40,6 +40,35 @@ export function treePhotoPlacement(branch: Branch) {
     crownRadius,
   };
 }
+/** 浏览器异步编码上传原图；旧环境没有toBlob时保留兼容路径。 */
+async function photoDataURL(canvas: HTMLCanvasElement): Promise<string> {
+  if (typeof canvas.toBlob !== 'function')
+    return canvas.toDataURL('image/jpeg', 0.9);
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob(value => {
+      if (value) resolve(value);
+      else reject(new Error('照片编码失败'));
+    }, 'image/jpeg', 0.9);
+  });
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    const cleanup = () => { reader.onload = reader.onerror = reader.onabort = null; };
+    reader.onload = () => {
+      const result = reader.result;
+      cleanup();
+      if (typeof result === 'string') resolve(result);
+      else reject(new Error('照片读取失败'));
+    };
+    reader.onerror = () => {
+      const error = reader.error;
+      cleanup();
+      reject(error || new Error('照片读取失败'));
+    };
+    reader.onabort = () => { cleanup(); reject(new Error('照片读取已取消')); };
+    try { reader.readAsDataURL(blob); }
+    catch (cause) { cleanup(); reject(cause); }
+  });
+}
 export class TreeMemories {
   readonly root = new THREE.Group();
   private items = new Map<string, MemoryItem>();
@@ -125,7 +154,7 @@ export class TreeMemories {
         const fullContext = full.getContext('2d');
         if (!fullContext) throw new Error('照片读取失败');
         fullContext.drawImage(bitmap, 0, 0, full.width, full.height);
-        src = full.toDataURL('image/jpeg', 0.9);
+        src = await photoDataURL(full);
       }
       const aspect = bitmap.width / bitmap.height;
       const texture = new THREE.CanvasTexture(canvas);

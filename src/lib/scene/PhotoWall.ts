@@ -36,7 +36,9 @@ function storyTexture(record: MemoryRecord) {
 export class PhotoWall {
   readonly root = new THREE.Group();
   private collage = new THREE.Group();
-  private fingerprint = '';
+  private printFingerprint = '';
+  private storyFingerprint = '';
+  private notes: THREE.Mesh[] = [];
   private trim: THREE.MeshStandardMaterial;
   constructor() {
     this.root.name = 'memory-wall';
@@ -76,11 +78,19 @@ export class PhotoWall {
   }
   setPhotos(photos: Array<{ record: MemoryRecord; texture: THREE.Texture }>) {
     const displayed = photos;
-    const fingerprint = displayed
-      .map(({ record }) => `${record.id}:${record.src}:${record.story || ''}`)
-      .join('|');
-    if (fingerprint === this.fingerprint) return;
-    this.fingerprint = fingerprint;
+    // 文字内容不改变相纸布局；纹理替换和原图比例改变仍需重建照片。
+    const printFingerprint = JSON.stringify([
+      displayed.some(({ record }) => record.story?.trim()),
+      displayed.map(({ record, texture }) => [record.id, record.src, record.aspect,
+        texture.uuid, texture.image?.width, texture.image?.height]),
+    ]);
+    if (printFingerprint === this.printFingerprint) {
+      this.updateStories(displayed);
+      return;
+    }
+    this.printFingerprint = printFingerprint;
+    this.storyFingerprint = '';
+    this.notes = [];
     this.root.remove(this.collage);
     disposeObject(this.collage);
     this.collage = new THREE.Group();
@@ -179,22 +189,32 @@ export class PhotoWall {
       group.add(papers, pictures, backs, tapes);
       this.collage.add(group);
     });
-    // 只显示制作者实际填写的故事，照片文件名不印在展板上。
-    displayed.filter(({ record }) => record.story?.trim()).slice(0, 4).forEach(({ record }, index) => {
+    this.updateStories(displayed);
+    this.root.userData.memoryCount = displayed.length;
+    this.root.userData.printCount = layout.length;
+  }
+  private updateStories(photos: Array<{ record: MemoryRecord; texture: THREE.Texture }>) {
+    // 未展示的故事不产生 GPU 资源；仅更新实际使用的四张纸条。
+    const stories = photos.filter(({ record }) => record.story?.trim()).slice(0, 4);
+    const fingerprint = JSON.stringify(stories.map(({ record }) => [record.id, record.story]));
+    if (fingerprint === this.storyFingerprint) return;
+    for (const note of this.notes) {
+      this.collage.remove(note);
+      disposeObject(note);
+    }
+    this.notes = [];
+    this.storyFingerprint = fingerprint;
+    stories.forEach(({ record }, index) => {
       const note = new THREE.Mesh(
         new THREE.PlaneGeometry(0.75, 0.1875),
-        new THREE.MeshStandardMaterial({
-          map: storyTexture(record),
-          roughness: 1,
-        }),
+        new THREE.MeshStandardMaterial({ map: storyTexture(record), roughness: 1 }),
       );
       note.position.set(0.55 + index * 0.96, 1.0, -3.295);
       note.rotation.z = (index % 2 ? 1 : -1) * 0.025;
       note.userData.memoryId = record.id;
       this.collage.add(note);
+      this.notes.push(note);
     });
-    this.root.userData.memoryCount = displayed.length;
-    this.root.userData.printCount = layout.length;
   }
   setStyle(style: SceneSettings['frame']) {
     this.trim.color.set(

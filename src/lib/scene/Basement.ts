@@ -588,6 +588,12 @@ export function createBasement(onStage?: (name: string) => void, loadAssets = fa
   chair.position.x += deskShift;
   desk.userData.roomFocus.position.x += deskShift;
   desk.userData.roomFocus.target.x += deskShift;
+  // 笔记本使用独立近身观察点，保持桌椅共享的办公观察位置。
+  laptop.userData.roomFocus = {
+    ...desk.userData.roomFocus,
+    position: desk.userData.roomFocus.position.clone().add(new THREE.Vector3(0.08, 0, 0)),
+    target: desk.userData.roomFocus.target.clone(),
+  };
   restOnFloor(root, desk, 0.024);
   restOnFloor(root, chair, 0.024);
   // 顶灯保留安装构件并关闭，主要照明来自近身台灯和阅读灯。

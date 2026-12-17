@@ -1,0 +1,23 @@
+const assert = require('node:assert/strict');
+const {createSceneLoader} = require('./scene-test-loader.cjs');
+(async()=>{
+ const {load,THREE}=await createSceneLoader();
+ const basement=load('src/lib/scene/Basement.ts').createBasement(undefined,false);
+ const {canWalkAt}=load('src/lib/scene/WalkControls.ts');
+ const root=basement.root;root.updateMatrixWorld(true);
+ const desk=root.getObjectByName('basement-writing-desk'),chair=root.getObjectByName('basement-writing-chair'),laptop=root.getObjectByName('mac-laptop');
+ const original=desk.userData.roomFocus,focus=laptop.userData.roomFocus;
+ assert.equal(chair.userData.roomFocus,original,'椅子继续复用办公观察点');
+ assert.notEqual(focus,original);assert.notEqual(focus.position,original.position);assert.notEqual(focus.target,original.target);
+ assert(focus.position.clone().sub(original.position).distanceTo(new THREE.Vector3(.08,0,0))<1e-10);
+ assert(focus.target.equals(original.target));
+ const shift=desk.position.x-4.02;
+ assert(Math.abs(original.position.x-(2.22+shift))<1e-10);assert.equal(original.position.y,1.5);assert.equal(original.position.z,2.52);
+ assert(Math.abs(original.target.x-(3.9+shift))<1e-10);assert.equal(original.target.y,1.1);assert.equal(original.target.z,2.52);
+ assert(Math.abs(chair.position.x-(3.03+shift))<1e-10);assert.equal(chair.position.z,2.52);
+ assert(canWalkAt(focus.position.x,focus.position.z,true,basement.obstacles,basement.bounds),'近身点符合实际行走碰撞');
+ const screen=laptop.getObjectByName('mac-screen');screen.geometry.computeBoundingBox();const center=screen.geometry.boundingBox.getCenter(new THREE.Vector3()).applyMatrix4(screen.matrixWorld);
+ const ray=new THREE.Raycaster(focus.position,center.clone().sub(focus.position).normalize());
+ const hit=ray.intersectObject(laptop,true)[0];assert(hit&&hit.distance<2,'真实笔记本表面两米内');
+ console.log(JSON.stringify({focus:focus.position.toArray(),deskFocus:original.position.toArray(),legal:true,hit:hit.object.name,distance:hit.distance,deskChairUnchanged:true}));
+})().catch(e=>{console.error(e);process.exitCode=1});
