@@ -148,6 +148,14 @@ export function createWallClock(): THREE.Group {
   const disk = new THREE.CylinderGeometry(0.278, 0.278, 0.009, RADIAL_SEGMENTS);
   disk.rotateX(Math.PI / 2);
   disk.translate(0, 0, 0.0405);
+  // 圆柱端盖的默认UV与盘面XY相差90度；正面按钟的上下左右映射数字。
+  const diskPositions = disk.getAttribute('position');
+  const diskNormals = disk.getAttribute('normal');
+  const diskUV = disk.getAttribute('uv');
+  for (let i = 0; i < diskPositions.count; i++) {
+    if (diskNormals.getZ(i) > 0.5)
+      diskUV.setXY(i, diskPositions.getX(i) / 0.556 + 0.5, diskPositions.getY(i) / 0.556 + 0.5);
+  }
   add('wall-clock-ivory-dial', disk, face);
   const brassParts: THREE.BufferGeometry[] = [];
   const bezel = turned([
